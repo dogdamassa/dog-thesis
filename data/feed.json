@@ -1,6 +1,19 @@
 {
-  "updated_at": "2026-11-28T17:00:46.526204+00:00",
+  "updated_at": "2026-11-28T22:52:41.635418+00:00",
   "events": [
+    {
+      "id": "f625798ea54a9c74768ad4d66ac3f291e3463bee2c6640941b3dcef758dc4e11",
+      "ts": "2026-11-28T19:25:59+00:00",
+      "type": "cofre_in",
+      "amount_dog": 228476183.82279,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "f625798ea54a9c74768ad4d66ac3f291e3463bee2c6640941b3dcef758dc4e11"
+    },
     {
       "id": "d63a7574260700421cf2279b93d747fff0faaf8b10cd67b4fc01b421018d5a72",
       "ts": "2026-11-28T15:23:29+00:00",
@@ -767,19 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "2db04359afa0aba5cac3df74eaa58d613f3065ebe7c5f52fda426a372e4c9f77"
-    },
-    {
-      "id": "7894e08a100356304e231c49a14106889a42346bcc7eefcbf985f21a1ff4904c",
-      "ts": "2026-11-21T20:12:01+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 2305331.1,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "from_id": "cofre",
-      "to_id": "whale23",
-      "community": null,
-      "txid": "7894e08a100356304e231c49a14106889a42346bcc7eefcbf985f21a1ff4904c"
     }
   ]
 }

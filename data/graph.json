@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T17:00:46.526204+00:00",
+  "updated_at": "2026-11-28T22:52:41.635418+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -229,8 +229,8 @@
       "to": "whale23",
       "from_label": "MEXC Wallet",
       "to_label": "Whale23",
-      "dog": 135580611,
-      "count": 38
+      "dog": 133310030,
+      "count": 37
     },
     {
       "from": "mexc",
