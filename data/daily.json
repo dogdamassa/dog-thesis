@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T03:50:10.748452+00:00",
+  "updated_at": "2026-11-29T13:37:00.411935+00:00",
   "date": "2026-11-29",
   "source": "dogdata.xyz",
   "cofre": {
@@ -36,8 +36,8 @@
   ],
   "signals": {
     "cofre_to_exchange": 0,
-    "cofre_big_out": 0,
+    "cofre_big_out": 4,
     "relay_flows": 0
   },
-  "level": "stable"
+  "level": "watch"
 }
