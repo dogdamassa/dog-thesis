@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T13:37:00.411935+00:00",
+  "updated_at": "2026-11-29T21:51:17.225659+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -149,16 +149,16 @@
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
-      "dog": 118423476,
-      "count": 11
+      "dog": 105751447,
+      "count": 10
     },
     {
       "from": "cofre",
       "to": "whale23",
       "from_label": "Vault #1",
       "to_label": "Whale23",
-      "dog": 269105019,
-      "count": 56
+      "dog": 263947701,
+      "count": 54
     },
     {
       "from": "bc1puwlqdhazhpdw8rqq0ydqafn4t76ltsvc9l80aqnqkqk64h97cupsxqxwmz",
