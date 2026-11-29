@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T22:52:41.635418+00:00",
-  "date": "2026-11-28",
+  "updated_at": "2026-11-29T03:50:10.748452+00:00",
+  "date": "2026-11-29",
   "source": "dogdata.xyz",
   "cofre": {
     "rank": 1,
@@ -36,8 +36,8 @@
   ],
   "signals": {
     "cofre_to_exchange": 0,
-    "cofre_big_out": 1,
+    "cofre_big_out": 0,
     "relay_flows": 0
   },
-  "level": "watch"
+  "level": "stable"
 }
