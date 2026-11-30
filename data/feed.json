@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-11-29T21:51:17.225659+00:00",
+  "updated_at": "2026-11-30T03:34:39.994960+00:00",
   "events": [
+    {
+      "id": "742ee34c63bd495b896dc561aef407b443220e23b5f0cdf78a4fe5171e1fff37",
+      "ts": "2026-11-30T01:20:33+00:00",
+      "type": "cofre_in",
+      "amount_dog": 228476183.82279,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "742ee34c63bd495b896dc561aef407b443220e23b5f0cdf78a4fe5171e1fff37"
+    },
+    {
+      "id": "e3deddaae3f9ba4fd59e47dce67c02084bf413e363637080d44e319ce1f8885f",
+      "ts": "2026-11-30T00:36:14+00:00",
+      "type": "cofre_in",
+      "amount_dog": 30119236.2334,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "e3deddaae3f9ba4fd59e47dce67c02084bf413e363637080d44e319ce1f8885f"
+    },
     {
       "id": "3a114a9cf4740cf6f94a20a46ea74b1281d1ccf69741a94af52af78f7d1d2e55",
       "ts": "2026-11-29T21:18:38+00:00",
@@ -754,32 +780,6 @@
       "to_id": "bc1p3yycrfgz58v6lzprn3cl00l4cuu99pnpmlagfj23uqrexzqjkekq3xslep",
       "community": null,
       "txid": "2d22d43eed7235793f634ba2ec9e407bf2369315f3653fb9d1385349fc3a8964"
-    },
-    {
-      "id": "41cac354f5951193c2ee8ca207477cf052bcf67a2b12201f372a710c70c8ccd9",
-      "ts": "2026-11-23T03:29:22+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 2795886,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "from_id": "cofre",
-      "to_id": "whale23",
-      "community": null,
-      "txid": "41cac354f5951193c2ee8ca207477cf052bcf67a2b12201f372a710c70c8ccd9"
-    },
-    {
-      "id": "69ff6027934cd6c8db39525820d47203d20363f170c73c88c440301ba81f9a13",
-      "ts": "2026-11-23T03:29:22+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 2143760.9999999995,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "from_id": "cofre",
-      "to_id": "whale23",
-      "community": null,
-      "txid": "69ff6027934cd6c8db39525820d47203d20363f170c73c88c440301ba81f9a13"
     }
   ]
 }
