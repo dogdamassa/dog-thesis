@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T07:05:24.405982+00:00",
+  "updated_at": "2026-12-02T04:45:24.753363+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -229,16 +229,16 @@
       "to": "whale23",
       "from_label": "MEXC Wallet",
       "to_label": "Whale23",
-      "dog": 133310030,
-      "count": 37
+      "dog": 131714851,
+      "count": 36
     },
     {
       "from": "mexc",
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "MEXC Wallet",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 6273518,
-      "count": 4
+      "dog": 3904629,
+      "count": 2
     },
     {
       "from": "cofre",
