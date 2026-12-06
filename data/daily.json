@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T22:24:20.436607+00:00",
-  "date": "2026-12-05",
+  "updated_at": "2026-12-06T04:05:12.212736+00:00",
+  "date": "2026-12-06",
   "source": "dogdata.xyz",
   "cofre": {
     "rank": 1,
     "pct": 13.5,
     "total_dog": 13496926030.3774,
-    "delta_dog": 14297497.99161911,
+    "delta_dog": 0.0,
     "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
   },
   "holders_total": 85755,
-  "holders_delta": -15,
+  "holders_delta": 0,
   "exchanges": [
     {
       "id": "h2",
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "cofre_to_exchange": 0,
-    "cofre_big_out": 7,
+    "cofre_big_out": 2,
     "relay_flows": 0
   },
   "level": "watch"
