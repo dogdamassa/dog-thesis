@@ -1,18 +1,70 @@
 {
-  "updated_at": "2026-12-07T03:39:03.295730+00:00",
+  "updated_at": "2026-12-07T15:50:50.689722+00:00",
   "events": [
     {
       "id": "bal-2026-12-07",
-      "ts": "2026-12-07T03:39:03.295730+00:00",
+      "ts": "2026-12-07T15:50:50.689722+00:00",
       "type": "balance_change",
-      "amount_dog": 7822870.846618652,
+      "amount_dog": 95386959.89901924,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
       "from_id": "cofre",
       "to_id": "",
-      "sign": "+",
+      "sign": "-",
       "txid": null
+    },
+    {
+      "id": "8622c44ae48d2ebada093f48d2c916d9c713f329f6ba2ca018f88aceb9a13e90",
+      "ts": "2026-12-07T13:04:35+00:00",
+      "type": "cofre_in",
+      "amount_dog": 9141470.78398,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "8622c44ae48d2ebada093f48d2c916d9c713f329f6ba2ca018f88aceb9a13e90"
+    },
+    {
+      "id": "ad0990968b84b3ea91f9b2cf37beb73854843b33b1bef9bf72c0ebb789dda1f7",
+      "ts": "2026-12-07T12:53:47+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 98700347.905,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "Merlin Chain vault (2026)",
+      "from_id": "cofre",
+      "to_id": "merlin2",
+      "community": "Merlin",
+      "txid": "ad0990968b84b3ea91f9b2cf37beb73854843b33b1bef9bf72c0ebb789dda1f7"
+    },
+    {
+      "id": "f2f273a2ade9d1aaa7aa91714cbfb386506d0d162ccb6fa70d821e76d814e286",
+      "ts": "2026-12-07T10:03:45+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 3977410.0999999996,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "Whale23",
+      "from_id": "cofre",
+      "to_id": "whale23",
+      "community": null,
+      "txid": "f2f273a2ade9d1aaa7aa91714cbfb386506d0d162ccb6fa70d821e76d814e286"
+    },
+    {
+      "id": "be57f4b38861c82931ff4f5ac99c8144a46bc7311b73758b54534d1da1599828",
+      "ts": "2026-12-07T08:17:34+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 2128564.87,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "fresh wallet",
+      "from_id": "cofre",
+      "to_id": "bc1pnaztm0kucjke4ypl2jq450tlr7p3j6d6jjmzadv6xkgpswrkma8q2w74rt",
+      "community": null,
+      "txid": "be57f4b38861c82931ff4f5ac99c8144a46bc7311b73758b54534d1da1599828"
     },
     {
       "id": "6d1c1e2e915a7f61fd31a58a6a2b799b93ffa0213445783681f55899c56c44ac",
@@ -728,58 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "3837f5bff9fcd6bffc3549589f6c34e0f4e5d4978a08007825572967499b2f83"
-    },
-    {
-      "id": "cb42968ae717101116a7124f997fc2d8b062b5fdcbea10be2749936941fb8c68",
-      "ts": "2026-12-03T09:03:53+00:00",
-      "type": "cofre_in",
-      "amount_dog": 30119236.2334,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "cb42968ae717101116a7124f997fc2d8b062b5fdcbea10be2749936941fb8c68"
-    },
-    {
-      "id": "a5db59f039265b30ff875544aaac990c7bdb4d5b2050377c715926e81e15bc78",
-      "ts": "2026-12-03T08:18:37+00:00",
-      "type": "cofre_in",
-      "amount_dog": 11842047.2088,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "a5db59f039265b30ff875544aaac990c7bdb4d5b2050377c715926e81e15bc78"
-    },
-    {
-      "id": "dc76329435f50ee4d74abd2a6b724c3e30ff8ad9674c3b783befaeaea046ea78",
-      "ts": "2026-12-03T07:59:26+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 3260877.5999999996,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "fresh wallet",
-      "from_id": "cofre",
-      "to_id": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
-      "community": null,
-      "txid": "dc76329435f50ee4d74abd2a6b724c3e30ff8ad9674c3b783befaeaea046ea78"
-    },
-    {
-      "id": "b418a2a1432d0e10e6bb41a2144793d46554ea3326680c6c16463879748d15dd",
-      "ts": "2026-12-03T07:59:26+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 5219611.8,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "from_id": "cofre",
-      "to_id": "whale23",
-      "community": null,
-      "txid": "b418a2a1432d0e10e6bb41a2144793d46554ea3326680c6c16463879748d15dd"
     }
   ]
 }

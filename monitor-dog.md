@@ -6,10 +6,10 @@ Atualizado automaticamente. Padrões suspeitos documentados; sem acusação de c
 
 ## 2026-12-07
 
-- **Baleia (#1):** 13.55% do supply (Δ +7.8M DOG).
-- Saques novos da Binance → cluster: nenhum hoje.
-- A baleia não depositou em exchange (segue acumulando/parada).
-- 🔎 **Leitura:** sem movimento novo relevante hoje; baleia estável. Seguimos vigiando o rastro até chegar na Binance.
+- **Baleia (#1):** 13.46% do supply (Δ -95.4M DOG).
+- 🚨 **Whale #7 ASSINOU uma tx** (07/12 15:33 UTC, `56d655d5b5aad9ce…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🚨 **Whale #7 ASSINOU uma tx** (07/12 15:33 UTC, `2d8d762f9d1bb39c…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🔎 **Leitura:** uma carteira fria vigiada **assinou** uma transação — isso sim é movimento dela. Rastrear o destino antes de publicar qualquer leitura: recebimento de CEX não conta como 'a baleia acordou'.
 
 ## 2026-12-06
 
