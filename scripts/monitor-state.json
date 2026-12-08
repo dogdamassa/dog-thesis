@@ -1,20 +1,17 @@
 {
-  "whale_last_ts": "2026-12-07T13:04:35+00:00",
+  "whale_last_ts": "2026-12-08T03:44:16+00:00",
   "relay_last_ts": {
     "Int#1": "2026-09-20T01:56:25+00:00",
     "Int#2": "2026-09-20T01:56:25+00:00",
     "Int#3": "2026-04-30T07:32:51+00:00"
   },
-  "whale_total_dog": 13457804964.18742,
+  "whale_total_dog": 13442437185.30279,
   "cold_last_block": {
     "Whale #7": 979168
   },
   "day": {
-    "date": "2026-12-07",
-    "alertas": [
-      "- \ud83d\udea8 **Whale #7 ASSINOU uma tx** (07/12 15:33 UTC, `56d655d5b5aad9ce\u2026`) \u2014 a carteira MOVEU de verdade. Rastrear destino AGORA.",
-      "- \ud83d\udea8 **Whale #7 ASSINOU uma tx** (07/12 15:33 UTC, `2d8d762f9d1bb39c\u2026`) \u2014 a carteira MOVEU de verdade. Rastrear destino AGORA."
-    ]
+    "date": "2026-12-08",
+    "alertas": []
   },
   "cold_seen_txids": {
     "Whale #7": [
