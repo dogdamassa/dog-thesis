@@ -6,11 +6,10 @@ Atualizado automaticamente. Padrões suspeitos documentados; sem acusação de c
 
 ## 2026-12-08
 
-- **Baleia (#1):** 13.44% do supply (13,442M DOG — dado em cache; API dogdata.xyz bloqueada pelo proxy do ambiente).
-- Saques novos da Binance → cluster (72h): nenhum (último sinal: Int#1/Int#2 em 20/09/2026).
-- A baleia não depositou em exchange (segue estacionária).
-- ⚠️ **Alerta herdado de ontem (07/12):** Whale #7 assinou 2 txs às 15:33 UTC — rastrear destinos ainda pendente.
-- 🔎 **Leitura:** estável; API bloqueada impede confirmação fresca. Seguimos vigiando o rastro até chegar na Binance.
+- **Baleia (#1):** 13.44% do supply (Δ -5.9M DOG).
+- Saques novos da Binance → cluster: nenhum hoje.
+- A baleia não depositou em exchange (segue acumulando/parada).
+- 🔎 **Leitura:** sem movimento novo relevante hoje; baleia estável. Seguimos vigiando o rastro até chegar na Binance.
 
 ## 2026-12-07
 
