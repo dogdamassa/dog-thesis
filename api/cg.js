@@ -23,6 +23,27 @@ module.exports = async function handler(req, res) {
 
   var kind = String((req.query && req.query.kind) || '').trim();
   var url, sMax;
+  /* DOG CITY scoreboard for /dogcity. dogcity.space sends no CORS header, so
+     the browser cannot read it from here; this rides in the existing function
+     because Hobby caps the project at 12 and it already has 12. Fixed
+     upstream, trimmed to the public counters the dogcity.space landing shows. */
+  if (kind === 'dogcity') {
+    try {
+      var m = await getJson('https://dogcity.space/api/dogcity/minter');
+      var n = function (v) { return (typeof v === 'number' && isFinite(v)) ? v : null; };
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+      res.status(200).json({
+        phase: typeof m.phase === 'string' ? m.phase.slice(0, 24) : null,
+        accepting: typeof m.accepting === 'boolean' ? m.accepting : null,
+        height: n(m.height),
+        claimed: n(m.claimed),
+        inscribed: n(m.inscribed)
+      });
+    } catch (e) {
+      res.status(502).json({ error: 'upstream' });
+    }
+    return;
+  }
   if (kind === 'markets') {
     url = CG + '/coins/markets?vs_currency=usd&ids=' + COIN;
     sMax = 120;

@@ -3697,3 +3697,48 @@ body.news-page{--maxw:clamp(1220px,62vw,1560px)}
   .episode-source{display:inline-flex;margin-top:14px}
   .episode-start{min-width:calc(100% - 32px)}
 }
+
+/* ===== DOG CITY (the /dogcity page + the home band). Official DOG CITY
+   identity from the dogcity.space landing: void/plate/snow/lava tokens,
+   Barlow Condensed + Barlow + JetBrains Mono, straight corners, no glass. */
+@font-face{font-family:"Barlow Condensed";src:url(/public/dogcity/fontes/barlow-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(/public/dogcity/fontes/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/public/dogcity/fontes/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/public/dogcity/fontes/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/public/dogcity/fontes/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+.dcy,.cityband{
+  --cy-void:#15130F;--cy-deep:#0D0C09;--cy-plate:#1B1915;
+  --cy-snow:#F5E9D6;--cy-mist:#A39C90;--cy-dusty:#8E877B;
+  --cy-lava:#E8660D;--cy-hot:#FF8A3D;--cy-hair:rgba(245,233,214,.12);
+  --cy-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --cy-body:"Barlow",-apple-system,BlinkMacSystemFont,sans-serif;
+  --cy-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+.cy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font-family:var(--cy-cond);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(245,233,214,.42);border-radius:0;color:var(--cy-snow);background:rgba(13,12,9,.35);transition:background .18s,border-color .18s,color .18s}
+.cy-btn:hover{border-color:var(--cy-snow);background:rgba(13,12,9,.6);color:var(--cy-snow)}
+.cy-btn--lava{background:var(--cy-lava);border-color:var(--cy-lava);color:#fff}
+.cy-btn--lava:hover{background:var(--cy-hot);border-color:var(--cy-hot);color:var(--cy-deep)}
+.cy-btn:focus-visible{outline:2px solid var(--cy-hot);outline-offset:3px}
+.navlinks a.nav-city,.navdrawer-link.nav-city{color:#FF8A3D;letter-spacing:.02em}
+.navlinks a.nav-city:hover,.navlinks a.nav-city.active{color:#fff}
+
+/* home band: VISOR over the city at night, straight into the game */
+.cityband{padding:0 0 52px}
+.cityband-box{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;background:var(--cy-deep);border:1px solid var(--cy-hair);color:var(--cy-snow);font-family:var(--cy-body)}
+.cityband-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cityband-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,9,.9) 0%,rgba(13,12,9,.55) 46%,rgba(13,12,9,0) 78%),linear-gradient(0deg,rgba(13,12,9,.6) 0%,rgba(13,12,9,0) 40%)}
+.cityband-in{position:relative;z-index:1;padding:clamp(26px,4vw,52px);max-width:640px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.cityband-mark{display:block;width:clamp(200px,24vw,300px);height:auto;margin-bottom:18px}
+.cityband-k{font-family:var(--cy-mono);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy-mist)}
+.cityband-k b{color:var(--cy-hot);font-weight:500}
+.cityband h2{font-family:var(--cy-cond);font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.6vw,72px);line-height:.9;letter-spacing:.004em;color:var(--cy-snow);margin:12px 0 0;max-width:12ch}
+.cityband h2 span{display:block;color:var(--cy-hot)}
+.cityband-p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--cy-snow);opacity:.9;max-width:46ch}
+.cityband-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media (max-width:560px){
+  .cityband-box{min-height:600px}
+  .cityband-img{object-position:60% 40%}
+  .cityband-box::after{background:linear-gradient(180deg,rgba(13,12,9,.5) 0%,rgba(13,12,9,.78) 38%,rgba(13,12,9,.95) 100%)}
+  .cityband-actions{flex-direction:column;align-items:stretch}
+  .cityband .cy-btn{width:100%;font-size:18px;padding:0 14px;letter-spacing:.04em;white-space:nowrap}
+}

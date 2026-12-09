@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOG CITY · A whole city on Bitcoin · DOG ARMY</title>
+<meta name="description" content="DOG CITY: 70,714 lots on real lunar terrain, drawn by Bitcoin block 966,670. Every lot becomes a deed on Bitcoin. Walk, drive and sail the city in your browser, straight from the DOG ARMY HQ.">
+<meta name="theme-color" content="#15130F">
+<meta property="og:site_name" content="DOG ARMY">
+<meta property="og:title" content="DOG CITY · A whole city on Bitcoin. Your lot is waiting.">
+<meta property="og:description" content="One lot for every $DOG wallet at block 966,670, in a city you walk, drive and sail in your browser. Enter DOG CITY from the DOG ARMY HQ.">
+<meta property="og:image" content="https://dogarmy.space/public/dogcity/cidade.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="DOG CITY at night: The Sphere, the brand towers and the bay, on Bitcoin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dogarmy.space/dogcity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DOG CITY · A whole city on Bitcoin">
+<meta name="twitter:description" content="70,714 lots drawn by Bitcoin block 966,670. Every lot becomes a deed on Bitcoin. Enter the city from the DOG ARMY HQ.">
+<meta name="twitter:image" content="https://dogarmy.space/public/dogcity/cidade.webp">
+<link rel="icon" href="/public/favicon.ico?v=b8b40b2d88" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32.png?v=568912e90f">
+<link rel="icon" type="image/png" sizes="16x16" href="/public/favicon-16.png?v=96f76c57ec">
+<link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=1ab30e10fe">
+<link rel="preload" href="/public/fonts/geist-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/public/dogcity/fontes/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/public/dogcity/opener-desktop.webp" media="(min-width:561px)">
+<link rel="preload" as="image" href="/public/dogcity/opener-mobile.webp" media="(max-width:560px)">
+<link rel="stylesheet" href="/styles.css?v=b97a2268b7">
+<link rel="canonical" href="https://dogarmy.space/dogcity">
+<link rel="dns-prefetch" href="https://play.dogcity.space">
+<link rel="preconnect" href="https://play.dogcity.space" crossorigin>
+<style>
+/* DOG CITY inside the DOG ARMY HQ. The shell (nav, footer) is DOG ARMY; the
+   body wears the official DOG CITY identity from the dogcity.space landing:
+   void/plate/snow/lava, Barlow Condensed + Barlow + JetBrains Mono, two
+   materials only (VISOR text over the city, PRANCHA opaque plate with
+   registration ticks), straight corners, no glass. */
+
+.dcy{background:var(--cy-void);color:var(--cy-snow);font-family:var(--cy-body)}
+.dcy .wrap{max-width:1240px}
+.cy-label{font-family:var(--cy-mono);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy-mist)}
+.cy-label b{color:var(--cy-hot);font-weight:500}
+.cy-h2{font-family:var(--cy-cond);font-weight:700;text-transform:uppercase;font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:.005em;color:var(--cy-snow);margin:14px 0 0;max-width:14ch}
+.cy-h2 span{color:var(--cy-lava)}
+.cy-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--cy-mist);max-width:60ch;margin-top:18px}
+.cy-lead b{color:var(--cy-snow);font-weight:600}
+
+/* PRANCHA: opaque plate, straight corners, registration ticks */
+.cy-plate{
+  --tk:var(--cy-dusty);--tl:14px;
+  position:relative;border:1px solid var(--cy-hair);
+  background:
+    linear-gradient(var(--tk),var(--tk)) top -1px left -1px/var(--tl) 1px no-repeat,
+    linear-gradient(var(--tk),var(--tk)) top -1px left -1px/1px var(--tl) no-repeat,
+    linear-gradient(var(--tk),var(--tk)) top -1px right -1px/var(--tl) 1px no-repeat,
+    linear-gradient(var(--tk),var(--tk)) top -1px right -1px/1px var(--tl) no-repeat,
+    linear-gradient(var(--tk),var(--tk)) bottom -1px left -1px/var(--tl) 1px no-repeat,
+    linear-gradient(var(--tk),var(--tk)) bottom -1px left -1px/1px var(--tl) no-repeat,
+    linear-gradient(var(--tk),var(--tk)) bottom -1px right -1px/var(--tl) 1px no-repeat,
+    linear-gradient(var(--tk),var(--tk)) bottom -1px right -1px/1px var(--tl) no-repeat,
+    var(--cy-plate);
+  background-origin:border-box;
+}
+
+.cy-link{font-family:var(--cy-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy-hot);text-decoration:none;border-bottom:1px solid rgba(255,138,61,.4);padding-bottom:2px}
+.cy-link:hover{color:var(--cy-snow);border-color:var(--cy-snow)}
+
+/* HERO: VISOR over the city at night */
+.dcy > section{border-bottom:0}
+.cy-hero{padding:0;position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:var(--cy-deep)}
+.cy-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.cy-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,9,.55) 0%,rgba(13,12,9,.15) 45%,rgba(13,12,9,0) 62%),linear-gradient(180deg,rgba(13,12,9,.3) 0%,rgba(13,12,9,0) 28%,rgba(13,12,9,.2) 58%,rgba(21,19,15,.94) 90%,var(--cy-void) 100%)}
+.cy-hero-in{position:relative;z-index:1;padding-block:120px 64px;width:100%}
+.cy-hero-in,.cy-hero-in .cy-label{text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+.cy-mark{display:block;width:clamp(240px,34vw,440px);height:auto;margin-bottom:26px;filter:drop-shadow(0 4px 22px rgba(0,0,0,.6))}
+.cy-hero h1{font-family:var(--cy-cond);font-weight:700;text-transform:uppercase;font-size:clamp(46px,8.4vw,112px);line-height:.88;letter-spacing:.004em;color:var(--cy-snow);margin:14px 0 0;max-width:12ch}
+.cy-hero h1 span{display:block;color:var(--cy-hot)}
+.cy-sub{font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:var(--cy-snow);max-width:52ch;margin-top:20px;opacity:.92}
+.cy-short{margin-top:22px;font-family:var(--cy-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy-mist)}
+.cy-short a{color:var(--cy-snow);text-decoration:none;border-bottom:1px solid var(--cy-hair)}
+.cy-short a:hover{border-color:var(--cy-hot)}
+
+/* SCOREBOARD: city numbers first */
+.cy-board{padding:0 0 18px;margin-top:-8px;position:relative;z-index:2}
+.cy-score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cy-stat{padding:28px 28px 26px;border-left:1px solid var(--cy-hair)}
+.cy-stat:first-child{border-left:0}
+.cy-stat b{display:block;font-family:var(--cy-cond);font-weight:700;font-size:clamp(40px,5vw,66px);line-height:.9;color:var(--cy-snow);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.cy-stat:first-child b{color:var(--cy-lava)}
+.cy-stat span{display:block;margin-top:12px;font-family:var(--cy-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy-mist);line-height:1.5}
+.cy-livebar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin-top:12px;font-family:var(--cy-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy-dusty)}
+.cy-live{display:inline-flex;align-items:center;gap:9px}
+.cy-dot{width:7px;height:7px;background:var(--cy-dusty);display:inline-block}
+.cy-live.is-live .cy-dot{background:#3ecf6e;box-shadow:0 0 10px rgba(62,207,110,.7)}
+
+/* STEPS */
+.cy-sec{padding:96px 0}
+.cy-sec + .cy-sec{padding-top:24px}
+.cy-steps{display:grid;gap:22px;margin-top:48px}
+.cy-step{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:360px}
+.cy-step:nth-child(even) .cy-step-img{order:2}
+.cy-step-img{position:relative;overflow:hidden;background:var(--cy-deep);min-height:280px;min-width:0}
+.cy-step-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cy-step-img--deed img{object-fit:contain;padding:22px;background:var(--cy-deep)}
+.cy-step-img--trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cy-hair)}
+.cy-step-img--trio figure{position:relative;margin:0;overflow:hidden;background:var(--cy-deep);min-height:280px}
+.cy-step-img--trio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cy-step-img--trio figcaption{position:absolute;left:12px;bottom:10px;z-index:1;font-family:var(--cy-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy-snow);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.cy-step-body{padding:clamp(26px,3.4vw,46px);display:flex;flex-direction:column;justify-content:center}
+.cy-num{font-family:var(--cy-mono);font-size:12px;letter-spacing:.2em;color:var(--cy-lava)}
+.cy-step h3{font-family:var(--cy-cond);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.4vw,46px);line-height:.95;color:var(--cy-snow);margin:12px 0 16px;max-width:16ch}
+.cy-step p{font-size:17px;line-height:1.6;color:var(--cy-mist);max-width:52ch}
+.cy-step p b{color:var(--cy-snow);font-weight:600}
+.cy-step .cy-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px}
+.cy-ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--cy-hair)}
+.cy-ladder div{padding:14px 12px 0 0}
+.cy-ladder b{display:block;font-family:var(--cy-cond);font-weight:700;font-size:28px;line-height:1;color:var(--cy-snow);font-variant-numeric:tabular-nums}
+.cy-ladder span{display:block;margin-top:6px;font-family:var(--cy-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy-mist)}
+
+/* BRANDS */
+.cy-brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:44px;background:var(--cy-hair);border:1px solid var(--cy-hair)}
+.cy-brand{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:var(--cy-deep)}
+.cy-brand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cy-brand:hover img{transform:scale(1.04)}
+.cy-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,9,0) 50%,rgba(13,12,9,.85) 100%)}
+.cy-brand figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-family:var(--cy-cond);font-weight:700;font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--cy-snow);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+
+/* VERIFY: the HQ's own creed, on the city's chain */
+.cy-verify{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0}
+.cy-verify > div{padding:clamp(28px,4vw,54px)}
+.cy-verify > div + div{border-left:1px solid var(--cy-hair)}
+.cy-creed{font-family:var(--cy-cond);font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.6vw,72px);line-height:.9;color:var(--cy-snow)}
+.cy-creed span{color:var(--cy-lava)}
+.cy-facts{list-style:none;margin:0;padding:0}
+.cy-facts li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--cy-hair);font-family:var(--cy-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy-mist)}
+.cy-facts li b{color:var(--cy-snow);font-weight:500;text-align:right}
+
+/* FINAL: PRANCHA call */
+.cy-final{padding-bottom:110px}
+.cy-final-in{padding:clamp(30px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.cy-final-mark{width:clamp(200px,22vw,280px);height:auto;margin-bottom:22px}
+.cy-final .cy-h2{max-width:none;margin-inline:auto}
+.cy-final .cy-lead{margin-inline:auto}
+.cy-final .cy-actions{justify-content:center}
+
+.dcy-foot{background:var(--cy-deep);border-top:1px solid var(--cy-hair)}
+
+@media (max-width:980px){
+  .cy-score{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cy-stat:nth-child(3){border-left:0}
+  .cy-stat:nth-child(n+3){border-top:1px solid var(--cy-hair)}
+  .cy-step{grid-template-columns:1fr}
+  .cy-step:nth-child(even) .cy-step-img{order:0}
+  .cy-step{min-width:0}
+  .cy-step-img{min-height:0;width:100%;aspect-ratio:16/10}
+  .cy-step-img--deed{aspect-ratio:4/3}
+  .cy-step-img--trio{aspect-ratio:auto}
+  .cy-step-img--trio figure{min-height:0;aspect-ratio:3/4}
+  .cy-brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cy-verify{grid-template-columns:1fr}
+  .cy-verify > div + div{border-left:0;border-top:1px solid var(--cy-hair)}
+}
+@media (max-width:560px){
+  .cy-hero{display:block;min-height:0}
+  .cy-hero-img{position:relative;display:block;height:64svh;min-height:420px;object-position:50% 34%}
+  .cy-hero::after{background:linear-gradient(180deg,rgba(13,12,9,.2) 0,rgba(13,12,9,0) 80px,rgba(13,12,9,0) calc(max(64svh,420px) - 280px),var(--cy-void) calc(max(64svh,420px) - 8px),var(--cy-void) 100%)}
+  .cy-hero-in{margin-top:-150px;padding-block:0 44px}
+  .cy-actions{flex-direction:column;align-items:stretch}
+  .cy-btn{width:100%;font-size:19px}
+  .cy-stat{padding:22px 18px 20px}
+  .cy-stat span{font-size:10px;letter-spacing:.14em}
+  .cy-sec{padding:64px 0}
+  .cy-brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cy-brand:last-child{grid-column:1 / -1;aspect-ratio:16/10}
+  .cy-ladder b{font-size:22px}
+  .cy-final{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){.cy-brand img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="/" aria-label="Back to home">
+      <span class="brand-logo"><img src="/public/dog-army-logo.png?v=b65d871201" alt="DOG ARMY"></span>
+    </a>
+    <div class="navlinks" aria-label="Main navigation">
+      <a href="/" data-i18n="nav.history">Home</a>
+      <a href="/#radar" data-i18n="nav.radar">Radar</a>
+      <a href="/dogscan">DogScan</a>
+      <a href="/noticias" data-i18n="nav.news">News</a>
+      <a href="/web3" data-i18n="nav.web3">Social Space</a>
+      <a href="/dogcity" class="nav-city active" aria-current="page">DOG CITY</a>
+      <div class="navgroup">
+        <button type="button" class="navgroup-trigger" aria-expanded="false"><span data-i18n="nav.more">More</span><span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navgroup-menu" role="menu">
+          <a href="/investigacao" class="nav-case" data-i18n="nav.inv">Investigation</a>
+          <a href="/runestone" data-i18n="nav.runestone">Runestone</a>
+          <a href="/dogmarket" data-i18n="nav.market">DogMarket</a>
+          <a href="/planos" data-i18n="nav.plans">Plans</a>
+          <a href="/patrocinadores.html" data-i18n="nav.sponsor">Sponsors</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="langsw" id="langsw" aria-label="Language"></div>
+      <a class="nav-cta" href="/#qg" data-i18n="nav.cta">Join the army</a>
+      <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-expanded="false" aria-controls="navdrawer"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+<div class="navscrim" id="navscrim" hidden></div>
+<aside class="navdrawer" id="navdrawer" aria-label="Menu" aria-hidden="true">
+  <nav class="navdrawer-inner">
+    <a class="navdrawer-link" href="/" data-i18n="nav.history">Home</a>
+    <a class="navdrawer-link" href="/#radar" data-i18n="nav.radar">Radar</a>
+    <a class="navdrawer-link" href="/dogscan">DogScan</a>
+    <a class="navdrawer-link" href="/noticias" data-i18n="nav.news">News</a>
+    <a class="navdrawer-link" href="/web3" data-i18n="nav.web3">Social Space</a>
+    <a class="navdrawer-link nav-city active" href="/dogcity" aria-current="page">DOG CITY</a>
+    <details class="navdrawer-group">
+      <summary data-i18n="nav.more">More</summary>
+      <a class="navdrawer-link" href="/investigacao" data-i18n="nav.inv">Investigation</a>
+      <a class="navdrawer-link" href="/runestone" data-i18n="nav.runestone">Runestone</a>
+      <a class="navdrawer-link" href="/dogmarket" data-i18n="nav.market">DogMarket</a>
+      <a class="navdrawer-link" href="/planos" data-i18n="nav.plans">Plans</a>
+      <a class="navdrawer-link" href="/patrocinadores.html" data-i18n="nav.sponsor">Sponsors</a>
+    </details>
+    <a class="navdrawer-cta" href="/#qg" data-i18n="nav.cta">Join the $DOG Army</a>
+  </nav>
+</aside>
+
+<main id="top" class="dcy">
+
+  <section class="cy-hero" aria-labelledby="cy-title">
+    <picture>
+      <source media="(max-width:560px)" srcset="/public/dogcity/opener-mobile.webp" width="720" height="1280">
+      <img class="cy-hero-img" src="/public/dogcity/opener-desktop.webp" width="1920" height="1080" alt="The $DOG walking along the waterfront of DOG CITY at night, a lit tower on the horizon." fetchpriority="high">
+    </picture>
+    <div class="wrap cy-hero-in">
+      <img class="cy-mark" src="/public/dogcity/dogcity-negativa.svg" width="440" height="72" alt="DOG CITY">
+      <p class="cy-label" data-i18n="cy.kick">Playable in your browser · <b>Fully on Bitcoin</b></p>
+      <h1 id="cy-title" data-i18n="cy.h1">A whole city on Bitcoin. <span>Your lot is waiting.</span></h1>
+      <p class="cy-sub" data-i18n="cy.sub">One lot for every $DOG wallet at block 966,670, in a city you walk, drive and sail in your browser. Mint yours as a deed on Bitcoin and build your house on it.</p>
+      <div class="cy-actions">
+        <a class="cy-btn cy-btn--lava" href="https://play.dogcity.space" target="_blank" rel="noopener" data-i18n="cy.play">Enter DOG CITY ↗</a>
+        <a class="cy-btn" href="https://dogcity.space/#lookup" target="_blank" rel="noopener" data-i18n="cy.find">Find your lot ↗</a>
+        <a class="cy-btn" href="https://mint.dogcity.space" target="_blank" rel="noopener" data-i18n="cy.mint">Mint a deed ↗</a>
+      </div>
+      <p class="cy-short"><a href="/play">dogarmy.space/play</a> · <span data-i18n="cy.short">straight into the city</span></p>
+    </div>
+  </section>
+
+  <section class="cy-board" aria-label="DOG CITY live numbers">
+    <div class="wrap">
+      <div class="cy-plate cy-score">
+        <div class="cy-stat"><b data-i18n="cy.lotsN">70,714</b><span data-i18n="cy.lots">Lots on real lunar terrain</span></div>
+        <div class="cy-stat"><b id="cyClaimed">954</b><span data-i18n="cy.claimed">Deeds claimed</span></div>
+        <div class="cy-stat"><b id="cyInscribed">944</b><span data-i18n="cy.inscribed">Deeds inscribed on Bitcoin</span></div>
+        <div class="cy-stat"><b id="cyPhase">PUBLIC</b><span data-i18n="cy.phase">Mint phase · from US$2 a lot</span></div>
+      </div>
+      <div class="cy-livebar">
+        <span class="cy-live" id="cyLive"><i class="cy-dot" aria-hidden="true"></i><span id="cyLiveText">Snapshot of Dec 9, 2026</span></span>
+        <span><span data-i18n="cy.block">Bitcoin block</span> <span id="cyHeight">979,439</span> · <span data-i18n="cy.src">read from dogcity.space</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cy-sec" aria-labelledby="cy-how">
+    <div class="wrap">
+      <p class="cy-label" data-i18n="cy.howK">How the city works</p>
+      <h2 class="cy-h2" id="cy-how" data-i18n="cy.howH">Read from the chain. <span>Built by its people.</span></h2>
+
+      <div class="cy-steps">
+        <article class="cy-step cy-plate">
+          <div class="cy-step-img cy-step-img--deed">
+            <img src="/public/dogcity/citymap-1200.webp" width="1200" height="1200" alt="The DOG CITY plan on Mare Tranquillitatis: concentric districts around Satoshi Plaza, the bay and the waterfront spit, every lot drawn." loading="lazy">
+          </div>
+          <div class="cy-step-body">
+            <span class="cy-num">01</span>
+            <h3 data-i18n="cy.s1h">Block 966,670 drew every lot.</h3>
+            <p data-i18n="cy.s1p">The city reads Bitcoin, not a sign up form. At block 966,670 every wallet holding $DOG got a lot on real lunar terrain: <b>70,714 lots</b> in all. What a wallet did with its $DOG set its rung on a <b>ladder of 13 tiers</b>, from Satoshi Visionary on the waterfront to Paper Hands.</p>
+            <div class="cy-links"><a class="cy-link" href="https://dogcity.space/#lookup" target="_blank" rel="noopener" data-i18n="cy.s1l">Paste an address, see its lot ↗</a></div>
+          </div>
+        </article>
+
+        <article class="cy-step cy-plate">
+          <div class="cy-step-img cy-step-img--deed">
+            <img src="/public/dogcity/01-satoshi-visionary_1200.webp" width="1200" height="848" alt="A tier 1 DOG CITY deed: a dark survey plat of a waterfront lot on The Spit, with its corners, street and stamp." loading="lazy">
+          </div>
+          <div class="cy-step-body">
+            <span class="cy-num">02</span>
+            <h3 data-i18n="cy.s2h">Every lot becomes a deed on Bitcoin.</h3>
+            <p data-i18n="cy.s2p">A deed is an Ordinals inscription of about <b>1.5 KB</b>, a child of the City Charter. It draws itself from the city's own inscriptions: no server, no IPFS, no hosted image. The public mint is open: anyone mints any unclaimed lot <b>from US$2</b>, priced by its location and size.</p>
+            <div class="cy-links">
+              <a class="cy-link" href="https://mint.dogcity.space" target="_blank" rel="noopener" data-i18n="cy.s2l1">Open the mint ↗</a>
+              <a class="cy-link" href="https://ordinals.com/children/d7dc12d0df773e1cbf9605ae8b1e09f38f7cde5f9fb797651fb698aa7964e794i0" target="_blank" rel="noopener" data-i18n="cy.s2l2">Every deed on ordinals.com ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cy-step cy-plate">
+          <div class="cy-step-img cy-step-img--trio">
+            <figure><img src="/public/dogcity/building-personal.webp" width="1000" height="622" alt="A residence from the district catalogue." loading="lazy"><figcaption>Personal</figcaption></figure>
+            <figure><img src="/public/dogcity/building-commercial.webp" width="1000" height="692" alt="A commercial or mixed use building." loading="lazy"><figcaption>Commercial</figcaption></figure>
+            <figure><img src="/public/dogcity/building-patron.webp" width="1000" height="619" alt="A custom mansion designed outside the catalogue." loading="lazy"><figcaption>Patron</figcaption></figure>
+          </div>
+          <div class="cy-step-body">
+            <span class="cy-num">03</span>
+            <h3 data-i18n="cy.s3h">The city is built by licence.</h3>
+            <p data-i18n="cy.s3p">A building licence is paid once to the construction fund, in $DOG or the same value in BTC, and it belongs to the lot: when the deed changes hands, the licence goes with it. The fund reached its <b>10,000,000 $DOG</b> goal at block 972,336, from <b>138 founders</b>, and that block started the mint.</p>
+            <div class="cy-ladder">
+              <div><b data-i18n="cy.l1n">10,000</b><span data-i18n="cy.l1">$DOG · Personal</span></div>
+              <div><b data-i18n="cy.l2n">50,000</b><span data-i18n="cy.l2">$DOG · Commercial</span></div>
+              <div><b data-i18n="cy.l3n">500,000</b><span data-i18n="cy.l3">$DOG · Patron</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cy-step cy-plate">
+          <div class="cy-step-img">
+            <img src="/public/dogcity/cidade.webp" width="1920" height="1080" alt="DOG CITY at night: The Sphere at the centre, the brand towers around it and the bay behind." loading="lazy">
+          </div>
+          <div class="cy-step-body">
+            <span class="cy-num">04</span>
+            <h3 data-i18n="cy.s4h">Walk your street before you mint it.</h3>
+            <p data-i18n="cy.s4p">DOG CITY is built on real lunar terrain. Walk it as the $DOG, drive the Cyber $DOG down the ring roads, take a yacht across the bay, and find your own lot from the street. It runs in the browser.</p>
+            <div class="cy-links"><a class="cy-link" href="https://play.dogcity.space" target="_blank" rel="noopener" data-i18n="cy.s4l">Enter the city ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cy-sec" aria-labelledby="cy-brands-h">
+    <div class="wrap">
+      <p class="cy-label" data-i18n="cy.brK">In the city today</p>
+      <h2 class="cy-h2" id="cy-brands-h" data-i18n="cy.brH">Bitcoin brands <span>moved in.</span></h2>
+      <p class="cy-lead" data-i18n="cy.brP">Headquarters you can already visit in the game, built on lots of the city plan.</p>
+      <div class="cy-brands">
+        <figure class="cy-brand"><img src="/public/dogcity/sedes/kraken.jpg" width="720" height="450" alt="Kraken headquarters in DOG CITY, a glass dome lit in violet." loading="lazy"><figcaption>Kraken</figcaption></figure>
+        <figure class="cy-brand"><img src="/public/dogcity/sedes/xverse.jpg" width="720" height="450" alt="Xverse headquarters in DOG CITY." loading="lazy"><figcaption>Xverse</figcaption></figure>
+        <figure class="cy-brand"><img src="/public/dogcity/sedes/bitflow.jpg" width="720" height="450" alt="Bitflow headquarters in DOG CITY." loading="lazy"><figcaption>Bitflow</figcaption></figure>
+        <figure class="cy-brand"><img src="/public/dogcity/sedes/liquidium.jpg" width="720" height="450" alt="Liquidium headquarters in DOG CITY." loading="lazy"><figcaption>Liquidium</figcaption></figure>
+        <figure class="cy-brand"><img src="/public/dogcity/sedes/ordnet.jpg" width="720" height="450" alt="The ORD.NET building in DOG CITY." loading="lazy"><figcaption>ORD.NET</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cy-sec" aria-labelledby="cy-verify-h">
+    <div class="wrap">
+      <div class="cy-plate cy-verify">
+        <div>
+          <p class="cy-label" data-i18n="cy.vK">The HQ's creed, on the city's chain</p>
+          <h2 class="cy-creed" id="cy-verify-h" data-i18n="cy.vH">Don't trust. <span>Verify.</span></h2>
+          <p class="cy-lead" data-i18n="cy.vP">DOG CITY keeps the rule this HQ lives by. The City Charter carries the Merkle root that commits the geometry of every lot, every deed is its child, and anyone can rebuild a deed byte for byte and check it against that root.</p>
+          <div class="cy-actions">
+            <a class="cy-btn" href="https://mint.dogcity.space/verify" target="_blank" rel="noopener" data-i18n="cy.vB1">Open the verifier ↗</a>
+            <a class="cy-btn" href="https://dogcity.space/docs" target="_blank" rel="noopener" data-i18n="cy.vB2">Read the docs ↗</a>
+          </div>
+        </div>
+        <div>
+          <ul class="cy-facts">
+            <li><span data-i18n="cy.f1">Lot snapshot</span><b data-i18n="cy.f1v">Block 966,670</b></li>
+            <li><span data-i18n="cy.f2">Fund goal reached</span><b data-i18n="cy.f2v">Block 972,336</b></li>
+            <li><span data-i18n="cy.f3">City Charter</span><b data-i18n="cy.f3v">#127,689,895</b></li>
+            <li><span data-i18n="cy.f4">First deed</span><b data-i18n="cy.f4v">Block 972,626</b></li>
+            <li><span data-i18n="cy.f5">Size of a deed</span><b data-i18n="cy.f5v">≈ 1.5 KB</b></li>
+            <li><span data-i18n="cy.f6">Servers a deed needs</span><b>0</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cy-sec cy-final" aria-labelledby="cy-final-h">
+    <div class="wrap">
+      <div class="cy-plate cy-final-in">
+        <img class="cy-final-mark" src="/public/dogcity/dogcity-negativa.svg" width="300" height="49" alt="DOG CITY">
+        <p class="cy-label" data-i18n="cy.fK">From the DOG ARMY HQ to the city</p>
+        <h2 class="cy-h2" id="cy-final-h" data-i18n="cy.fH">The city is open. <span>Walk in.</span></h2>
+        <p class="cy-lead" data-i18n="cy.fP">One click and you are in DOG CITY, as the $DOG.</p>
+        <div class="cy-actions">
+          <a class="cy-btn cy-btn--lava" href="https://play.dogcity.space" target="_blank" rel="noopener" data-i18n="cy.play">Enter DOG CITY ↗</a>
+          <a class="cy-btn" href="https://dogcity.space" target="_blank" rel="noopener" data-i18n="cy.site">dogcity.space ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dcy-foot">
+  <div class="wrap">
+    <div class="inner">
+      <p data-i18n="cy.footP1"><strong>DOG ARMY</strong><br>The $DOG Army HQ. DOG CITY lives at <a href="https://dogcity.space" target="_blank" rel="noopener">dogcity.space</a>.</p>
+      <p data-i18n="cy.footP2"><a href="/">Back to home</a><br><a href="https://github.com/dogdamassa/dog-thesis" target="_blank" rel="noopener">Public repository on GitHub</a></p>
+    </div>
+    <div class="disclaimer" data-i18n="cy.disc">Numbers on this page are read from dogcity.space and from Bitcoin. Lots, deeds and licences follow the rules published in the DOG CITY docs. Not financial advice, not a buy or sell recommendation, and not a price promise.</div>
+  </div>
+</footer>
+<script src="/i18n.js?v=2ddeefdcc9"></script>
+<script src="/dogcity.js?v=1"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

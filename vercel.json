@@ -40,6 +40,16 @@
       "permanent": true
     },
     {
+      "source": "/play",
+      "destination": "https://play.dogcity.space/",
+      "permanent": false
+    },
+    {
+      "source": "/city",
+      "destination": "https://play.dogcity.space/",
+      "permanent": false
+    },
+    {
       "source": "/krayscan",
       "destination": "/dogscan",
       "permanent": true
