@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:56:36.822630+00:00",
+  "updated_at": "2026-12-09T02:47:51.336392+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,7 +8,7 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13436555044.4667,
+      "balance_dog": 13440118833.17991,
       "rank": 1,
       "pct": 13.44,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
@@ -30,7 +30,7 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 973904841.0119,
+      "balance_dog": 973787688.78059,
       "rank": 7,
       "pct": 0.97,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1761173897.14347,
+      "balance_dog": 1761735108.76347,
       "rank": 5,
       "pct": 1.76,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -149,8 +149,8 @@
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
-      "dog": 193240143,
-      "count": 9
+      "dog": 175024101,
+      "count": 8
     },
     {
       "from": "cofre",
