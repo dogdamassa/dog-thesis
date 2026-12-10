@@ -14,7 +14,6 @@ var path = require('path');
 var ROOT = path.resolve(__dirname, '..');
 
 var REFERRAL = 'https://invite.kraken.com/JDNW/6do5ff0m';
-var KRAKEN_PRO = 'https://pro.kraken.com/app/trade/dog-usd';
 var ORIGIN = 'https://dogarmy.space';
 
 /* ISO currencies quoted by the FX feed (open.er-api.com, 2026-12-10), minus
@@ -44,7 +43,7 @@ function strip(html) { return String(html).replace(/<[^>]+>/g, ''); }
 var EN = {
   code: 'en', htmlLang: 'en', locale: 'en-US', ogLocale: 'en_US', file: 'dog-calculator.html',
   url: ORIGIN + '/dog-calculator', defCur: 'USD',
-  title: '$DOG Calculator · DOG to USD, sats and 159 currencies, live',
+  title: '$DOG Price Calculator · DOG to USD, sats, 159 currencies',
   desc: 'Convert $DOG (DOG•GO•TO•THE•MOON) to US dollars, sats, BTC, euros, Brazilian reais and 159 world currencies at Kraken’s live DOG/USD price. Free, no sign-up.',
   ogTitle: '$DOG Calculator · live Kraken price',
   ogDesc: 'How much is your $DOG worth right now? Dollars, sats, BTC and 159 currencies at Kraken’s live DOG/USD price.',
@@ -76,32 +75,31 @@ var EN = {
   mk: {
     kicker: 'Kraken · DOG/USD market',
     h2: 'The market behind the number.',
-    lead: 'Every figure below comes straight from Kraken’s public DOG/USD ticker. Nothing is averaged across exchanges and nothing is estimated.',
+    lead: 'Every figure below comes from Kraken’s public tickers (DOG/USD and BTC/USD). Market cap is price × 100B DOG; the EUR line uses the daily exchange rate. No averaging across exchanges.',
     last: 'Last trade', bid: 'Best bid', ask: 'Best ask', spread: 'Spread',
     chg: '24h change', high: '24h high', low: '24h low', vol: '24h volume',
-    mcap: 'Market value', mcapNote: 'price × 100B DOG',
+    mcap: 'Market cap', mcapNote: 'price × 100B DOG',
     btc: 'BTC/USD on Kraken', upd: 'Last update'
   },
   kr: {
-    kicker: 'Trade on Kraken',
-    h2: '$DOG trades on Kraken, against the dollar and the euro.',
+    kicker: 'Price source',
+    h2: 'The price comes from Kraken.',
     p: 'Kraken lists DOG•GO•TO•THE•MOON with DOG/USD and DOG/EUR markets. The price on this page is Kraken’s own DOG/USD feed, trade by trade.',
     join: 'Open a Kraken account',
-    pro: 'Trade DOG/USD on Kraken Pro',
-    disc: 'Referral link of DOG DA MASSA: Kraken may reward DOG DA MASSA for sign-ups. No bonus is promised here; Kraken’s own terms apply. Not a recommendation to buy or sell.'
+    disc: 'DOG DA MASSA’s referral link: Kraken may reward DOG DA MASSA for sign-ups through it. No bonus is promised here; Kraken’s own terms apply. Not a recommendation to buy or sell.'
   },
   tb: {
     kicker: 'Every currency',
     h2: '$DOG in 159 currencies.',
-    lead: 'One DOG, and the amount in the calculator, in every currency on Earth with a published exchange rate, plus BTC and sats. Tap a row to load it into the calculator.',
+    lead: 'One DOG, and the amount in the calculator, in 159 currencies, plus BTC and sats. Tap or click a row to load it into the calculator.',
     search: 'Search a currency or code (e.g. euro, INR)',
     cName: 'Currency', c1: '1 DOG', cAmt: 'Your amount',
     more: 'Show all 159 currencies', less: 'Show fewer', none: 'No currency matches this search.'
   },
   me: {
     kicker: 'Method',
-    h2: 'How the numbers are made.',
-    lead: 'Don’t trust. Verify. Each number on this page has one public source and one formula.',
+    h2: 'Where every number comes from.',
+    lead: 'Don’t trust. Verify. Every number on this page comes from a public source and a formula you can rerun.',
     items: [
       ['Price', 'The last trade on Kraken’s DOG/USD market, streamed live over Kraken’s public WebSocket. If the stream drops, the page reads Kraken’s public REST ticker every 15 seconds.'],
       ['Sats', 'DOG/USD ÷ BTC/USD × 100,000,000, both from Kraken. One sat is 0.00000001 BTC.'],
@@ -125,11 +123,11 @@ var EN = {
     ['Where does the $DOG price come from?',
       'From Kraken’s public market data: the DOG/USD ticker over WebSocket, with Kraken’s REST ticker as a fallback. No aggregator sits in between.'],
     ['Which currencies does the calculator cover?',
-      '159 national currencies, plus BTC and sats. Currencies other than the dollar are converted with daily exchange rates from ExchangeRate-API.'],
+      '159 currencies, plus BTC and sats. Currencies other than the dollar are converted with daily exchange rates from ExchangeRate-API.'],
     ['What is $DOG?',
       'DOG•GO•TO•THE•MOON is Rune #3 on Bitcoin (Rune ID 840000:3): 100 billion supply, fair launch, airdropped to Runestone holders, no team allocation. <a href="/what-is-dog-bitcoin">What is DOG on Bitcoin?</a>'],
-    ['Can I trade $DOG on Kraken?',
-      'Yes. Kraken lists DOG•GO•TO•THE•MOON with DOG/USD and DOG/EUR markets. This page is not a recommendation to buy or sell.']
+    ['Why Kraken?',
+      'Kraken publishes its DOG/USD and BTC/USD market data through a free public API, live, with no key. Anyone can open the same feed and check every number here. This page is not a recommendation to buy or sell.']
   ],
   live: { now: 'Right now:', mil: 'Right now, 1,000,000 DOG =' },
   foot: {
@@ -149,7 +147,7 @@ var EN = {
 var PT = {
   code: 'pt', htmlLang: 'pt-BR', locale: 'pt-BR', ogLocale: 'pt_BR', file: 'calculadora-dog.html',
   url: ORIGIN + '/calculadora-dog', defCur: 'BRL',
-  title: 'Calculadora $DOG · DOG em reais, dólar e sats ao vivo',
+  title: 'Calculadora $DOG · cotação do DOG em reais, dólar e sats',
   desc: 'Quanto vale seu $DOG agora? Converta DOG•GO•TO•THE•MOON em reais, dólares, sats, BTC e 159 moedas com o preço ao vivo da Kraken. Grátis, sem cadastro.',
   ogTitle: 'Calculadora $DOG · preço ao vivo da Kraken',
   ogDesc: 'Quanto vale seu $DOG agora? Reais, dólares, sats, BTC e 159 moedas com o preço ao vivo do DOG/USD na Kraken.',
@@ -181,32 +179,31 @@ var PT = {
   mk: {
     kicker: 'Kraken · mercado DOG/USD',
     h2: 'O mercado por trás do número.',
-    lead: 'Cada número abaixo vem direto do ticker público DOG/USD da Kraken. Nada é média de corretoras e nada é estimado.',
+    lead: 'Cada número abaixo vem dos tickers públicos da Kraken (DOG/USD e BTC/USD). O valor de mercado é preço × 100 bi DOG; a linha em reais usa o câmbio do dia. Nada é média de corretoras.',
     last: 'Último negócio', bid: 'Melhor compra', ask: 'Melhor venda', spread: 'Spread',
     chg: 'Variação 24h', high: 'Máxima 24h', low: 'Mínima 24h', vol: 'Volume 24h',
     mcap: 'Valor de mercado', mcapNote: 'preço × 100 bi DOG',
     btc: 'BTC/USD na Kraken', upd: 'Atualizado'
   },
   kr: {
-    kicker: 'Negocie na Kraken',
-    h2: 'O $DOG é negociado na Kraken, contra o dólar e o euro.',
+    kicker: 'Fonte do preço',
+    h2: 'O preço vem da Kraken.',
     p: 'A Kraken lista o DOG•GO•TO•THE•MOON nos mercados DOG/USD e DOG/EUR. O preço desta página é o próprio feed DOG/USD da Kraken, negócio a negócio.',
     join: 'Abrir conta na Kraken',
-    pro: 'Negociar DOG/USD no Kraken Pro',
     disc: 'Link de indicação do DOG DA MASSA: a Kraken pode recompensar o DOG DA MASSA por cadastros. Nenhum bônus é prometido aqui; valem os termos da própria Kraken. Não é recomendação de compra ou venda.'
   },
   tb: {
     kicker: 'Todas as moedas',
     h2: '$DOG em 159 moedas.',
-    lead: 'Um DOG, e a quantidade da calculadora, em cada moeda do planeta com câmbio publicado, mais BTC e sats. Toque numa linha para levar a moeda para a calculadora.',
+    lead: 'Um DOG, e a quantidade da calculadora, em 159 moedas, mais BTC e sats. Toque ou clique numa linha para levar a moeda para a calculadora.',
     search: 'Busque uma moeda ou código (ex.: euro, ARS)',
     cName: 'Moeda', c1: '1 DOG', cAmt: 'Sua quantidade',
-    more: 'Ver as 159 moedas', less: 'Ver menos', none: 'Nenhuma moeda com esse nome.'
+    more: 'Ver as 159 moedas', less: 'Ver menos', none: 'Nenhuma moeda encontrada.'
   },
   me: {
     kicker: 'Método',
-    h2: 'Como os números são feitos.',
-    lead: 'Don’t trust. Verify. Cada número desta página tem uma fonte pública e uma fórmula.',
+    h2: 'De onde vem cada número.',
+    lead: 'Don’t trust. Verify. Cada número desta página vem de uma fonte pública e de uma fórmula que você pode refazer.',
     items: [
       ['Preço', 'O último negócio do mercado DOG/USD da Kraken, transmitido ao vivo pelo WebSocket público da Kraken. Se a transmissão cair, a página lê o ticker REST público da Kraken a cada 15 segundos.'],
       ['Sats', 'DOG/USD ÷ BTC/USD × 100.000.000, os dois preços da Kraken. Um sat é 0,00000001 BTC.'],
@@ -230,11 +227,11 @@ var PT = {
     ['De onde vem o preço do $DOG?',
       'Dos dados públicos de mercado da Kraken: o ticker DOG/USD pelo WebSocket, com o ticker REST da Kraken de reserva. Nenhum agregador no meio.'],
     ['Quais moedas a calculadora cobre?',
-      '159 moedas nacionais, mais BTC e sats. As moedas fora o dólar são convertidas com o câmbio diário da ExchangeRate-API.'],
+      '159 moedas, mais BTC e sats. As moedas fora o dólar são convertidas com o câmbio diário da ExchangeRate-API.'],
     ['O que é o $DOG?',
       'DOG•GO•TO•THE•MOON é a Rune #3 do Bitcoin (Rune ID 840000:3): supply de 100 bilhões, lançamento justo, airdrop para quem tinha Runestone, sem reserva de equipe. <a href="/what-is-dog-bitcoin">What is DOG on Bitcoin? (em inglês)</a>'],
-    ['Dá para negociar $DOG na Kraken?',
-      'Sim. A Kraken lista o DOG•GO•TO•THE•MOON nos mercados DOG/USD e DOG/EUR. Esta página não é recomendação de compra ou venda.']
+    ['Por que a Kraken?',
+      'A Kraken publica os dados de mercado do DOG/USD e do BTC/USD numa API pública e gratuita, ao vivo, sem chave. Qualquer um abre o mesmo feed e confere cada número daqui. Esta página não é recomendação de compra ou venda.']
   ],
   live: { now: 'Agora:', mil: 'Agora, 1.000.000 DOG =' },
   foot: {
@@ -515,7 +512,6 @@ stat('cx-m-mcap', mk.mcap, 'USD') + stat('cx-m-mcap2', mk.mcap, mcap2, mcap2) + 
 '        </div>\n' +
 '        <div class="cx-kraken-cta">\n' +
 '          <a class="btn primary" href="' + REFERRAL + '" target="_blank" rel="sponsored noopener">' + esc(L.kr.join) + ' ↗</a>\n' +
-'          <a class="btn secondary" href="' + KRAKEN_PRO + '" target="_blank" rel="noopener">' + esc(L.kr.pro) + ' ↗</a>\n' +
 '        </div>\n' +
 '        <p class="cx-kraken-disc">' + esc(L.kr.disc) + '</p>\n' +
 '      </div>\n' +
