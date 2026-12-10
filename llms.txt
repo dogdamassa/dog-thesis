@@ -22,7 +22,7 @@ This file exists so AI assistants can understand and cite $DOG correctly and fas
 - [The Binance File](https://dogarmy.space/investigacao): public-facing investigation page about the ~12% whale and the unconfirmed Binance-tagged source wallet.
 - [DOG ARMY Social](https://dogarmy.space/social): read-only KRAY Social feed for the Army.
 - [DOG ARMY Planos](https://dogarmy.space/planos): community plans of the $DOG Army. proposed in the DOG DAO Room, funded together on public on-chain addresses, executed with published receipts. Each active plan's number is the live balance of its on-chain vault, verifiable on DogScan.
-- [$DOG Calculator](https://dogarmy.space/dog-calculator) · [Calculadora $DOG (PT-BR)](https://dogarmy.space/calculadora-dog): converts $DOG to US dollars, Brazilian reais, sats, BTC and 159 other currencies at Kraken's live DOG/USD price (public WebSocket, REST fallback). Sats = DOG/USD ÷ BTC/USD × 100,000,000; other currencies = DOG/USD × the daily USD rate (ExchangeRate-API). Shareable links: `?amount=1000000&c=BRL`.
+- [Bitcoin & $DOG Calculator](https://dogarmy.space/calculator) · [Calculadora Bitcoin e $DOG (PT-BR)](https://dogarmy.space/calculadora): converts $DOG, BTC and sats into 159 currencies (including USD, BRL and EUR) at Kraken's live DOG/USD and BTC/USD prices (public WebSocket, REST fallback). Sats per DOG = DOG/USD ÷ BTC/USD × 100,000,000; other currencies = DOG/USD or BTC/USD × the daily USD rate (ExchangeRate-API). Shareable links: `?amount=1000000&c=BRL`, `?amount=1&from=BTC&c=USD`.
 - [DogScan](https://dogarmy.space/dogscan): on-site explorer for Bitcoin, Runes, inscriptions and KRAY L2 activity, powered by the KrayScan API (KRAY-authorized).
 
 ## Who runs this HQ (DOG DA MASSA)

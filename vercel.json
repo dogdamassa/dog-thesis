@@ -28,6 +28,8 @@
     }
   ],
   "redirects": [
+    { "source": "/dog-calculator", "destination": "/calculator", "permanent": true },
+    { "source": "/calculadora-dog", "destination": "/calculadora", "permanent": true },
     {
       "source": "/(.*)",
       "has": [

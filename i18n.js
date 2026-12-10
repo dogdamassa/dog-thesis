@@ -122,7 +122,7 @@ window.DOG_I18N = {
     "rd.flnote": "APIs públicas das CEX (Kraken · Gate · Bitget · MEXC · CoinEx · BigONE). Cada barra mostra a pressão de compra (verde) vs venda (vermelho) numa janela recente de trades; \"net\" = compras menos vendas. \"Ordens grandes\" = compras/vendas ≥ 5M $DOG dessa janela — uma foto, não o dia inteiro. Clique numa corretora para conferir.",
     "rd.mkh": "📊 Mercado da $DOG · preço, futuros e liquidações",
     "rd.mknote": "Preço e market cap: CoinGecko. Futuros: só o que tem API pública verificável — CoinEx mais o pequeno perp da Kraken Futures (o da Gate está em delisting, com open interest zerado). Liquidações: feed público da CoinEx. Agregadores mostram totais parecidos somando corretoras sem API pública; aqui, o que não dá pra verificar, não entra.",
-    "rd.calc": "Converta $DOG em reais, dólares, sats e 159 moedas com o preço ao vivo da Kraken na Calculadora $DOG →",
+    "rd.calc": "Converta $DOG e bitcoin em reais, dólares, sats e 159 moedas com os preços ao vivo da Kraken na calculadora →",
     "rd.lqh": "🌊 Mapa de liquidez · onde o dinheiro real está no book",
     "rd.lqsub": "Quanto dinheiro real está esperando pra comprar ou vender $DOG agora — e em quais preços. Tudo de order books públicos, tudo verificável.",
     "rd.lqbuild": "⏳ O mapa se preenche hora a hora — cada coluna é um snapshot do book",
@@ -826,7 +826,7 @@ window.DOG_I18N = {
     "nav.web3": "Social Space",
     "nav.market": "DogMarket",
     "nav.more": "Mais",
-    "nav.calc": "Calculadora $DOG",
+    "nav.calc": "Calculadora",
     "w3.eyebrow": "Social Space · Origin Layer",
     "w3.h1": "Sua patente vive <span>no Bitcoin.</span>",
     "w3.sub": "Sem cadastro, sem e-mail, sem senha. Conecte sua KRAY Wallet e esta página lê a blockchain: sua $DOG, sua Runestone, seu Dog Social Club. O que você segura é o que você é.",
@@ -1124,7 +1124,7 @@ window.DOG_I18N = {
     "rd.flnote": "APIs públicas de los CEX (Kraken · Gate · Bitget · MEXC · CoinEx · BigONE). Cada barra muestra la presión de compra (verde) vs venta (rojo) en una ventana reciente de trades; \"net\" = compras menos ventas. \"Órdenes grandes\" = compras/ventas ≥ 5M $DOG de esa ventana — una foto, no el día entero. Haz clic en un exchange para verificar.",
     "rd.mkh": "📊 Mercado de $DOG · precio, futuros y liquidaciones",
     "rd.mknote": "Precio y market cap: CoinGecko. Futuros: solo lo que tiene API pública verificable — CoinEx más el pequeño perp de Kraken Futures (el de Gate está en delisting, con open interest en cero). Liquidaciones: feed público de CoinEx. Los agregadores muestran totales parecidos sumando exchanges sin API pública; aquí, lo que no se puede verificar, no entra.",
-    "rd.calc": "Convierte $DOG a dólares, reales, sats y 159 monedas con el precio en vivo de Kraken en la Calculadora $DOG →",
+    "rd.calc": "Convierte $DOG y bitcoin a dólares, reales, sats y 159 monedas con los precios en vivo de Kraken en la calculadora →",
     "rd.lqh": "🌊 Mapa de liquidez · dónde está el dinero real en el book",
     "rd.lqsub": "Cuánto dinero real está esperando para comprar o vender $DOG ahora — y a qué precios. Todo de order books públicos, todo verificable.",
     "rd.lqbuild": "⏳ El mapa se llena hora a hora — cada columna es un snapshot del book",
@@ -1834,7 +1834,7 @@ window.DOG_I18N = {
     "nav.web3": "Social Space",
     "nav.market": "DogMarket",
     "nav.more": "Más",
-    "nav.calc": "Calculadora $DOG",
+    "nav.calc": "Calculadora",
     "w3.eyebrow": "Social Space · Origin Layer",
     "w3.h1": "Tu rango vive <span>en Bitcoin.</span>",
     "w3.sub": "Sin registro, sin correo, sin contraseña. Conecta tu KRAY Wallet y esta página lee la blockchain: tus $DOG, tu Runestone, tu Dog Social Club. Lo que sostienes es lo que eres.",
@@ -2056,7 +2056,7 @@ window.DOG_I18N = {
   var baseline = {};
   var baseHref = {};
   /* Pages written statically in ONE language (the $DOG Calculator: EN at
-     /dog-calculator, PT-BR at /calculadora-dog) pin it with
+     /calculator, PT-BR at /calculadora) pin it with
      <html data-lang-pin="en|pt">: the nav follows the page, the choice is not
      saved, and the switcher moves to the page's hreflang twin instead. */
   var PIN = document.documentElement.getAttribute("data-lang-pin");
@@ -2078,7 +2078,7 @@ window.DOG_I18N = {
       var k = el.getAttribute("data-i18n");
       var v = (lang === "en") ? baseline[k] : (d[k] != null ? d[k] : baseline[k]);
       if (v != null) el.innerHTML = v;
-      /* links with a per-language target: data-href-pt="/calculadora-dog" */
+      /* links with a per-language target: data-href-pt="/calculadora" */
       if (el.hasAttribute("data-href-en") || el.hasAttribute("data-href-" + lang)) {
         if (!(k in baseHref)) baseHref[k] = el.getAttribute("href");
         el.setAttribute("href", el.getAttribute("data-href-" + lang) || baseHref[k]);

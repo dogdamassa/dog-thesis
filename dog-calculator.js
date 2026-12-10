@@ -1,9 +1,10 @@
-/* DOG ARMY. $DOG Calculator (/dog-calculator EN, /calculadora-dog PT-BR).
-   Price: the last trade of Kraken DOG/USD over Kraken's public WebSocket v2
-   (ticker channel); Kraken's public REST ticker fills the first paint and
-   takes over every 15 s if the stream drops.
-   Sats = DOG/USD / BTC/USD x 100,000,000 (both Kraken).
-   Other currencies = DOG/USD x the daily USD rate from /api/cg?kind=fx.
+/* DOG ARMY. Bitcoin & $DOG Calculator (/calculator EN, /calculadora PT-BR).
+   Prices: the last trades of Kraken DOG/USD and BTC/USD over Kraken's public
+   WebSocket v2 (ticker channel); Kraken's public REST ticker fills the first
+   paint and takes over every 15 s if the stream drops.
+   Everything converts through USD: 1 DOG = DOG/USD, 1 BTC = BTC/USD,
+   1 sat = BTC/USD / 100,000,000, 1 unit of a fiat currency = 1 / its daily
+   USD rate from /api/cg?kind=fx.
    External file on purpose: the CSP allows no inline script. */
 (function () {
   'use strict';
@@ -17,11 +18,11 @@
   var LOC = LANG === 'pt' ? 'pt-BR' : 'en-US';
   var S = {
     en: {
-      live: 'Live · Kraken DOG/USD', poll: 'Kraken REST · every 15 s', retry: 'Kraken unreachable, retrying…',
+      live: 'Live · Kraken DOG/USD · BTC/USD', poll: 'Kraken REST · every 15 s', retry: 'Kraken unreachable, retrying…',
       copied: 'Link copied', fxDown: 'Exchange rates unavailable right now: USD, BTC and sats still work.'
     },
     pt: {
-      live: 'Ao vivo · Kraken DOG/USD', poll: 'Kraken REST · a cada 15 s', retry: 'Sem conexão com a Kraken, tentando de novo…',
+      live: 'Ao vivo · Kraken DOG/USD · BTC/USD', poll: 'Kraken REST · a cada 15 s', retry: 'Sem conexão com a Kraken, tentando de novo…',
       copied: 'Link copiado', fxDown: 'Câmbio indisponível agora: USD, BTC e sats continuam funcionando.'
     }
   }[LANG];
@@ -35,17 +36,21 @@
   function $(id) { return document.getElementById(id); }
   var el = {
     status: $('cx-status'), live: $('cx-live'), p0: $('cx-p0'), p1: $('cx-p1'), p2: $('cx-p2'), chg: $('cx-chg'),
-    dog: $('cx-dog'), val: $('cx-val'), cur: $('cx-cur'), curlbl: $('cx-curlbl'),
+    b0: $('cx-b0'), bchg: $('cx-bchg'),
+    dog: $('cx-dog'), val: $('cx-val'), cur: $('cx-cur'), curlbl: $('cx-curlbl'), asset: $('cx-asset'), assetlbl: $('cx-assetlbl'),
     result: $('cx-result'), also: $('cx-also'), share: $('cx-share'),
     thAmt: $('cx-th-amt'), search: $('cx-search'), none: $('cx-none'), toggle: $('cx-toggle'), table: $('cx-table')
   };
   var shareLabel = el.share ? el.share.textContent : '';
+  var btcLogo = document.querySelector('img.cx-btc');
+  var BTC_SRC = btcLogo ? btcLogo.getAttribute('src') : '/public/bitcoin-logo.svg';
+  var ASSETS = { DOG: 1e6, BTC: 1, SATS: 1e5 }; /* the default amount of each coin */
 
   var st = {
-    dog: null, btc: null, bid: null, ask: null, high: null, low: null, vol: null, vwap: null, chg: null,
+    dog: null, btc: null, bid: null, ask: null, high: null, low: null, vol: null, vwap: null, chg: null, btcChg: null,
     ts: null, rates: { USD: 1 }, fx: 'loading',
     amount: Number(body.getAttribute('data-amount')) || 1e6,
-    cur: body.getAttribute('data-cur') || 'USD',
+    cur: body.getAttribute('data-cur') || 'USD', asset: 'DOG',
     edited: 'dog', typed: null, mode: 'connecting', touched: false
   };
 
@@ -72,6 +77,7 @@
     if (!ok(v)) return '—';
     if (cur === 'SATS') return num(v) + ' sats';
     if (cur === 'BTC') return num(v) + ' BTC';
+    if (cur === 'DOG') return dogs(v) + ' DOG';
     var a = Math.abs(v), key, o = { style: 'currency', currency: cur };
     if (a !== 0 && a < 1) {
       key = cur + (price ? ':p' : ':s');
@@ -95,11 +101,19 @@
     if (!ok(v)) return '';
     var a = Math.abs(v);
     if (cur === 'DOG') return dogs(v);
-    if (a !== 0 && a < 1) return nf('fs', { maximumSignificantDigits: 6 }).format(v);
     if (cur === 'BTC') return nf('fb', { maximumFractionDigits: 8 }).format(v);
+    if (a !== 0 && a < 1) return nf('fs', { maximumSignificantDigits: 6 }).format(v);
+    if (cur === 'SATS') return nf('f2', { maximumFractionDigits: 2 }).format(v);
     if (a >= 1e5) return nf('f0', { maximumFractionDigits: 0 }).format(v);
     return nf('m2', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
   }
+
+  /* an amount of the coin being converted, with its unit */
+  function amt(v, a) {
+    if (!ok(v)) return '—';
+    return field(v, a) + (a === 'SATS' ? ' sats' : ' ' + a);
+  }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   /* "1.000.000", "1,000,000", "2,5mi", "500k", "1b", "R$ 30" */
   var MULT = { k: 1e3, mil: 1e3, mi: 1e6, mm: 1e6, m: 1e6, mn: 1e6, bi: 1e9, bn: 1e9, b: 1e9, tri: 1e12, t: 1e12 };
@@ -128,15 +142,21 @@
     return ok(v) && v >= 0 ? v * mult : null;
   }
 
-  /* value of 1 DOG in a unit; null while the needed price or rate is missing */
-  function perDog(cur) {
-    if (!ok(st.dog)) return null;
-    if (cur === 'USD') return st.dog;
-    if (cur === 'SATS') return ok(st.btc) && st.btc > 0 ? st.dog / st.btc * 1e8 : null;
-    if (cur === 'BTC') return ok(st.btc) && st.btc > 0 ? st.dog / st.btc : null;
-    var r = st.rates[cur];
-    return ok(r) ? st.dog * r : null;
+  /* USD value of one unit; null while the needed price or rate is missing */
+  function usd(x) {
+    if (x === 'USD') return 1;
+    if (x === 'DOG') return ok(st.dog) && st.dog > 0 ? st.dog : null;
+    if (x === 'BTC') return ok(st.btc) && st.btc > 0 ? st.btc : null;
+    if (x === 'SATS') return ok(st.btc) && st.btc > 0 ? st.btc / 1e8 : null;
+    var r = st.rates[x];
+    return ok(r) && r > 0 ? 1 / r : null;
   }
+  /* value of one unit of a in unit b */
+  function per(a, b) {
+    var x = usd(a), y = usd(b);
+    return ok(x) && ok(y) ? x / y : null;
+  }
+  function perDog(cur) { return per('DOG', cur); }
 
   function txt(node, t) { if (node && node.textContent !== t) node.textContent = t; }
 
@@ -146,7 +166,7 @@
     Array.prototype.forEach.call(el.table.querySelectorAll('tbody tr'), function (tr) {
       rows.push({
         tr: tr, c: tr.getAttribute('data-c'),
-        v1: tr.querySelector('.cx-v1'), va: tr.querySelector('.cx-va'),
+        v1: tr.querySelector('.cx-v1'), vb: tr.querySelector('.cx-vb'), va: tr.querySelector('.cx-va'),
         key: (tr.textContent || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
       });
     });
@@ -181,34 +201,59 @@
       var u = node.getAttribute('data-u');
       txt(node, money(perDog(u), u, true));
     });
-    if (el.chg) {
-      txt(el.chg, ok(st.chg) ? pct(st.chg) + ' 24h' : '');
-      el.chg.className = 'cx-chg' + (ok(st.chg) ? (st.chg >= 0 ? ' up' : ' down') : '');
+    [[el.chg, st.chg], [el.bchg, st.btcChg]].forEach(function (c) {
+      if (!c[0]) return;
+      txt(c[0], ok(c[1]) ? pct(c[1]) + ' 24h' : '');
+      c[0].className = 'cx-chg' + (ok(c[1]) ? (c[1] >= 0 ? ' up' : ' down') : '');
+    });
+    if (el.b0) {
+      var bu = el.b0.getAttribute('data-u');
+      txt(el.b0, money(per('BTC', bu), bu));
     }
   }
 
+  var lastAlso = null;
   function paintConverter() {
-    var p = perDog(st.cur);
+    var A = st.asset;
+    var p = per(A, st.cur);
     if (st.edited === 'val' && ok(p) && p > 0 && ok(st.typed)) st.amount = st.typed / p;
     var worth = ok(p) ? st.amount * p : null;
     if (document.activeElement !== el.val && st.edited === 'dog') el.val.value = field(worth, st.cur);
-    if (document.activeElement !== el.dog && st.edited === 'val') el.dog.value = field(st.amount, 'DOG');
+    if (document.activeElement !== el.dog && st.edited === 'val') el.dog.value = field(st.amount, A);
     txt(el.curlbl, st.cur);
-    txt(el.result, dogs(st.amount) + ' DOG = ' + money(worth, st.cur));
+    txt(el.assetlbl, A);
+    if (form.getAttribute('data-asset') !== A) form.setAttribute('data-asset', A);
+    txt(el.result, amt(st.amount, A) + ' = ' + money(worth, st.cur));
 
+    /* the line under the result: sats per DOG (with the Bitcoin logo), the
+       amount in a second currency, and what one unit of the currency buys */
     var also = [];
-    var extra = LANG === 'pt' ? ['SATS', 'USD', 'BRL'] : ['SATS', 'USD', 'EUR'];
-    extra.forEach(function (u) {
-      if (u === st.cur || also.length >= 2) return;
-      var q = perDog(u);
-      if (ok(q)) also.push('≈ ' + money(st.amount * q, u));
-    });
-    if (ok(p) && p > 0) also.push((st.cur === 'SATS' ? '1 sat' : money(1, st.cur)) + ' = ' + dogs(1 / p) + ' DOG');
-    var needsFx = st.cur !== 'USD' && st.cur !== 'SATS' && st.cur !== 'BTC';
-    txt(el.also, needsFx && st.fx === 'down' ? S.fxDown : also.join(' · '));
-    txt(el.thAmt, dogs(st.amount) + ' DOG');
+    if (A === 'DOG') {
+      var s = per('DOG', 'SATS');
+      if (ok(s)) also.push({ btc: true, t: '1 DOG = ' + money(s, 'SATS', true) });
+    } else {
+      var d = per(A, 'DOG');
+      if (ok(d)) also.push({ btc: true, t: (A === 'BTC' ? '1 BTC' : '1 sat') + ' = ' + dogs(d) + ' DOG' });
+    }
+    var extra = LANG === 'pt' ? ['USD', 'BRL'] : ['EUR', 'USD'];
+    for (var i = 0; i < extra.length; i++) {
+      if (extra[i] === st.cur) continue;
+      var q = per(A, extra[i]);
+      if (ok(q)) also.push({ t: '≈ ' + money(st.amount * q, extra[i]) });
+      break;
+    }
+    if (ok(p) && p > 0 && st.cur !== A) {
+      var one = st.cur === 'SATS' ? '1 sat' : (st.cur === 'BTC' || st.cur === 'DOG' ? '1 ' + st.cur : money(1, st.cur));
+      also.push({ t: one + ' = ' + (A === 'BTC' ? money(1e8 / p, 'SATS') : amt(1 / p, A)) });
+    }
+    var needsFx = !/^(USD|SATS|BTC|DOG)$/.test(st.cur);
+    var html = needsFx && st.fx === 'down' ? esc(S.fxDown) : also.map(function (x) {
+      return '<span class="cx-also-i">' + (x.btc ? '<img class="cx-btc" src="' + BTC_SRC + '" alt="" width="15" height="15">' : '') + esc(x.t) + '</span>';
+    }).join('<span class="cx-sep" aria-hidden="true">·</span>');
+    if (html !== lastAlso) { el.also.innerHTML = html; lastAlso = html; }
+    txt(el.thAmt, amt(st.amount, A));
 
-    Array.prototype.forEach.call(form.querySelectorAll('.cx-chip'), function (b) {
+    Array.prototype.forEach.call(form.querySelectorAll('.cx-chips:not(.cx-amts) .cx-chip, .cx-amts[data-for="' + A + '"] .cx-chip'), function (b) {
       var on = b.hasAttribute('data-cur') ? b.getAttribute('data-cur') === st.cur
         : Math.abs(Number(b.getAttribute('data-amount')) - st.amount) < 1e-9;
       b.classList.toggle('on', on);
@@ -242,8 +287,9 @@
 
   function paintTable() {
     rows.forEach(function (r) {
-      var p = perDog(r.c);
-      txt(r.v1, money(p, r.c, true));
+      txt(r.v1, money(per('DOG', r.c), r.c, true));
+      txt(r.vb, money(per('BTC', r.c), r.c));
+      var p = per(st.asset, r.c);
       txt(r.va, ok(p) ? money(p * st.amount, r.c) : '—');
       r.tr.classList.toggle('cx-sel', r.c === st.cur);
     });
@@ -251,12 +297,12 @@
 
   function paintFaq() {
     faqLive.forEach(function (s) {
-      var c = s.getAttribute('data-cur');
-      var p = perDog(c);
+      var c = s.getAttribute('data-cur'), kind = s.getAttribute('data-live');
+      var p = per(kind === 'btc' ? 'BTC' : 'DOG', c);
       if (!ok(p)) { txt(s, ''); return; }
-      txt(s, s.getAttribute('data-live') === 'mil'
+      txt(s, kind === 'mil'
         ? body.getAttribute('data-mil') + ' ' + money(p * 1e6, c) + '.'
-        : body.getAttribute('data-now') + ' 1 DOG = ' + money(p, c, true) + '.');
+        : body.getAttribute('data-now') + (kind === 'btc' ? ' 1 BTC = ' + money(p, c) : ' 1 DOG = ' + money(p, c, true)) + '.');
     });
   }
 
@@ -279,8 +325,9 @@
   /* ---------- shareable state (?amount=&c=), written only after the visitor acts ---------- */
   var urlTimer = null;
   function shareUrl() {
-    var a = Math.round(st.amount * 1e5) / 1e5;
-    return location.origin + location.pathname + '?amount=' + encodeURIComponent(String(a)) + '&c=' + encodeURIComponent(st.cur);
+    var a = Math.round(st.amount * 1e8) / 1e8;
+    return location.origin + location.pathname + '?amount=' + encodeURIComponent(String(a)) + '&c=' + encodeURIComponent(st.cur) +
+      (st.asset !== 'DOG' ? '&from=' + st.asset : '');
   }
   function syncUrl() {
     if (!st.touched || !history.replaceState) return;
@@ -299,6 +346,8 @@
   (function readUrl() {
     try {
       var q = new URLSearchParams(location.search);
+      var f = String(q.get('from') || '').toUpperCase();
+      if (ASSETS[f]) { st.asset = f; st.amount = ASSETS[f]; }
       var a = parse(q.get('amount'));
       if (ok(a) && a > 0 && a < 1e15) st.amount = a;
       var c = String(q.get('c') || q.get('cur') || '').toUpperCase();
@@ -326,7 +375,7 @@
     st.amount = v; st.edited = 'dog'; st.touched = true;
     syncUrl(); paint();
   });
-  el.dog.addEventListener('blur', function () { el.dog.value = field(st.amount, 'DOG'); });
+  el.dog.addEventListener('blur', function () { el.dog.value = field(st.amount, st.asset); });
   el.val.addEventListener('input', function () {
     var v = parse(el.val.value);
     if (v == null) return;
@@ -339,13 +388,24 @@
     st.edited = 'dog';
   });
   el.cur.addEventListener('change', function () { setCur(el.cur.value); });
+  function setAsset(a) {
+    if (!ASSETS[a] || a === st.asset) return;
+    st.asset = a;
+    st.amount = ASSETS[a];
+    st.edited = 'dog'; st.touched = true;
+    el.asset.value = a;
+    el.dog.value = field(st.amount, a);
+    if (st.cur === a) { st.cur = a === 'DOG' || a === 'SATS' ? (body.getAttribute('data-cur') || 'USD') : 'SATS'; el.cur.value = st.cur; }
+    syncUrl(); paint();
+  }
+  el.asset.addEventListener('change', function () { setAsset(el.asset.value); });
   form.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.cx-chip') : null;
     if (!b) return;
     if (b.hasAttribute('data-cur')) { setCur(b.getAttribute('data-cur')); return; }
     st.amount = Number(b.getAttribute('data-amount'));
     st.edited = 'dog'; st.touched = true;
-    el.dog.value = field(st.amount, 'DOG');
+    el.dog.value = field(st.amount, st.asset);
     syncUrl(); paint();
   });
 
@@ -477,8 +537,9 @@
           if (ok(t.volume)) st.vol = t.volume;
           if (ok(t.vwap)) st.vwap = t.vwap;
           if (ok(t.change_pct)) st.chg = t.change_pct;
-        } else if (t.symbol === 'BTC/USD' && ok(t.last)) {
-          st.btc = t.last;
+        } else if (t.symbol === 'BTC/USD') {
+          if (ok(t.last)) st.btc = t.last;
+          if (ok(t.change_pct)) st.btcChg = t.change_pct;
         }
       });
       st.ts = Date.now();
@@ -509,7 +570,8 @@
   });
 
   el.cur.value = st.cur;
-  el.dog.value = field(st.amount, 'DOG');
+  el.asset.value = st.asset;
+  el.dog.value = field(st.amount, st.asset);
   paint();
   loadFx();
   rest();

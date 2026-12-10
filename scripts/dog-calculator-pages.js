@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-/* DOG ARMY. Generates the $DOG Calculator pages from one template (clean,
-   white, standalone: no site nav or styles.css; DOG ARMY only in the footer):
-     dog-calculator.html  (EN, default currency USD)
-     calculadora-dog.html (PT-BR, default currency BRL)
+/* DOG ARMY. Generates the Bitcoin & $DOG Calculator pages from one template
+   (clean, white, standalone: no site nav or styles.css; DOG ARMY only in the
+   footer):
+     calculator.html  -> /calculator  (EN, default currency USD)
+     calculadora.html -> /calculadora (PT-BR, default currency BRL)
    Both are static HTML on purpose: search engines read the full text, the
    currency names and the FAQ without running JavaScript. The live numbers are
    filled by /dog-calculator.js (Kraken WebSocket + REST, daily FX rates).
@@ -42,35 +43,40 @@ function esc(s) {
 function strip(html) { return String(html).replace(/<[^>]+>/g, ''); }
 
 var EN = {
-  code: 'en', htmlLang: 'en', locale: 'en-US', ogLocale: 'en_US', file: 'dog-calculator.html',
-  url: ORIGIN + '/dog-calculator', defCur: 'USD',
-  title: '$DOG Price Calculator · DOG to USD, sats, 159 currencies',
-  desc: 'Convert $DOG (DOG•GO•TO•THE•MOON) to US dollars, sats, BTC, euros, Brazilian reais and 159 world currencies at Kraken’s live DOG/USD price. Free, no sign-up.',
-  ogTitle: '$DOG Calculator · live Kraken price',
-  ogDesc: 'How much is your $DOG worth right now? Dollars, sats, BTC and 159 currencies at Kraken’s live DOG/USD price.',
-  ogAlt: '$DOG Calculator: DOG to USD, BRL, EUR, sats and 159 currencies at the live Kraken price.',
-  appName: '$DOG Calculator',
-  h1: '<span>$DOG</span> Calculator',
-  tag: 'DOG to dollars, sats, BTC and 159 currencies, live from Kraken.',
+  code: 'en', htmlLang: 'en', locale: 'en-US', ogLocale: 'en_US', file: 'calculator.html',
+  url: ORIGIN + '/calculator', defCur: 'USD', og: '/public/og-calculator-en.png',
+  title: 'Bitcoin & $DOG Calculator · BTC, sats and DOG to USD, live',
+  desc: 'Convert bitcoin, sats and $DOG (DOG•GO•TO•THE•MOON) into 159 currencies, including US dollars, euros and Brazilian reais, at Kraken’s live BTC/USD and DOG/USD prices. Free, no sign-up.',
+  ogTitle: 'Bitcoin & $DOG Calculator · live Kraken prices',
+  ogDesc: 'BTC, sats and $DOG in 159 currencies, including dollars, euros and reais, at Kraken’s live prices.',
+  ogAlt: 'Bitcoin & $DOG Calculator: BTC, sats and DOG in 159 currencies, including USD, EUR and BRL, at live Kraken prices.',
+  appName: 'Bitcoin & $DOG Calculator',
+  h1: 'Bitcoin &amp; <span>$DOG</span> Calculator',
+  tag: 'BTC, sats and DOG in 159 currencies, live from Kraken.',
   liveLbl: '1 DOG =',
   connecting: 'Connecting to Kraken…',
   langName: 'English',
   heroUnits: 'USD SATS EUR',
   form: {
-    title: 'Convert $DOG',
-    have: 'Amount of $DOG',
+    have: 'Amount',
+    asset: 'Coin to convert',
     worth: 'Worth',
     cur: 'Currency',
     quick: 'Quick amounts',
-    amounts: [['100000', '100K'], ['1000000', '1M'], ['10000000', '10M'], ['100000000', '100M'], ['1000000000', '1B']],
-    quickCur: 'USD EUR SATS BTC GBP BRL',
+    amounts: {
+      DOG: [['100000', '100K'], ['1000000', '1M'], ['10000000', '10M'], ['100000000', '100M'], ['1000000000', '1B']],
+      BTC: [['0.001', '0.001'], ['0.01', '0.01'], ['0.1', '0.1'], ['0.5', '0.5'], ['1', '1']],
+      SATS: [['1000', '1K'], ['10000', '10K'], ['100000', '100K'], ['1000000', '1M'], ['10000000', '10M']]
+    },
+    quickCur: 'USD EUR BRL SATS BTC DOG',
     hint: 'Shortcuts work: 500k, 2m, 1b.',
     share: 'Copy link',
-    groupBtc: 'Bitcoin',
+    groupBtc: 'Bitcoin and $DOG',
     groupPop: 'Popular',
     groupAll: 'Every currency (A–Z)',
     sats: 'Sats (satoshis)',
-    btc: 'Bitcoin (BTC)'
+    btc: 'Bitcoin (BTC)',
+    dog: '$DOG (DOG•GO•TO•THE•MOON)'
   },
   mk: {
     h2: 'The DOG/USD market on Kraken',
@@ -81,24 +87,25 @@ var EN = {
     btc: 'BTC/USD on Kraken', upd: 'Last update'
   },
   kr: {
-    src: 'Price: Kraken’s DOG/USD market, trade by trade.',
+    src: 'Prices: Kraken’s DOG/USD and BTC/USD markets, live.',
     join: 'Open a Kraken account',
     disc: 'DOG DA MASSA’s referral link: Kraken may reward DOG DA MASSA for sign-ups through it. No bonus is promised here; Kraken’s own terms apply. Not a recommendation to buy or sell.'
   },
   tb: {
-    h2: '$DOG in 159 currencies',
-    lead: 'One DOG, and the amount in the calculator, in 159 currencies, plus BTC and sats. Tap or click a row to load it into the calculator.',
+    h2: 'Bitcoin and $DOG in 159 currencies',
+    lead: '1 DOG, 1 BTC and the amount in the calculator, in 159 currencies, plus sats. Tap or click a row to load it into the calculator.',
     search: 'Search a currency or code (e.g. euro, INR)',
-    cName: 'Currency', c1: '1 DOG', cAmt: 'Your amount',
+    cName: 'Currency', c1: '1 DOG', c2: '1 BTC', cAmt: 'Your amount',
     more: 'Show all 159 currencies', less: 'Show fewer', none: 'No currency matches this search.'
   },
   me: {
     h2: 'Where every number comes from',
     lead: 'Don’t trust. Verify. Every number on this page comes from a public source and a formula you can rerun.',
     items: [
-      ['Price', 'The last trade on Kraken’s DOG/USD market, streamed live over Kraken’s public WebSocket. If the stream drops, the page reads Kraken’s public REST ticker every 15 seconds.'],
-      ['Sats', 'DOG/USD ÷ BTC/USD × 100,000,000, both from Kraken. One sat is 0.00000001 BTC.'],
-      ['Other currencies', 'DOG/USD × the dollar exchange rate of that currency (ExchangeRate-API, refreshed once a day). For anything other than the dollar this is a conversion, not a quote from a DOG market in that currency.'],
+      ['$DOG price', 'The last trade on Kraken’s DOG/USD market, streamed live over Kraken’s public WebSocket. If the stream drops, the page reads Kraken’s public REST ticker every 15 seconds.'],
+      ['Bitcoin price', 'The last trade on Kraken’s BTC/USD market, from the same live feed. 1 BTC = 100,000,000 sats.'],
+      ['Sats per DOG', 'DOG/USD ÷ BTC/USD × 100,000,000, both from Kraken. One sat is 0.00000001 BTC.'],
+      ['Other currencies', 'DOG/USD or BTC/USD × the dollar exchange rate of that currency (ExchangeRate-API, refreshed once a day). For anything other than the dollar this is a conversion, not a quote from a market in that currency.'],
       ['Market value', 'Price × 100,000,000,000 DOG, the full supply of the Rune.']
     ],
     src: 'Check it yourself:'
@@ -108,16 +115,21 @@ var EN = {
     ['How much is 1 DOG worth in US dollars?',
       'The calculator at the top of this page shows it live: it is the last DOG/USD trade on Kraken, and it moves with every new trade.',
       'now:USD'],
+    ['How much is 1 bitcoin worth in US dollars?',
+      'The calculator shows it live too: the last BTC/USD trade on Kraken. Pick BTC next to the amount to convert any amount of bitcoin.',
+      'btc:USD'],
     ['How many sats is 1 DOG?',
       'Sats per DOG = DOG/USD ÷ BTC/USD × 100,000,000, with both prices from Kraken. One sat is 0.00000001 BTC.',
       'now:SATS'],
+    ['How many sats are in 1 bitcoin?',
+      '100,000,000. One sat (satoshi) is 0.00000001 BTC, the smallest unit of bitcoin. Pick SATS next to the amount to convert sats to dollars or any other currency.'],
     ['How much is 1 million DOG worth?',
       'Type any amount in the calculator. Shortcuts work too: 500k, 1m, 2.5m, 1b.',
       'mil:USD'],
-    ['Where does the $DOG price come from?',
-      'From Kraken’s public market data: the DOG/USD ticker over WebSocket, with Kraken’s REST ticker as a fallback. No aggregator sits in between.'],
+    ['Where do the prices come from?',
+      'From Kraken’s public market data: the DOG/USD and BTC/USD tickers over WebSocket, with Kraken’s REST ticker as a fallback. No aggregator sits in between.'],
     ['Which currencies does the calculator cover?',
-      '159 currencies, plus BTC and sats. Currencies other than the dollar are converted with daily exchange rates from ExchangeRate-API.'],
+      '159 currencies, plus BTC, sats and DOG. Currencies other than the dollar are converted with daily exchange rates from ExchangeRate-API.'],
     ['What is $DOG?',
       'DOG•GO•TO•THE•MOON is Rune #3 on Bitcoin (Rune ID 840000:3): 100 billion supply, fair launch, airdropped to Runestone holders, no team allocation. <a href="/what-is-dog-bitcoin">What is DOG on Bitcoin?</a>'],
     ['Why Kraken?',
@@ -135,35 +147,40 @@ var EN = {
 };
 
 var PT = {
-  code: 'pt', htmlLang: 'pt-BR', locale: 'pt-BR', ogLocale: 'pt_BR', file: 'calculadora-dog.html',
-  url: ORIGIN + '/calculadora-dog', defCur: 'BRL',
-  title: 'Calculadora $DOG · cotação do DOG em reais, dólar e sats',
-  desc: 'Quanto vale seu $DOG agora? Converta DOG•GO•TO•THE•MOON em reais, dólares, sats, BTC e 159 moedas com o preço ao vivo da Kraken. Grátis, sem cadastro.',
-  ogTitle: 'Calculadora $DOG · preço ao vivo da Kraken',
-  ogDesc: 'Quanto vale seu $DOG agora? Reais, dólares, sats, BTC e 159 moedas com o preço ao vivo do DOG/USD na Kraken.',
-  ogAlt: 'Calculadora $DOG: DOG em reais, dólar, euro, sats e 159 moedas com o preço ao vivo da Kraken.',
-  appName: 'Calculadora $DOG',
-  h1: 'Calculadora <span>$DOG</span>',
-  tag: 'DOG em reais, dólar, sats, BTC e 159 moedas, ao vivo pela Kraken.',
+  code: 'pt', htmlLang: 'pt-BR', locale: 'pt-BR', ogLocale: 'pt_BR', file: 'calculadora.html',
+  url: ORIGIN + '/calculadora', defCur: 'BRL', og: '/public/og-calculator-pt.png',
+  title: 'Calculadora Bitcoin e $DOG · BTC, sats e DOG em reais ao vivo',
+  desc: 'Quanto vale seu bitcoin, seus sats e seu $DOG agora? Converta BTC, sats e DOG•GO•TO•THE•MOON em 159 moedas, entre elas real, dólar e euro, com os preços ao vivo da Kraken. Grátis, sem cadastro.',
+  ogTitle: 'Calculadora Bitcoin e $DOG · preços ao vivo da Kraken',
+  ogDesc: 'BTC, sats e $DOG em 159 moedas, entre elas real, dólar e euro, com os preços ao vivo da Kraken.',
+  ogAlt: 'Calculadora Bitcoin e $DOG: BTC, sats e DOG em 159 moedas, entre elas real, dólar e euro, com os preços ao vivo da Kraken.',
+  appName: 'Calculadora Bitcoin e $DOG',
+  h1: 'Calculadora Bitcoin e <span>$DOG</span>',
+  tag: 'BTC, sats e DOG em 159 moedas, ao vivo pela Kraken.',
   liveLbl: '1 DOG =',
   connecting: 'Conectando à Kraken…',
   langName: 'Português',
   heroUnits: 'BRL USD SATS',
   form: {
-    title: 'Converter $DOG',
-    have: 'Quantidade de $DOG',
+    have: 'Quantidade',
+    asset: 'Moeda a converter',
     worth: 'Vale',
     cur: 'Moeda',
     quick: 'Valores rápidos',
-    amounts: [['100000', '100 mil'], ['1000000', '1 mi'], ['10000000', '10 mi'], ['100000000', '100 mi'], ['1000000000', '1 bi']],
-    quickCur: 'BRL USD SATS BTC EUR',
+    amounts: {
+      DOG: [['100000', '100 mil'], ['1000000', '1 mi'], ['10000000', '10 mi'], ['100000000', '100 mi'], ['1000000000', '1 bi']],
+      BTC: [['0.001', '0,001'], ['0.01', '0,01'], ['0.1', '0,1'], ['0.5', '0,5'], ['1', '1']],
+      SATS: [['1000', '1 mil'], ['10000', '10 mil'], ['100000', '100 mil'], ['1000000', '1 mi'], ['10000000', '10 mi']]
+    },
+    quickCur: 'BRL USD EUR SATS BTC DOG',
     hint: 'Atalhos valem: 500k, 2mi, 1bi.',
     share: 'Copiar link',
-    groupBtc: 'Bitcoin',
+    groupBtc: 'Bitcoin e $DOG',
     groupPop: 'Mais usadas',
     groupAll: 'Todas as moedas (A–Z)',
     sats: 'Sats (satoshis)',
-    btc: 'Bitcoin (BTC)'
+    btc: 'Bitcoin (BTC)',
+    dog: '$DOG (DOG•GO•TO•THE•MOON)'
   },
   mk: {
     h2: 'O mercado DOG/USD na Kraken',
@@ -174,24 +191,25 @@ var PT = {
     btc: 'BTC/USD na Kraken', upd: 'Atualizado'
   },
   kr: {
-    src: 'Preço: mercado DOG/USD da Kraken, negócio a negócio.',
+    src: 'Preços: mercados DOG/USD e BTC/USD da Kraken, ao vivo.',
     join: 'Abrir conta na Kraken',
     disc: 'Link de indicação do DOG DA MASSA: a Kraken pode recompensar o DOG DA MASSA por cadastros. Nenhum bônus é prometido aqui; valem os termos da própria Kraken. Não é recomendação de compra ou venda.'
   },
   tb: {
-    h2: '$DOG em 159 moedas',
-    lead: 'Um DOG, e a quantidade da calculadora, em 159 moedas, mais BTC e sats. Toque ou clique numa linha para levar a moeda para a calculadora.',
+    h2: 'Bitcoin e $DOG em 159 moedas',
+    lead: '1 DOG, 1 BTC e a quantidade da calculadora em 159 moedas, mais sats. Toque ou clique numa linha para levar a moeda para a calculadora.',
     search: 'Busque uma moeda ou código (ex.: euro, ARS)',
-    cName: 'Moeda', c1: '1 DOG', cAmt: 'Sua quantidade',
+    cName: 'Moeda', c1: '1 DOG', c2: '1 BTC', cAmt: 'Sua quantidade',
     more: 'Ver as 159 moedas', less: 'Ver menos', none: 'Nenhuma moeda encontrada.'
   },
   me: {
     h2: 'De onde vem cada número',
     lead: 'Don’t trust. Verify. Cada número desta página vem de uma fonte pública e de uma fórmula que você pode refazer.',
     items: [
-      ['Preço', 'O último negócio do mercado DOG/USD da Kraken, transmitido ao vivo pelo WebSocket público da Kraken. Se a transmissão cair, a página lê o ticker REST público da Kraken a cada 15 segundos.'],
-      ['Sats', 'DOG/USD ÷ BTC/USD × 100.000.000, os dois preços da Kraken. Um sat é 0,00000001 BTC.'],
-      ['Outras moedas', 'DOG/USD × o câmbio do dólar naquela moeda (ExchangeRate-API, atualizado uma vez por dia). Fora o dólar, é uma conversão, não a cotação de um mercado de DOG naquela moeda.'],
+      ['Preço do $DOG', 'O último negócio do mercado DOG/USD da Kraken, transmitido ao vivo pelo WebSocket público da Kraken. Se a transmissão cair, a página lê o ticker REST público da Kraken a cada 15 segundos.'],
+      ['Preço do bitcoin', 'O último negócio do mercado BTC/USD da Kraken, no mesmo feed ao vivo. 1 BTC = 100.000.000 sats.'],
+      ['Sats por DOG', 'DOG/USD ÷ BTC/USD × 100.000.000, os dois preços da Kraken. Um sat é 0,00000001 BTC.'],
+      ['Outras moedas', 'DOG/USD ou BTC/USD × a cotação do dólar naquela moeda (ExchangeRate-API, atualizada uma vez por dia). Para qualquer moeda que não seja o dólar, é uma conversão, não a cotação de um mercado naquela moeda.'],
       ['Valor de mercado', 'Preço × 100.000.000.000 DOG, o supply inteiro da Rune.']
     ],
     src: 'Confira você mesmo:'
@@ -201,16 +219,21 @@ var PT = {
     ['Quanto vale 1 DOG em reais?',
       'A calculadora no topo desta página mostra ao vivo: é o último negócio do DOG/USD na Kraken convertido pelo câmbio do dia, e muda a cada novo negócio.',
       'now:BRL'],
+    ['Quanto vale 1 bitcoin em reais?',
+      'A calculadora também mostra ao vivo: é o último negócio do BTC/USD na Kraken convertido pelo câmbio do dia. Escolha BTC ao lado da quantidade para converter qualquer quantidade de bitcoin.',
+      'btc:BRL'],
     ['Quantos sats vale 1 DOG?',
       'Sats por DOG = DOG/USD ÷ BTC/USD × 100.000.000, com os dois preços da Kraken. Um sat é 0,00000001 BTC.',
       'now:SATS'],
+    ['Quantos sats tem 1 bitcoin?',
+      '100.000.000. Um sat (satoshi) é 0,00000001 BTC, a menor unidade do bitcoin. Escolha SATS ao lado da quantidade para converter sats em reais ou em qualquer outra moeda.'],
     ['Quanto vale 1 milhão de DOG?',
       'Digite qualquer quantidade na calculadora. Atalhos também funcionam: 500k, 1mi, 2,5mi, 1bi.',
       'mil:BRL'],
-    ['De onde vem o preço do $DOG?',
-      'Dos dados públicos de mercado da Kraken: o ticker DOG/USD pelo WebSocket, com o ticker REST da Kraken de reserva. Nenhum agregador no meio.'],
+    ['De onde vêm os preços?',
+      'Dos dados públicos de mercado da Kraken: os tickers DOG/USD e BTC/USD pelo WebSocket, com o ticker REST da Kraken de reserva. Nenhum agregador no meio.'],
     ['Quais moedas a calculadora cobre?',
-      '159 moedas, mais BTC e sats. As moedas fora o dólar são convertidas com o câmbio diário da ExchangeRate-API.'],
+      '159 moedas, mais BTC, sats e DOG. Todas, menos o dólar, são convertidas pelo câmbio diário da ExchangeRate-API.'],
     ['O que é o $DOG?',
       'DOG•GO•TO•THE•MOON é a Rune #3 do Bitcoin (Rune ID 840000:3): supply de 100 bilhões, lançamento justo, airdrop para quem tinha Runestone, sem reserva de equipe. <a href="/what-is-dog-bitcoin">What is DOG on Bitcoin? (em inglês)</a>'],
     ['Por que a Kraken?',
@@ -257,12 +280,15 @@ function jsonLd(L) {
       browserRequirements: 'Requires JavaScript',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      about: {
-        '@type': 'Thing',
-        name: 'DOG•GO•TO•THE•MOON',
-        alternateName: ['$DOG', 'DOG', 'Rune #3', 'Rune 840000:3'],
-        url: ORIGIN + '/what-is-dog-bitcoin'
-      },
+      about: [
+        {
+          '@type': 'Thing',
+          name: 'DOG•GO•TO•THE•MOON',
+          alternateName: ['$DOG', 'DOG', 'Rune #3', 'Rune 840000:3'],
+          url: ORIGIN + '/what-is-dog-bitcoin'
+        },
+        { '@type': 'Thing', name: 'Bitcoin', alternateName: ['BTC', 'sats', 'satoshi'] }
+      ],
       publisher: { '@type': 'Organization', name: 'DOG ARMY', url: ORIGIN + '/' }
     },
     {
@@ -288,6 +314,14 @@ function curOption(code, names, L) {
   return '<option value="' + code + '">' + code + ' · ' + esc(names[code]) + '</option>';
 }
 
+function btcImg(size) {
+  return '<img class="cx-btc" src="/public/bitcoin-logo.svg" alt="" width="' + size + '" height="' + size + '">';
+}
+/* a hero figure; sats get the Bitcoin logo */
+function heroUnit(id, u) {
+  return '<span class="cx-u">' + (u === 'SATS' ? btcImg(16) : '') + '<span id="' + id + '" data-u="' + u + '">—</span></span>';
+}
+
 function page(L, OTHER) {
   var names = currencyNames(L);
   var pop = POPULAR[L.code];
@@ -296,7 +330,7 @@ function page(L, OTHER) {
   var f = L.form;
 
   var selectHtml =
-    '<optgroup label="' + esc(f.groupBtc) + '"><option value="SATS">SATS · ' + esc(f.sats) + '</option><option value="BTC">BTC · ' + esc(f.btc) + '</option></optgroup>\n' +
+    '<optgroup label="' + esc(f.groupBtc) + '"><option value="SATS">SATS · ' + esc(f.sats) + '</option><option value="BTC">BTC · ' + esc(f.btc) + '</option><option value="DOG">DOG · ' + esc(f.dog) + '</option></optgroup>\n' +
     '<optgroup label="' + esc(f.groupPop) + '">' + pop.map(function (c) { return curOption(c, names, L); }).join('') + '</optgroup>\n' +
     '<optgroup label="' + esc(f.groupAll) + '">' + CODES.slice().sort(function (a, b) { return names[a].localeCompare(names[b], L.locale); })
       .map(function (c) { return curOption(c, names, L); }).join('') + '</optgroup>';
@@ -305,12 +339,15 @@ function page(L, OTHER) {
   var rows = rowList.map(function (c, i) {
     var nm = c === 'SATS' ? f.sats : (c === 'BTC' ? f.btc : names[c]);
     return '<tr data-c="' + c + '"' + (i >= SHOWN_ROWS ? ' class="cx-more"' : '') + '><th scope="row"><button type="button" class="cx-pick" data-c="' + c +
-      '"><span class="cx-cn">' + esc(nm) + '</span> <span class="cx-cc">' + c + '</span></button></th><td class="cx-v1">—</td><td class="cx-va">—</td></tr>';
+      '">' + (c === 'SATS' || c === 'BTC' ? btcImg(16) : '') + '<span class="cx-cn">' + esc(nm) + '</span> <span class="cx-cc">' + c + '</span></button></th><td class="cx-v1">—</td><td class="cx-vb">—</td><td class="cx-va">—</td></tr>';
   }).join('\n');
 
-  var amountChips = f.amounts.map(function (a) {
-    return '<button type="button" class="cx-chip" data-amount="' + a[0] + '">' + esc(a[1]) + '</button>';
-  }).join('');
+  var amountGroups = ['DOG', 'BTC', 'SATS'].map(function (A) {
+    return '<div class="cx-chips cx-amts" data-for="' + A + '" role="group" aria-label="' + esc(f.quick) + ' (' + A + ')">' +
+      f.amounts[A].map(function (a) {
+        return '<button type="button" class="cx-chip" data-amount="' + a[0] + '">' + esc(a[1]) + '</button>';
+      }).join('') + '</div>';
+  }).join('\n      ');
   var curChips = f.quickCur.split(' ').map(function (c) {
     return '<button type="button" class="cx-chip cx-chip-cur" data-cur="' + c + '">' + c + '</button>';
   }).join('');
@@ -363,7 +400,7 @@ function page(L, OTHER) {
 '<meta property="og:locale:alternate" content="' + OTHER.ogLocale + '">\n' +
 '<meta property="og:title" content="' + esc(L.ogTitle) + '">\n' +
 '<meta property="og:description" content="' + esc(L.ogDesc) + '">\n' +
-'<meta property="og:image" content="https://dogarmy.space/public/og-dog-calculator-white.png">\n' +
+'<meta property="og:image" content="' + ORIGIN + L.og + '">\n' +
 '<meta property="og:image:width" content="1200">\n' +
 '<meta property="og:image:height" content="630">\n' +
 '<meta property="og:image:alt" content="' + esc(L.ogAlt) + '">\n' +
@@ -372,7 +409,7 @@ function page(L, OTHER) {
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + esc(L.ogTitle) + '">\n' +
 '<meta name="twitter:description" content="' + esc(L.ogDesc) + '">\n' +
-'<meta name="twitter:image" content="https://dogarmy.space/public/og-dog-calculator-white.png">\n' +
+'<meta name="twitter:image" content="' + ORIGIN + L.og + '">\n' +
 '<link rel="icon" href="/public/favicon.ico" sizes="any">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32.png">\n' +
 '<link rel="icon" type="image/png" sizes="16x16" href="/public/favicon-16.png">\n' +
@@ -396,13 +433,16 @@ function page(L, OTHER) {
 '    <p class="cx-tag">' + esc(L.tag) + '</p>\n' +
 '    <div class="cx-live" id="cx-live">\n' +
 '      <div class="cx-price"><span class="cx-price-l">' + esc(L.liveLbl) + '</span> <strong id="cx-p0" data-u="' + heroUnits[0] + '">—</strong> <span id="cx-chg" class="cx-chg"></span></div>\n' +
-'      <div class="cx-price-sub"><span id="cx-p1" data-u="' + heroUnits[1] + '">—</span><span class="cx-sep" aria-hidden="true">·</span><span id="cx-p2" data-u="' + heroUnits[2] + '">—</span></div>\n' +
+'      <div class="cx-price-sub">' + heroUnit('cx-p1', heroUnits[1]) + '<span class="cx-sep" aria-hidden="true">·</span>' + heroUnit('cx-p2', heroUnits[2]) + '</div>\n' +
+'      <div class="cx-price-btc">' + btcImg(18) + '<span>1 BTC =</span> <strong id="cx-b0" data-u="' + heroUnits[0] + '">—</strong> <span id="cx-bchg" class="cx-chg"></span></div>\n' +
 '      <div class="cx-status"><span class="cx-dot" aria-hidden="true"></span><span id="cx-status">' + esc(L.connecting) + '</span></div>\n' +
 '    </div>\n' +
-'    <form class="cx-card" id="cx-form" autocomplete="off" novalidate>\n' +
+'    <form class="cx-card" id="cx-form" data-asset="DOG" autocomplete="off" novalidate>\n' +
 '      <label class="cx-label" for="cx-dog">' + esc(f.have) + '</label>\n' +
-'      <div class="cx-field"><input id="cx-dog" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value=""><span class="cx-unit">DOG</span></div>\n' +
-'      <div class="cx-chips" role="group" aria-label="' + esc(f.quick) + '">' + amountChips + '</div>\n' +
+'      <div class="cx-field"><input id="cx-dog" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value="">' +
+'<span class="cx-cursel"><span class="cx-curlbl" id="cx-assetlbl" aria-hidden="true">DOG</span><select id="cx-asset" aria-label="' + esc(f.asset) + '">' +
+'<option value="DOG">DOG · ' + esc(f.dog) + '</option><option value="BTC">BTC · ' + esc(f.btc) + '</option><option value="SATS">SATS · ' + esc(f.sats) + '</option></select></span></div>\n' +
+'      ' + amountGroups + '\n' +
 '      <label class="cx-label" for="cx-val">' + esc(f.worth) + '</label>\n' +
 '      <div class="cx-field"><input id="cx-val" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value="">' +
 '<span class="cx-cursel"><span class="cx-curlbl" id="cx-curlbl" aria-hidden="true">' + L.defCur + '</span><select id="cx-cur" aria-label="' + esc(f.cur) + '">\n' + selectHtml + '\n</select></span></div>\n' +
@@ -425,7 +465,7 @@ function page(L, OTHER) {
 '    <div class="cx-tablebox">\n' +
 '      <input class="cx-search" id="cx-search" type="search" placeholder="' + esc(L.tb.search) + '" aria-label="' + esc(L.tb.search) + '" spellcheck="false">\n' +
 '      <table class="cx-table" id="cx-table">\n' +
-'        <thead><tr><th scope="col">' + esc(L.tb.cName) + '</th><th scope="col">' + esc(L.tb.c1) + '</th><th scope="col" id="cx-th-amt">' + esc(L.tb.cAmt) + '</th></tr></thead>\n' +
+'        <thead><tr><th scope="col">' + esc(L.tb.cName) + '</th><th scope="col">' + esc(L.tb.c1) + '</th><th scope="col">' + esc(L.tb.c2) + '</th><th scope="col" id="cx-th-amt">' + esc(L.tb.cAmt) + '</th></tr></thead>\n' +
 '        <tbody>\n' + rows + '\n</tbody>\n' +
 '      </table>\n' +
 '      <p class="cx-none" id="cx-none" hidden>' + esc(L.tb.none) + '</p>\n' +

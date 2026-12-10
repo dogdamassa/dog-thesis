@@ -60,8 +60,8 @@ module.exports = async function handler(req, res) {
     }
     return;
   }
-  /* Daily USD exchange rates for the $DOG Calculator (/dog-calculator,
-     /calculadora-dog). Rides here for the same 12-function reason. Primary:
+  /* Daily USD exchange rates for the $DOG Calculator (/calculator,
+     /calculadora). Rides here for the same 12-function reason. Primary:
      ExchangeRate-API open access (needs the "Rates By Exchange Rate API"
      credit, which the pages show); fallback: fawazahmed0/currency-api on
      jsDelivr. Fixed upstreams, ISO currency codes only, numbers only. */
