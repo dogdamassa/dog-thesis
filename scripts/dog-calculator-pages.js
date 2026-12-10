@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* DOG ARMY. Generates the $DOG Calculator pages from one template:
+/* DOG ARMY. Generates the $DOG Calculator pages from one template (clean,
+   white, standalone: no site nav or styles.css; DOG ARMY only in the footer):
      dog-calculator.html  (EN, default currency USD)
      calculadora-dog.html (PT-BR, default currency BRL)
    Both are static HTML on purpose: search engines read the full text, the
@@ -49,12 +50,11 @@ var EN = {
   ogDesc: 'How much is your $DOG worth right now? Dollars, sats, BTC and 159 currencies at Kraken’s live DOG/USD price.',
   ogAlt: '$DOG Calculator: DOG to USD, BRL, EUR, sats and 159 currencies at the live Kraken price.',
   appName: '$DOG Calculator',
-  eyebrow: 'Live price from Kraken',
   h1: '<span>$DOG</span> Calculator',
-  sub: 'How much is your $DOG worth right now? Convert DOG•GO•TO•THE•MOON to dollars, sats, BTC and 159 world currencies at Kraken’s live DOG/USD price.',
+  tag: 'DOG to dollars, sats, BTC and 159 currencies, live from Kraken.',
   liveLbl: '1 DOG =',
   connecting: 'Connecting to Kraken…',
-  altLang: 'Também em português: Calculadora $DOG →',
+  langName: 'English',
   heroUnits: 'USD SATS EUR',
   form: {
     title: 'Convert $DOG',
@@ -73,8 +73,7 @@ var EN = {
     btc: 'Bitcoin (BTC)'
   },
   mk: {
-    kicker: 'Kraken · DOG/USD market',
-    h2: 'The market behind the number.',
+    h2: 'The DOG/USD market on Kraken',
     lead: 'Every figure below comes from Kraken’s public tickers (DOG/USD and BTC/USD). Market cap is price × 100B DOG; the EUR line uses the daily exchange rate. No averaging across exchanges.',
     last: 'Last trade', bid: 'Best bid', ask: 'Best ask', spread: 'Spread',
     chg: '24h change', high: '24h high', low: '24h low', vol: '24h volume',
@@ -82,23 +81,19 @@ var EN = {
     btc: 'BTC/USD on Kraken', upd: 'Last update'
   },
   kr: {
-    kicker: 'Price source',
-    h2: 'The price comes from Kraken.',
-    p: 'Kraken lists DOG•GO•TO•THE•MOON with DOG/USD and DOG/EUR markets. The price on this page is Kraken’s own DOG/USD feed, trade by trade.',
+    src: 'Price: Kraken’s DOG/USD market, trade by trade.',
     join: 'Open a Kraken account',
     disc: 'DOG DA MASSA’s referral link: Kraken may reward DOG DA MASSA for sign-ups through it. No bonus is promised here; Kraken’s own terms apply. Not a recommendation to buy or sell.'
   },
   tb: {
-    kicker: 'Every currency',
-    h2: '$DOG in 159 currencies.',
+    h2: '$DOG in 159 currencies',
     lead: 'One DOG, and the amount in the calculator, in 159 currencies, plus BTC and sats. Tap or click a row to load it into the calculator.',
     search: 'Search a currency or code (e.g. euro, INR)',
     cName: 'Currency', c1: '1 DOG', cAmt: 'Your amount',
     more: 'Show all 159 currencies', less: 'Show fewer', none: 'No currency matches this search.'
   },
   me: {
-    kicker: 'Method',
-    h2: 'Where every number comes from.',
+    h2: 'Where every number comes from',
     lead: 'Don’t trust. Verify. Every number on this page comes from a public source and a formula you can rerun.',
     items: [
       ['Price', 'The last trade on Kraken’s DOG/USD market, streamed live over Kraken’s public WebSocket. If the stream drops, the page reads Kraken’s public REST ticker every 15 seconds.'],
@@ -108,8 +103,7 @@ var EN = {
     ],
     src: 'Check it yourself:'
   },
-  faqH: 'Questions people ask.',
-  faqK: 'FAQ',
+  faqH: 'Questions people ask',
   faq: [
     ['How much is 1 DOG worth in US dollars?',
       'The calculator at the top of this page shows it live: it is the last DOG/USD trade on Kraken, and it moves with every new trade.',
@@ -131,15 +125,11 @@ var EN = {
   ],
   live: { now: 'Right now:', mil: 'Right now, 1,000,000 DOG =' },
   foot: {
-    p1: '<strong>DOG ARMY</strong><br>Open research and tools on DOG•GO•TO•THE•MOON, Bitcoin’s Rune #3.',
-    p2: '<a href="/">Back to home</a><br><a href="https://github.com/dogdamassa/dog-thesis" target="_blank" rel="noopener">Public repository on GitHub</a>',
+    about: 'Open research and tools on DOG•GO•TO•THE•MOON, Bitcoin’s Rune #3.',
+    home: 'DOG ARMY home',
+    links: [['/', 'Home'], ['/what-is-dog-bitcoin', 'What is $DOG?'], ['/dogscan', 'DogScan'], ['/noticias', 'News'], ['https://github.com/dogdamassa/dog-thesis', 'GitHub']],
     src: 'Prices: <a href="https://docs.kraken.com/api/" target="_blank" rel="noopener">Kraken public API</a>. Exchange rates: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>.',
     disc: 'Prices are read live from Kraken and can lag or differ from other venues. This is a calculator, not financial advice, not a buy or sell recommendation and not a price promise.'
-  },
-  nav: {
-    home: 'Home', radar: 'Radar', news: 'News', web3: 'Social Space', more: 'More', inv: 'Investigation',
-    plans: 'Plans', sponsor: 'Sponsors', cta: 'Join the army', ctaDrawer: 'Join the $DOG Army', calc: '$DOG Calculator',
-    back: 'Back to home'
   },
   crumbHome: 'DOG ARMY'
 };
@@ -153,12 +143,11 @@ var PT = {
   ogDesc: 'Quanto vale seu $DOG agora? Reais, dólares, sats, BTC e 159 moedas com o preço ao vivo do DOG/USD na Kraken.',
   ogAlt: 'Calculadora $DOG: DOG em reais, dólar, euro, sats e 159 moedas com o preço ao vivo da Kraken.',
   appName: 'Calculadora $DOG',
-  eyebrow: 'Preço ao vivo da Kraken',
   h1: 'Calculadora <span>$DOG</span>',
-  sub: 'Quanto vale seu $DOG agora? Converta DOG•GO•TO•THE•MOON em reais, dólares, sats, BTC e 159 moedas do mundo com o preço ao vivo do DOG/USD na Kraken.',
+  tag: 'DOG em reais, dólar, sats, BTC e 159 moedas, ao vivo pela Kraken.',
   liveLbl: '1 DOG =',
   connecting: 'Conectando à Kraken…',
-  altLang: 'Also in English: $DOG Calculator →',
+  langName: 'Português',
   heroUnits: 'BRL USD SATS',
   form: {
     title: 'Converter $DOG',
@@ -177,8 +166,7 @@ var PT = {
     btc: 'Bitcoin (BTC)'
   },
   mk: {
-    kicker: 'Kraken · mercado DOG/USD',
-    h2: 'O mercado por trás do número.',
+    h2: 'O mercado DOG/USD na Kraken',
     lead: 'Cada número abaixo vem dos tickers públicos da Kraken (DOG/USD e BTC/USD). O valor de mercado é preço × 100 bi DOG; a linha em reais usa o câmbio do dia. Nada é média de corretoras.',
     last: 'Último negócio', bid: 'Melhor compra', ask: 'Melhor venda', spread: 'Spread',
     chg: 'Variação 24h', high: 'Máxima 24h', low: 'Mínima 24h', vol: 'Volume 24h',
@@ -186,23 +174,19 @@ var PT = {
     btc: 'BTC/USD na Kraken', upd: 'Atualizado'
   },
   kr: {
-    kicker: 'Fonte do preço',
-    h2: 'O preço vem da Kraken.',
-    p: 'A Kraken lista o DOG•GO•TO•THE•MOON nos mercados DOG/USD e DOG/EUR. O preço desta página é o próprio feed DOG/USD da Kraken, negócio a negócio.',
+    src: 'Preço: mercado DOG/USD da Kraken, negócio a negócio.',
     join: 'Abrir conta na Kraken',
     disc: 'Link de indicação do DOG DA MASSA: a Kraken pode recompensar o DOG DA MASSA por cadastros. Nenhum bônus é prometido aqui; valem os termos da própria Kraken. Não é recomendação de compra ou venda.'
   },
   tb: {
-    kicker: 'Todas as moedas',
-    h2: '$DOG em 159 moedas.',
+    h2: '$DOG em 159 moedas',
     lead: 'Um DOG, e a quantidade da calculadora, em 159 moedas, mais BTC e sats. Toque ou clique numa linha para levar a moeda para a calculadora.',
     search: 'Busque uma moeda ou código (ex.: euro, ARS)',
     cName: 'Moeda', c1: '1 DOG', cAmt: 'Sua quantidade',
     more: 'Ver as 159 moedas', less: 'Ver menos', none: 'Nenhuma moeda encontrada.'
   },
   me: {
-    kicker: 'Método',
-    h2: 'De onde vem cada número.',
+    h2: 'De onde vem cada número',
     lead: 'Don’t trust. Verify. Cada número desta página vem de uma fonte pública e de uma fórmula que você pode refazer.',
     items: [
       ['Preço', 'O último negócio do mercado DOG/USD da Kraken, transmitido ao vivo pelo WebSocket público da Kraken. Se a transmissão cair, a página lê o ticker REST público da Kraken a cada 15 segundos.'],
@@ -212,8 +196,7 @@ var PT = {
     ],
     src: 'Confira você mesmo:'
   },
-  faqH: 'Perguntas que todo mundo faz.',
-  faqK: 'Perguntas',
+  faqH: 'Perguntas que todo mundo faz',
   faq: [
     ['Quanto vale 1 DOG em reais?',
       'A calculadora no topo desta página mostra ao vivo: é o último negócio do DOG/USD na Kraken convertido pelo câmbio do dia, e muda a cada novo negócio.',
@@ -235,15 +218,11 @@ var PT = {
   ],
   live: { now: 'Agora:', mil: 'Agora, 1.000.000 DOG =' },
   foot: {
-    p1: '<strong>DOG ARMY</strong><br>Pesquisa aberta e ferramentas sobre o DOG•GO•TO•THE•MOON, a Rune #3 do Bitcoin.',
-    p2: '<a href="/">Voltar para a home</a><br><a href="https://github.com/dogdamassa/dog-thesis" target="_blank" rel="noopener">Repositório público no GitHub</a>',
+    about: 'Pesquisa aberta e ferramentas sobre o DOG•GO•TO•THE•MOON, a Rune #3 do Bitcoin.',
+    home: 'Home do DOG ARMY',
+    links: [['/', 'Início'], ['/#radar', 'Radar'], ['/dogscan', 'DogScan'], ['/noticias', 'Notícias'], ['https://github.com/dogdamassa/dog-thesis', 'GitHub']],
     src: 'Preços: <a href="https://docs.kraken.com/api/" target="_blank" rel="noopener">API pública da Kraken</a>. Câmbio: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>.',
     disc: 'Os preços são lidos ao vivo da Kraken e podem atrasar ou diferir de outras corretoras. Isto é uma calculadora: não é conselho financeiro, não é recomendação de compra ou venda e não é promessa de preço.'
-  },
-  nav: {
-    home: 'Home', radar: 'Radar', news: 'Notícias', web3: 'Social Space', more: 'Mais', inv: 'Investigação',
-    plans: 'Planos', sponsor: 'Patrocinadores', cta: 'Entrar na $DOG Army', ctaDrawer: 'Entrar na $DOG Army', calc: 'Calculadora $DOG',
-    back: 'Voltar para a home'
   },
   crumbHome: 'DOG ARMY'
 };
@@ -262,64 +241,6 @@ function currencyNames(L) {
     out[c] = n.charAt(0).toUpperCase() + n.slice(1);
   });
   return out;
-}
-
-function nav(L) {
-  var n = L.nav;
-  var calcHref = L.code === 'pt' ? '/calculadora-dog' : '/dog-calculator';
-  return '' +
-'<header>\n' +
-'  <nav>\n' +
-'    <a class="brand" href="/" aria-label="' + esc(n.back) + '">\n' +
-'      <span class="brand-logo"><img src="/public/dog-army-logo.png" alt="DOG ARMY"></span>\n' +
-'    </a>\n' +
-'    <div class="navlinks" aria-label="Main navigation">\n' +
-'      <a href="/" data-i18n="nav.history">' + n.home + '</a>\n' +
-'      <a href="/#radar" data-i18n="nav.radar">' + n.radar + '</a>\n' +
-'      <a href="/dogscan">DogScan</a>\n' +
-'      <a href="/noticias" data-i18n="nav.news">' + n.news + '</a>\n' +
-'      <a href="/web3" data-i18n="nav.web3">' + n.web3 + '</a>\n' +
-'      <a href="/dogcity" class="nav-city">DOG CITY</a>\n' +
-'      <div class="navgroup">\n' +
-'        <button type="button" class="navgroup-trigger" aria-expanded="false"><span data-i18n="nav.more">' + n.more + '</span><span class="caret" aria-hidden="true">▾</span></button>\n' +
-'        <div class="navgroup-menu" role="menu">\n' +
-'          <a href="' + calcHref + '" data-href-en="/dog-calculator" data-href-pt="/calculadora-dog" data-i18n="nav.calc" aria-current="page">' + n.calc + '</a>\n' +
-'          <a href="/investigacao" class="nav-case" data-i18n="nav.inv">' + n.inv + '</a>\n' +
-'          <a href="/runestone" data-i18n="nav.runestone">Runestone</a>\n' +
-'          <a href="/dogmarket" data-i18n="nav.market">DogMarket</a>\n' +
-'          <a href="/planos" data-i18n="nav.plans">' + n.plans + '</a>\n' +
-'          <a href="/patrocinadores.html" data-i18n="nav.sponsor">' + n.sponsor + '</a>\n' +
-'        </div>\n' +
-'      </div>\n' +
-'    </div>\n' +
-'    <div class="nav-right">\n' +
-'      <div class="langsw" id="langsw" aria-label="Language"></div>\n' +
-'      <a class="nav-cta" href="/#qg" data-i18n="nav.cta">' + n.cta + '</a>\n' +
-'      <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-expanded="false" aria-controls="navdrawer"><span></span><span></span><span></span></button>\n' +
-'    </div>\n' +
-'  </nav>\n' +
-'</header>\n' +
-'<div class="navscrim" id="navscrim" hidden></div>\n' +
-'<aside class="navdrawer" id="navdrawer" aria-label="Menu" aria-hidden="true">\n' +
-'  <nav class="navdrawer-inner">\n' +
-'    <a class="navdrawer-link" href="/" data-i18n="nav.history">' + n.home + '</a>\n' +
-'    <a class="navdrawer-link" href="/#radar" data-i18n="nav.radar">' + n.radar + '</a>\n' +
-'    <a class="navdrawer-link" href="/dogscan">DogScan</a>\n' +
-'    <a class="navdrawer-link" href="/noticias" data-i18n="nav.news">' + n.news + '</a>\n' +
-'    <a class="navdrawer-link" href="/web3" data-i18n="nav.web3">' + n.web3 + '</a>\n' +
-'    <a class="navdrawer-link nav-city" href="/dogcity">DOG CITY</a>\n' +
-'    <details class="navdrawer-group" open>\n' +
-'      <summary data-i18n="nav.more">' + n.more + '</summary>\n' +
-'      <a class="navdrawer-link active" href="' + calcHref + '" data-href-en="/dog-calculator" data-href-pt="/calculadora-dog" data-i18n="nav.calc" aria-current="page">' + n.calc + '</a>\n' +
-'      <a class="navdrawer-link" href="/investigacao" data-i18n="nav.inv">' + n.inv + '</a>\n' +
-'      <a class="navdrawer-link" href="/runestone" data-i18n="nav.runestone">Runestone</a>\n' +
-'      <a class="navdrawer-link" href="/dogmarket" data-i18n="nav.market">DogMarket</a>\n' +
-'      <a class="navdrawer-link" href="/planos" data-i18n="nav.plans">' + n.plans + '</a>\n' +
-'      <a class="navdrawer-link" href="/patrocinadores.html" data-i18n="nav.sponsor">' + n.sponsor + '</a>\n' +
-'    </details>\n' +
-'    <a class="navdrawer-cta" href="/#qg" data-i18n="nav.cta">' + n.ctaDrawer + '</a>\n' +
-'  </nav>\n' +
-'</aside>\n';
 }
 
 function jsonLd(L) {
@@ -396,8 +317,8 @@ function page(L, OTHER) {
 
   var mk = L.mk;
   function stat(id, label, note, unit) {
-    return '<div class="cx-stat"><span class="cx-stat-l">' + esc(label) + (note ? ' <em>' + esc(note) + '</em>' : '') + '</span><strong id="' + id + '"' +
-      (unit ? ' data-u="' + unit + '"' : '') + '>—</strong></div>';
+    return '<div class="cx-stat"><dt>' + esc(label) + (note ? ' <em>' + esc(note) + '</em>' : '') + '</dt><dd id="' + id + '"' +
+      (unit ? ' data-u="' + unit + '"' : '') + '>—</dd></div>';
   }
   var mcap2 = L.code === 'pt' ? 'BRL' : 'EUR';
 
@@ -411,8 +332,19 @@ function page(L, OTHER) {
   }).join('\n');
 
   var methodHtml = L.me.items.map(function (it) {
-    return '<div class="principle"><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></div>';
+    return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>';
   }).join('\n');
+
+  var footLinks = L.foot.links.map(function (l) {
+    var ext = /^https?:/.test(l[0]);
+    return '<a href="' + l[0] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[1]) + '</a>';
+  }).join('\n      ');
+
+  function langLink(X) {
+    return X === L
+      ? '<a href="' + X.url.slice(ORIGIN.length) + '" aria-current="page">' + esc(X.langName) + '</a>'
+      : '<a href="' + X.url.slice(ORIGIN.length) + '" hreflang="' + X.htmlLang + '" lang="' + X.htmlLang + '">' + esc(X.langName) + '</a>';
+  }
 
   var heroUnits = L.heroUnits.split(' ');
 
@@ -424,13 +356,14 @@ function page(L, OTHER) {
 '<!-- GENERATED by scripts/dog-calculator-pages.js: edit the copy there, then rerun it. -->\n' +
 '<title>' + esc(L.title) + '</title>\n' +
 '<meta name="description" content="' + esc(L.desc) + '">\n' +
-'<meta name="theme-color" content="#0b0d0f">\n' +
+'<meta name="theme-color" content="#ffffff">\n' +
+'<meta name="color-scheme" content="light">\n' +
 '<meta property="og:site_name" content="DOG ARMY">\n' +
 '<meta property="og:locale" content="' + L.ogLocale + '">\n' +
 '<meta property="og:locale:alternate" content="' + OTHER.ogLocale + '">\n' +
 '<meta property="og:title" content="' + esc(L.ogTitle) + '">\n' +
 '<meta property="og:description" content="' + esc(L.ogDesc) + '">\n' +
-'<meta property="og:image" content="https://dogarmy.space/public/og-dog-calculator.png">\n' +
+'<meta property="og:image" content="https://dogarmy.space/public/og-dog-calculator-white.png">\n' +
 '<meta property="og:image:width" content="1200">\n' +
 '<meta property="og:image:height" content="630">\n' +
 '<meta property="og:image:alt" content="' + esc(L.ogAlt) + '">\n' +
@@ -439,7 +372,7 @@ function page(L, OTHER) {
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + esc(L.ogTitle) + '">\n' +
 '<meta name="twitter:description" content="' + esc(L.ogDesc) + '">\n' +
-'<meta name="twitter:image" content="https://dogarmy.space/public/og-dog-calculator.png">\n' +
+'<meta name="twitter:image" content="https://dogarmy.space/public/og-dog-calculator-white.png">\n' +
 '<link rel="icon" href="/public/favicon.ico" sizes="any">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32.png">\n' +
 '<link rel="icon" type="image/png" sizes="16x16" href="/public/favicon-16.png">\n' +
@@ -447,7 +380,6 @@ function page(L, OTHER) {
 '<link rel="preload" href="/public/fonts/geist-sans.woff2" as="font" type="font/woff2" crossorigin>\n' +
 '<link rel="preconnect" href="https://ws.kraken.com">\n' +
 '<link rel="preconnect" href="https://api.kraken.com" crossorigin>\n' +
-'<link rel="stylesheet" href="/styles.css">\n' +
 '<link rel="stylesheet" href="/dog-calculator.css">\n' +
 '<link rel="canonical" href="' + L.url + '">\n' +
 '<link rel="alternate" hreflang="en" href="' + EN.url + '">\n' +
@@ -456,130 +388,87 @@ function page(L, OTHER) {
 '<link rel="alternate" hreflang="x-default" href="' + EN.url + '">\n' +
 '<script type="application/ld+json">\n' + jsonLd(L) + '\n</script>\n' +
 '</head>\n' +
-'<body class="cx-page" data-cur="' + L.defCur + '" data-amount="1000000" data-hero="' + heroUnits.join(' ') + '" data-now="' + esc(L.live.now) + '" data-mil="' + esc(L.live.mil) + '">\n' +
-nav(L) +
-'\n<main id="top">\n' +
-'  <section class="hero cx-hero" aria-labelledby="page-title">\n' +
-'    <div class="wrap hero-content cx-hero-grid">\n' +
-'      <div class="hero-copy cx-hero-copy">\n' +
-'        <span class="eyebrow">' + esc(L.eyebrow) + '</span>\n' +
-'        <h1 id="page-title">' + L.h1 + '</h1>\n' +
-'        <p class="sub">' + esc(L.sub) + '</p>\n' +
-'        <div class="cx-live" id="cx-live">\n' +
-'          <div class="cx-live-top"><span class="cx-dot" aria-hidden="true"></span><span id="cx-status">' + esc(L.connecting) + '</span></div>\n' +
-'          <div class="cx-price"><span class="cx-price-l">' + esc(L.liveLbl) + '</span> <strong id="cx-p0" data-u="' + heroUnits[0] + '">—</strong> <span id="cx-chg" class="cx-chg"></span></div>\n' +
-'          <div class="cx-price-sub"><span id="cx-p1" data-u="' + heroUnits[1] + '">—</span><span class="cx-sep" aria-hidden="true">·</span><span id="cx-p2" data-u="' + heroUnits[2] + '">—</span></div>\n' +
-'        </div>\n' +
-'        <p class="cx-altlang"><a href="' + OTHER.url + '" hreflang="' + OTHER.htmlLang + '" lang="' + OTHER.htmlLang + '">' + esc(L.altLang) + '</a></p>\n' +
-'      </div>\n' +
-'      <form class="cx-card" id="cx-form" autocomplete="off" novalidate>\n' +
-'        <div class="cx-card-head"><img src="/public/dog-army-mark-transparent.png" alt="" width="34" height="34"><h2>' + esc(f.title) + '</h2></div>\n' +
-'        <label class="cx-label" for="cx-dog">' + esc(f.have) + '</label>\n' +
-'        <div class="cx-field"><input id="cx-dog" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value=""><span class="cx-unit">DOG</span></div>\n' +
-'        <div class="cx-chips" role="group" aria-label="' + esc(f.quick) + '">' + amountChips + '</div>\n' +
-'        <div class="cx-eq" aria-hidden="true">=</div>\n' +
-'        <label class="cx-label" for="cx-val">' + esc(f.worth) + '</label>\n' +
-'        <div class="cx-field"><input id="cx-val" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value="">' +
+'<body class="cx" data-cur="' + L.defCur + '" data-amount="1000000" data-now="' + esc(L.live.now) + '" data-mil="' + esc(L.live.mil) + '">\n' +
+'<main class="cx-main" id="top">\n' +
+'  <section class="cx-hero" aria-labelledby="page-title">\n' +
+'    <p class="cx-langbar"><a class="cx-lang" href="' + OTHER.url.slice(ORIGIN.length) + '" hreflang="' + OTHER.htmlLang + '" lang="' + OTHER.htmlLang + '">' + esc(OTHER.langName) + '</a></p>\n' +
+'    <h1 id="page-title">' + L.h1 + '</h1>\n' +
+'    <p class="cx-tag">' + esc(L.tag) + '</p>\n' +
+'    <div class="cx-live" id="cx-live">\n' +
+'      <div class="cx-price"><span class="cx-price-l">' + esc(L.liveLbl) + '</span> <strong id="cx-p0" data-u="' + heroUnits[0] + '">—</strong> <span id="cx-chg" class="cx-chg"></span></div>\n' +
+'      <div class="cx-price-sub"><span id="cx-p1" data-u="' + heroUnits[1] + '">—</span><span class="cx-sep" aria-hidden="true">·</span><span id="cx-p2" data-u="' + heroUnits[2] + '">—</span></div>\n' +
+'      <div class="cx-status"><span class="cx-dot" aria-hidden="true"></span><span id="cx-status">' + esc(L.connecting) + '</span></div>\n' +
+'    </div>\n' +
+'    <form class="cx-card" id="cx-form" autocomplete="off" novalidate>\n' +
+'      <label class="cx-label" for="cx-dog">' + esc(f.have) + '</label>\n' +
+'      <div class="cx-field"><input id="cx-dog" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value=""><span class="cx-unit">DOG</span></div>\n' +
+'      <div class="cx-chips" role="group" aria-label="' + esc(f.quick) + '">' + amountChips + '</div>\n' +
+'      <label class="cx-label" for="cx-val">' + esc(f.worth) + '</label>\n' +
+'      <div class="cx-field"><input id="cx-val" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" value="">' +
 '<span class="cx-cursel"><span class="cx-curlbl" id="cx-curlbl" aria-hidden="true">' + L.defCur + '</span><select id="cx-cur" aria-label="' + esc(f.cur) + '">\n' + selectHtml + '\n</select></span></div>\n' +
-'        <div class="cx-chips" role="group" aria-label="' + esc(f.cur) + '">' + curChips + '</div>\n' +
-'        <p class="cx-result" id="cx-result" aria-live="polite">—</p>\n' +
-'        <p class="cx-also" id="cx-also"></p>\n' +
-'        <div class="cx-actions"><span class="cx-hint">' + esc(f.hint) + '</span><button type="button" class="cx-mini" id="cx-share">' + esc(f.share) + '</button></div>\n' +
-'      </form>\n' +
+'      <div class="cx-chips" role="group" aria-label="' + esc(f.cur) + '">' + curChips + '</div>\n' +
+'      <p class="cx-result" id="cx-result" aria-live="polite">—</p>\n' +
+'      <p class="cx-also" id="cx-also"></p>\n' +
+'      <div class="cx-actions"><span class="cx-hint">' + esc(f.hint) + '</span><button type="button" class="cx-mini" id="cx-share">' + esc(f.share) + '</button></div>\n' +
+'    </form>\n' +
+'    <div class="cx-src">\n' +
+'      <img src="/public/kraken-logo-purple.svg" alt="Kraken" width="78" height="12">\n' +
+'      <span>' + esc(L.kr.src) + '</span>\n' +
+'      <a class="cx-ref" href="' + REFERRAL + '" target="_blank" rel="sponsored noopener">' + esc(L.kr.join) + ' ↗</a>\n' +
+'    </div>\n' +
+'    <p class="cx-disc">' + esc(L.kr.disc) + '</p>\n' +
+'  </section>\n' +
+'\n' +
+'  <section id="moedas" class="cx-sec" aria-labelledby="h-moedas">\n' +
+'    <h2 id="h-moedas">' + esc(L.tb.h2) + '</h2>\n' +
+'    <p class="cx-lead">' + esc(L.tb.lead) + '</p>\n' +
+'    <div class="cx-tablebox">\n' +
+'      <input class="cx-search" id="cx-search" type="search" placeholder="' + esc(L.tb.search) + '" aria-label="' + esc(L.tb.search) + '" spellcheck="false">\n' +
+'      <table class="cx-table" id="cx-table">\n' +
+'        <thead><tr><th scope="col">' + esc(L.tb.cName) + '</th><th scope="col">' + esc(L.tb.c1) + '</th><th scope="col" id="cx-th-amt">' + esc(L.tb.cAmt) + '</th></tr></thead>\n' +
+'        <tbody>\n' + rows + '\n</tbody>\n' +
+'      </table>\n' +
+'      <p class="cx-none" id="cx-none" hidden>' + esc(L.tb.none) + '</p>\n' +
+'      <button type="button" class="cx-toggle" id="cx-toggle" data-more="' + esc(L.tb.more) + '" data-less="' + esc(L.tb.less) + '">' + esc(L.tb.more) + '</button>\n' +
 '    </div>\n' +
 '  </section>\n' +
 '\n' +
-'  <section id="mercado" class="cx-sec">\n' +
-'    <div class="wrap">\n' +
-'      <div class="section-head">\n' +
-'        <div>\n' +
-'          <div class="kicker">' + esc(mk.kicker) + '</div>\n' +
-'          <h2>' + esc(mk.h2) + '</h2>\n' +
-'        </div>\n' +
-'        <p class="lead">' + esc(mk.lead) + '</p>\n' +
-'      </div>\n' +
-'      <div class="cx-stats">\n' +
+'  <section id="mercado" class="cx-sec" aria-labelledby="h-mercado">\n' +
+'    <h2 id="h-mercado">' + esc(mk.h2) + '</h2>\n' +
+'    <p class="cx-lead">' + esc(mk.lead) + '</p>\n' +
+'    <dl class="cx-stats">\n' +
 stat('cx-m-last', mk.last) + stat('cx-m-chg', mk.chg) + stat('cx-m-high', mk.high) + stat('cx-m-low', mk.low) +
 stat('cx-m-bid', mk.bid) + stat('cx-m-ask', mk.ask) + stat('cx-m-spread', mk.spread) + stat('cx-m-vol', mk.vol) +
 stat('cx-m-mcap', mk.mcap, 'USD') + stat('cx-m-mcap2', mk.mcap, mcap2, mcap2) + stat('cx-m-btc', mk.btc) + stat('cx-m-upd', mk.upd) + '\n' +
-'      </div>\n' +
-'      <div class="cx-kraken">\n' +
-'        <img class="cx-kraken-logo" src="/public/kraken-logo.svg" alt="Kraken" width="142" height="22">\n' +
-'        <div class="cx-kraken-copy">\n' +
-'          <div class="kicker">' + esc(L.kr.kicker) + '</div>\n' +
-'          <h3>' + esc(L.kr.h2) + '</h3>\n' +
-'          <p>' + esc(L.kr.p) + '</p>\n' +
-'        </div>\n' +
-'        <div class="cx-kraken-cta">\n' +
-'          <a class="btn primary" href="' + REFERRAL + '" target="_blank" rel="sponsored noopener">' + esc(L.kr.join) + ' ↗</a>\n' +
-'        </div>\n' +
-'        <p class="cx-kraken-disc">' + esc(L.kr.disc) + '</p>\n' +
-'      </div>\n' +
-'    </div>\n' +
+'    </dl>\n' +
 '  </section>\n' +
 '\n' +
-'  <section id="moedas" class="cx-sec">\n' +
-'    <div class="wrap">\n' +
-'      <div class="section-head">\n' +
-'        <div>\n' +
-'          <div class="kicker">' + esc(L.tb.kicker) + '</div>\n' +
-'          <h2>' + esc(L.tb.h2) + '</h2>\n' +
-'        </div>\n' +
-'        <p class="lead">' + esc(L.tb.lead) + '</p>\n' +
-'      </div>\n' +
-'      <div class="cx-tablebox">\n' +
-'        <input class="cx-search" id="cx-search" type="search" placeholder="' + esc(L.tb.search) + '" aria-label="' + esc(L.tb.search) + '" spellcheck="false">\n' +
-'        <table class="cx-table" id="cx-table">\n' +
-'          <thead><tr><th scope="col">' + esc(L.tb.cName) + '</th><th scope="col">' + esc(L.tb.c1) + '</th><th scope="col" id="cx-th-amt">' + esc(L.tb.cAmt) + '</th></tr></thead>\n' +
-'          <tbody>\n' + rows + '\n</tbody>\n' +
-'        </table>\n' +
-'        <p class="cx-none" id="cx-none" hidden>' + esc(L.tb.none) + '</p>\n' +
-'        <button type="button" class="btn secondary cx-toggle" id="cx-toggle" data-more="' + esc(L.tb.more) + '" data-less="' + esc(L.tb.less) + '">' + esc(L.tb.more) + '</button>\n' +
-'      </div>\n' +
-'    </div>\n' +
+'  <section id="faq" class="cx-sec" aria-labelledby="h-faq">\n' +
+'    <h2 id="h-faq">' + esc(L.faqH) + '</h2>\n' +
+'    <div class="cx-faq">\n' + faqHtml + '\n    </div>\n' +
 '  </section>\n' +
 '\n' +
-'  <section id="metodo" class="cx-sec">\n' +
-'    <div class="wrap">\n' +
-'      <div class="section-head">\n' +
-'        <div>\n' +
-'          <div class="kicker">' + esc(L.me.kicker) + '</div>\n' +
-'          <h2>' + esc(L.me.h2) + '</h2>\n' +
-'        </div>\n' +
-'        <p class="lead">' + esc(L.me.lead) + '</p>\n' +
-'      </div>\n' +
-'      <div class="principles cx-method">\n' + methodHtml + '\n      </div>\n' +
-'      <p class="cx-verify">' + esc(L.me.src) +
+'  <section id="metodo" class="cx-sec" aria-labelledby="h-metodo">\n' +
+'    <h2 id="h-metodo">' + esc(L.me.h2) + '</h2>\n' +
+'    <p class="cx-lead">' + esc(L.me.lead) + '</p>\n' +
+'    <dl class="cx-method">\n' + methodHtml + '\n    </dl>\n' +
+'    <p class="cx-verify">' + esc(L.me.src) +
 ' <a href="https://api.kraken.com/0/public/Ticker?pair=DOGUSD" target="_blank" rel="noopener">Kraken DOG/USD</a>' +
 ' · <a href="https://api.kraken.com/0/public/Ticker?pair=XBTUSD" target="_blank" rel="noopener">Kraken BTC/USD</a>' +
 ' · <a href="https://open.er-api.com/v6/latest/USD" target="_blank" rel="noopener">ExchangeRate-API (USD)</a>' +
 ' · <a href="https://ordinals.com/rune/DOG%E2%80%A2GO%E2%80%A2TO%E2%80%A2THE%E2%80%A2MOON" target="_blank" rel="noopener">DOG on ordinals.com</a></p>\n' +
-'    </div>\n' +
-'  </section>\n' +
-'\n' +
-'  <section id="faq" class="cx-sec">\n' +
-'    <div class="wrap">\n' +
-'      <div class="section-head">\n' +
-'        <div>\n' +
-'          <div class="kicker">' + esc(L.faqK) + '</div>\n' +
-'          <h2>' + esc(L.faqH) + '</h2>\n' +
-'        </div>\n' +
-'      </div>\n' +
-'      <div class="cx-faq">\n' + faqHtml + '\n      </div>\n' +
-'    </div>\n' +
 '  </section>\n' +
 '</main>\n' +
 '\n' +
-'<footer>\n' +
-'  <div class="wrap">\n' +
-'    <div class="inner">\n' +
-'      <p>' + L.foot.p1 + '</p>\n' +
-'      <p>' + L.foot.p2 + '</p>\n' +
-'    </div>\n' +
-'    <div class="disclaimer">' + L.foot.src + ' ' + esc(L.foot.disc) + '</div>\n' +
+'<footer class="cx-foot">\n' +
+'  <div class="cx-foot-in">\n' +
+'    <a class="cx-brand" href="/" aria-label="' + esc(L.foot.home) + '"><img src="/public/dog-army-mark-192.png" alt="" width="60" height="60" loading="lazy" decoding="async">' +
+'<span class="cx-brand-t"><strong>DOG ARMY</strong><span>' + esc(L.foot.about) + '</span></span></a>\n' +
+'    <nav class="cx-foot-nav" aria-label="DOG ARMY">\n      ' + footLinks + '\n    </nav>\n' +
+'    <p class="cx-foot-lang">' + langLink(EN) + '<span aria-hidden="true">·</span>' + langLink(PT) + '</p>\n' +
+'    <p class="cx-foot-fine">' + L.foot.src + ' ' + esc(L.foot.disc) + '</p>\n' +
 '  </div>\n' +
 '</footer>\n' +
-'<script src="/i18n.js"></script>\n' +
 '<script src="/dog-calculator.js"></script>\n' +
 '<script defer src="/_vercel/insights/script.js"></script>\n' +
 '</body>\n' +

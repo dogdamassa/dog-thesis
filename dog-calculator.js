@@ -287,6 +287,10 @@
     clearTimeout(urlTimer);
     urlTimer = setTimeout(function () {
       try { history.replaceState(null, '', shareUrl().slice(location.origin.length)); } catch (e) {}
+      /* the other-language links carry the same amount and currency */
+      Array.prototype.forEach.call(document.querySelectorAll('a[hreflang]'), function (a) {
+        a.href = a.href.split('?')[0] + location.search;
+      });
     }, 500);
   }
   function validCur(c) {
