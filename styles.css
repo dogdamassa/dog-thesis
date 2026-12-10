@@ -3742,3 +3742,7 @@ body.news-page{--maxw:clamp(1220px,62vw,1560px)}
   .cityband-actions{flex-direction:column;align-items:stretch}
   .cityband .cy-btn{width:100%;font-size:18px;padding:0 14px;letter-spacing:.04em;white-space:nowrap}
 }
+/* home: link to the $DOG Calculator under the markets chart */
+.rd-note.rd-calc{font-size:14px;margin-top:14px}
+.rd-calc a{color:#ffb27a;font-weight:650;border-bottom:1px solid rgba(255,178,122,.35)}
+.rd-calc a:hover{color:#fff;border-color:#fff}

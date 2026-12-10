@@ -18,6 +18,22 @@ function getJson(url) {
   });
 }
 
+/* local currencies Intl does not list, but the calculator shows */
+var FX_EXTRA = ['FOK', 'GGP', 'IMP', 'JEP', 'KID', 'TVD'];
+function fxClean(src) {
+  if (!src || typeof src !== 'object') return null;
+  var iso = {};
+  try { Intl.supportedValuesOf('currency').forEach(function (c) { iso[c] = 1; }); } catch (e) { iso = null; }
+  var out = {}, n = 0;
+  Object.keys(src).forEach(function (k) {
+    var c = String(k).toUpperCase(), v = src[k];
+    if (!/^[A-Z]{3}$/.test(c) || typeof v !== 'number' || !isFinite(v) || v <= 0) return;
+    if (iso && !iso[c] && FX_EXTRA.indexOf(c) < 0) return;
+    out[c] = v; n++;
+  });
+  return n >= 30 ? out : null;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') { res.status(405).json({ error: 'method' }); return; }
 
@@ -42,6 +58,30 @@ module.exports = async function handler(req, res) {
     } catch (e) {
       res.status(502).json({ error: 'upstream' });
     }
+    return;
+  }
+  /* Daily USD exchange rates for the $DOG Calculator (/dog-calculator,
+     /calculadora-dog). Rides here for the same 12-function reason. Primary:
+     ExchangeRate-API open access (needs the "Rates By Exchange Rate API"
+     credit, which the pages show); fallback: fawazahmed0/currency-api on
+     jsDelivr. Fixed upstreams, ISO currency codes only, numbers only. */
+  if (kind === 'fx') {
+    var fx = null;
+    try {
+      var a = await getJson('https://open.er-api.com/v6/latest/USD');
+      if (a && a.result === 'success') {
+        fx = { source: 'ExchangeRate-API', updated: (Number(a.time_last_update_unix) || 0) * 1000, rates: fxClean(a.rates) };
+      }
+    } catch (e) { fx = null; }
+    if (!fx || !fx.rates) {
+      try {
+        var b = await getJson('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+        fx = { source: 'fawazahmed0/currency-api', updated: Date.parse(b && b.date) || 0, rates: fxClean(b && b.usd) };
+      } catch (e) { fx = null; }
+    }
+    if (!fx || !fx.rates) { res.status(502).json({ error: 'upstream' }); return; }
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    res.status(200).json({ base: 'USD', source: fx.source, updated: fx.updated, rates: fx.rates });
     return;
   }
   if (kind === 'markets') {
