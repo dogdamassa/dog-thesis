@@ -1,43 +1,43 @@
 {
-  "updated_at": "2026-12-10T06:59:47.834892+00:00",
-  "date": "2026-12-10",
+  "updated_at": "2026-12-11T00:24:51.020487+00:00",
+  "date": "2026-12-11",
   "source": "dogdata.xyz",
   "cofre": {
     "rank": 1,
     "pct": 13.45,
-    "total_dog": 13446025461.27618,
-    "delta_dog": 7354877.656909943,
+    "total_dog": 13450564391.12718,
+    "delta_dog": 4538929.850999832,
     "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
   },
-  "holders_total": 85733,
-  "holders_delta": -2,
+  "holders_total": 85738,
+  "holders_delta": 5,
   "exchanges": [
     {
       "id": "h2",
       "label": "Gate.io hot",
       "community": "Gate",
-      "balance_dog": 3235407242.59474,
+      "balance_dog": 3236313794.87265,
       "rank": 3
     },
     {
       "id": "h3",
       "label": "Bitget hot",
       "community": "Bitget",
-      "balance_dog": 972549480.33504,
+      "balance_dog": 972446634.37732,
       "rank": 7
     },
     {
       "id": "mexc",
       "label": "MEXC Wallet",
       "community": "MEXC",
-      "balance_dog": 1759711585.02369,
+      "balance_dog": 1758942512.465,
       "rank": 5
     }
   ],
   "signals": {
     "cofre_to_exchange": 0,
-    "cofre_big_out": 1,
+    "cofre_big_out": 0,
     "relay_flows": 0
   },
-  "level": "watch"
+  "level": "stable"
 }
