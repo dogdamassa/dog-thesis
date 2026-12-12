@@ -1,16 +1,16 @@
 {
-  "whale_last_ts": "2026-12-11T14:48:30+00:00",
+  "whale_last_ts": "2026-12-12T07:43:47+00:00",
   "relay_last_ts": {
     "Int#1": "2026-09-20T01:56:25+00:00",
     "Int#2": "2026-09-20T01:56:25+00:00",
     "Int#3": "2026-04-30T07:32:51+00:00"
   },
-  "whale_total_dog": 13495459230.62339,
+  "whale_total_dog": 13929272826.61372,
   "cold_last_block": {
-    "Whale #7": 979168
+    "Whale #7": 979755
   },
   "day": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "alertas": []
   },
   "cold_seen_txids": {
@@ -29,7 +29,8 @@
       "56d655d5b5aad9ce12378aa7278eeb7be90e9e928ea7bd646bad25ecbcbcfdd1",
       "e0ccb5cd015f0b95898d2f98d803efc5afce7254c2f5f84a11005d5426171245",
       "2d8d762f9d1bb39cf1ce0627927f4c9489886350bf6a560be6318203a3bd5f12",
-      "c885c8557acbc7465604afc5fc5b56af3b4793658014edd37e6601651155e30b"
+      "c885c8557acbc7465604afc5fc5b56af3b4793658014edd37e6601651155e30b",
+      "7a7f59218562c8549558e223098daefa4449c7813a0f001c14f04f48aa1c48b0"
     ]
   }
 }
