@@ -4,6 +4,16 @@ Atualizado automaticamente. Padrões suspeitos documentados; sem acusação de c
 
 ---
 
+## 2026-12-14
+
+- **Baleia (#1):** 14.08% do supply (Δ +54.7M DOG).
+- 🚨 **Whale #7 ASSINOU uma tx** (13/12 22:08 UTC, `90130fbe24b63997…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🚨 **Whale #7 ASSINOU uma tx** (13/12 22:08 UTC, `13f1a1c0fd7a12f6…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🚨 **Whale #7 ASSINOU uma tx** (13/12 22:08 UTC, `01dce841fb42e9cb…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🚨 **Whale #7 ASSINOU uma tx** (13/12 22:20 UTC, `a620ad449dd001ae…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🚨 **Whale #7 ASSINOU uma tx** (13/12 22:27 UTC, `19c3d410ccc5fc1c…`) — a carteira MOVEU de verdade. Rastrear destino AGORA.
+- 🔎 **Leitura:** uma carteira fria vigiada **assinou** uma transação — isso sim é movimento dela. Rastrear o destino antes de publicar qualquer leitura: recebimento de CEX não conta como 'a baleia acordou'.
+
 ## 2026-12-13
 
 - **Baleia (#1):** 14.03% do supply (Δ +25.8M DOG).
