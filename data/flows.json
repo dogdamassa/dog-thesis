@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-15T21:54:22.183907+00:00",
-  "price_usd": 0.0006,
+  "updated_at": "2026-12-16T09:54:10.737347+00:00",
+  "price_usd": 0.000571,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.000605,
-      "vol24h_dog": 127090951.81552,
+      "price": 0.000569,
+      "vol24h_dog": 152315909.50758,
       "change24h": null,
-      "buy_dog": 76734253,
-      "sell_dog": 76859526,
-      "net_dog": -125273,
-      "window_min": 1535,
+      "buy_dog": 80002739,
+      "sell_dog": 82630018,
+      "net_dog": -2627278,
+      "window_min": 1619,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006,
-      "vol24h_dog": 72618696.0,
-      "change24h": 0.55,
-      "buy_dog": 28627271,
-      "sell_dog": 19168445,
-      "net_dog": 9458826,
-      "window_min": 558,
+      "price": 0.000571,
+      "vol24h_dog": 85322555.0,
+      "change24h": -0.81,
+      "buy_dog": 22939074,
+      "sell_dog": 23980044,
+      "net_dog": -1040970,
+      "window_min": 851,
       "ok": true
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0005921,
-      "vol24h_dog": 104457707.71,
-      "change24h": -0.8,
-      "buy_dog": 2971427,
-      "sell_dog": 1893650,
-      "net_dog": 1077777,
-      "window_min": 57,
+      "price": 0.0005798,
+      "vol24h_dog": 104268309.22,
+      "change24h": 0.9900000000000001,
+      "buy_dog": 3920889,
+      "sell_dog": 3110560,
+      "net_dog": 810329,
+      "window_min": 87,
       "ok": true
     },
     {
@@ -76,6 +76,15 @@
     }
   ],
   "notable": [
+    {
+      "exchange": "Kraken",
+      "link": "https://pro.kraken.com/app/trade/DOG-USD",
+      "side": "buy",
+      "dog": 8132866,
+      "usd": 4903,
+      "price": 0.00060285,
+      "ts": "2026-12-15T22:06:18+00:00"
+    },
     {
       "exchange": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
@@ -138,15 +147,6 @@
       "usd": 7089,
       "price": 0.00059078,
       "ts": "2026-12-15T12:27:40+00:00"
-    },
-    {
-      "exchange": "Kraken",
-      "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "side": "sell",
-      "dog": 5724582,
-      "usd": 3544,
-      "price": 0.000619,
-      "ts": "2026-12-14T20:26:38+00:00"
     }
   ],
   "caveat": "Janela de trades recentes (ate ~1000), nao o dia inteiro; volume 24h vem do ticker."
