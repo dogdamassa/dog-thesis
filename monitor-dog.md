@@ -6,10 +6,10 @@ Atualizado automaticamente. Padrões suspeitos documentados; sem acusação de c
 
 ## 2026-12-17
 
-- **Baleia (#1):** 13.89% do supply (~13,888M DOG, estado da run das 04:59 UTC). Check das 12:01 UTC: API dogdata.xyz e mempool.space bloqueadas pelo proxy do ambiente — dados mantidos do ciclo anterior.
-- Saques novos da Binance → cluster: nenhum (último sinal nos relays: Int#1/Int#2 em 20/09/2026, Int#3 em 30/04/2026).
+- **Baleia (#1):** 13.88% do supply (Δ -10.8M DOG).
+- Saques novos da Binance → cluster: nenhum hoje.
 - A baleia não depositou em exchange (segue acumulando/parada).
-- 🔎 **Leitura:** estável, seguimos vigiando o rastro até chegar na Binance.
+- 🔎 **Leitura:** sem movimento novo relevante hoje; baleia estável. Seguimos vigiando o rastro até chegar na Binance.
 
 ## 2026-12-16
 

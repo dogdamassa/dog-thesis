@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:38:45.630854+00:00",
+  "updated_at": "2026-12-17T15:54:34.286300+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13888110689.34886,
+      "balance_dog": 13877278310.68286,
       "rank": 1,
-      "pct": 13.89,
+      "pct": 13.88,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,7 +19,7 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3233904587.18351,
+      "balance_dog": 3234182047.42352,
       "rank": 3,
       "pct": 3.23,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
@@ -30,8 +30,8 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 961420010.23227,
-      "rank": 7,
+      "balance_dog": 960891444.58589,
+      "rank": 8,
       "pct": 0.96,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
     },
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1768233778.54174,
+      "balance_dog": 1768084065.12805,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -102,17 +102,6 @@
       "addr": "bc1prdyzwdg0rcdgf9cg0a4zyx0cq3mdr3n6mcym95f3eg4dexfvnsjq200ly4"
     },
     {
-      "id": "bc1puwlqdhazhpdw8rqq0ydqafn4t76ltsvc9l80aqnqkqk64h97cupsxqxwmz",
-      "label": "bc1puwlq...xwmz",
-      "kind": "fresh",
-      "community": null,
-      "confirmed": false,
-      "balance_dog": 0,
-      "rank": null,
-      "pct": 0,
-      "addr": "bc1puwlqdhazhpdw8rqq0ydqafn4t76ltsvc9l80aqnqkqk64h97cupsxqxwmz"
-    },
-    {
       "id": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "label": "bc1pjqjc...0xuu",
       "kind": "fresh",
@@ -133,6 +122,17 @@
       "rank": null,
       "pct": 0,
       "addr": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh"
+    },
+    {
+      "id": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk",
+      "label": "bc1pzg6a...5vtk",
+      "kind": "fresh",
+      "community": null,
+      "confirmed": false,
+      "balance_dog": 0,
+      "rank": null,
+      "pct": 0,
+      "addr": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk"
     }
   ],
   "edges": [
@@ -141,16 +141,24 @@
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
-      "dog": 316997354,
-      "count": 7
+      "dog": 328894732,
+      "count": 8
+    },
+    {
+      "from": "cofre",
+      "to": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk",
+      "from_label": "Vault #1",
+      "to_label": "bc1pzg6a...5vtk",
+      "dog": 50543209,
+      "count": 4
     },
     {
       "from": "cofre",
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "Vault #1",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 131438955,
-      "count": 35
+      "dog": 122462880,
+      "count": 34
     },
     {
       "from": "cofre",
@@ -165,24 +173,8 @@
       "to": "whale23",
       "from_label": "Vault #1",
       "to_label": "Whale23",
-      "dog": 268809284,
-      "count": 51
-    },
-    {
-      "from": "cofre",
-      "to": "bc1puwlqdhazhpdw8rqq0ydqafn4t76ltsvc9l80aqnqkqk64h97cupsxqxwmz",
-      "from_label": "Vault #1",
-      "to_label": "bc1puwlq...xwmz",
-      "dog": 207921944,
-      "count": 5
-    },
-    {
-      "from": "bc1puwlqdhazhpdw8rqq0ydqafn4t76ltsvc9l80aqnqkqk64h97cupsxqxwmz",
-      "to": "cofre",
-      "from_label": "bc1puwlq...xwmz",
-      "to_label": "Vault #1",
-      "dog": 3762157,
-      "count": 1
+      "dog": 229900988,
+      "count": 46
     },
     {
       "from": "h3",
