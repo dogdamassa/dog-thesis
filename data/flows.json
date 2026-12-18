@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-18T19:04:55.257072+00:00",
-  "price_usd": 0.0006181,
+  "updated_at": "2026-12-18T22:55:22.444522+00:00",
+  "price_usd": 0.0006269,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006247,
-      "vol24h_dog": 72196378.60189,
+      "price": 0.0006269,
+      "vol24h_dog": 67769109.3393,
       "change24h": null,
-      "buy_dog": 61412297,
-      "sell_dog": 48707317,
-      "net_dog": 12704981,
-      "window_min": 2726,
+      "buy_dog": 64595853,
+      "sell_dog": 47955465,
+      "net_dog": 16640389,
+      "window_min": 2432,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006181,
-      "vol24h_dog": 61281993.0,
-      "change24h": -3.02,
-      "buy_dog": 22028315,
-      "sell_dog": 15088730,
-      "net_dog": 6939585,
-      "window_min": 1148,
+      "price": 0.0006348,
+      "vol24h_dog": 47350075.0,
+      "change24h": 2.27,
+      "buy_dog": 24377768,
+      "sell_dog": 16202346,
+      "net_dog": 8175422,
+      "window_min": 1151,
       "ok": true
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006097,
-      "vol24h_dog": 89179785.27,
-      "change24h": -2.29,
-      "buy_dog": 2690841,
-      "sell_dog": 2897619,
-      "net_dog": -206778,
-      "window_min": 94,
+      "price": 0.0006125,
+      "vol24h_dog": 90944136.82,
+      "change24h": -0.08,
+      "buy_dog": 2807332,
+      "sell_dog": 3337700,
+      "net_dog": -530368,
+      "window_min": 92,
       "ok": true
     },
     {
@@ -76,6 +76,15 @@
     }
   ],
   "notable": [
+    {
+      "exchange": "Kraken",
+      "link": "https://pro.kraken.com/app/trade/DOG-USD",
+      "side": "buy",
+      "dog": 6054331,
+      "usd": 3887,
+      "price": 0.00064203,
+      "ts": "2026-12-18T20:50:16+00:00"
+    },
     {
       "exchange": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
