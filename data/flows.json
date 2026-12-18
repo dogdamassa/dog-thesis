@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-18T06:49:10.046270+00:00",
-  "price_usd": 0.0006193,
+  "updated_at": "2026-12-18T14:08:11.982653+00:00",
+  "price_usd": 0.0006123,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006244,
-      "vol24h_dog": 59060409.16096,
+      "price": 0.0006183,
+      "vol24h_dog": 62600296.52041,
       "change24h": null,
-      "buy_dog": 68113602,
-      "sell_dog": 61040438,
-      "net_dog": 7073164,
-      "window_min": 2482,
+      "buy_dog": 64714487,
+      "sell_dog": 55400510,
+      "net_dog": 9313977,
+      "window_min": 2739,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006193,
-      "vol24h_dog": 67378593.0,
-      "change24h": 4.08,
-      "buy_dog": 23406353,
-      "sell_dog": 19814794,
-      "net_dog": 3591559,
-      "window_min": 877,
+      "price": 0.0006123,
+      "vol24h_dog": 64749606.0,
+      "change24h": 0.72,
+      "buy_dog": 17930409,
+      "sell_dog": 18573463,
+      "net_dog": -643054,
+      "window_min": 1115,
       "ok": true
     },
     {
@@ -41,12 +41,12 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006162,
-      "vol24h_dog": 89157277.37,
-      "change24h": 3.19,
-      "buy_dog": 2717689,
-      "sell_dog": 3056640,
-      "net_dog": -338951,
+      "price": 0.0006115,
+      "vol24h_dog": 91593004.11,
+      "change24h": 0.16,
+      "buy_dog": 3190306,
+      "sell_dog": 3323076,
+      "net_dog": -132770,
       "window_min": 92,
       "ok": true
     },
@@ -93,15 +93,6 @@
       "usd": 3916,
       "price": 0.00061887,
       "ts": "2026-12-17T20:16:15+00:00"
-    },
-    {
-      "exchange": "Kraken",
-      "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "side": "buy",
-      "dog": 6518059,
-      "usd": 3810,
-      "price": 0.00058449,
-      "ts": "2026-12-16T14:49:43+00:00"
     }
   ],
   "caveat": "Janela de trades recentes (ate ~1000), nao o dia inteiro; volume 24h vem do ticker."

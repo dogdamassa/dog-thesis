@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T06:49:07.162032+00:00",
+  "updated_at": "2026-12-18T14:08:04.156498+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13889493380.11268,
+      "balance_dog": 13921452177.43374,
       "rank": 1,
-      "pct": 13.89,
+      "pct": 13.92,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,9 +19,9 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3241463274.46448,
+      "balance_dog": 3234356987.87353,
       "rank": 3,
-      "pct": 3.24,
+      "pct": 3.23,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
     },
     {
@@ -30,9 +30,9 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 960655798.96658,
+      "balance_dog": 945337944.83277,
       "rank": 8,
-      "pct": 0.96,
+      "pct": 0.95,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
     },
     {
@@ -41,9 +41,9 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1767050167.15805,
+      "balance_dog": 1775667697.63425,
       "rank": 5,
-      "pct": 1.77,
+      "pct": 1.78,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
     },
     {
@@ -141,16 +141,16 @@
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
-      "dog": 328894732,
-      "count": 8
+      "dog": 338903326,
+      "count": 9
     },
     {
       "from": "cofre",
       "to": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk",
       "from_label": "Vault #1",
       "to_label": "bc1pzg6a...5vtk",
-      "dog": 50543209,
-      "count": 4
+      "dog": 47683985,
+      "count": 3
     },
     {
       "from": "cofre",
@@ -181,8 +181,8 @@
       "to": "whale23",
       "from_label": "Bitget hot",
       "to_label": "Whale23",
-      "dog": 103791296,
-      "count": 15
+      "dog": 93037187,
+      "count": 13
     },
     {
       "from": "h3",
