@@ -1,6 +1,19 @@
 {
-  "updated_at": "2026-12-18T14:08:04.156498+00:00",
+  "updated_at": "2026-12-18T19:04:44.353404+00:00",
   "events": [
+    {
+      "id": "140c90095b95c3e1bb6330f23ab491ebc35f7fc7e2fd33a5cf197cee6a5a2905",
+      "ts": "2026-12-18T16:31:33+00:00",
+      "type": "cofre_in",
+      "amount_dog": 1000000,
+      "level": "info",
+      "from_label": "bc1p4u6t...6ulp",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "140c90095b95c3e1bb6330f23ab491ebc35f7fc7e2fd33a5cf197cee6a5a2905"
+    },
     {
       "id": "bal-2026-12-18",
       "ts": "2026-12-18T14:08:04.156498+00:00",
@@ -767,19 +780,6 @@
       "to_id": "whale23",
       "community": null,
       "txid": "c3942334f293beeffd41d404408a7121c592e80eb4593da70ab7cd15d89c757b"
-    },
-    {
-      "id": "42ae7e29f2ab2344743803c2b82014eba3e93d78780b5f0b75cd86485629ca31",
-      "ts": "2026-12-14T10:20:07+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 10210245.2,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "from_id": "cofre",
-      "to_id": "whale23",
-      "community": null,
-      "txid": "42ae7e29f2ab2344743803c2b82014eba3e93d78780b5f0b75cd86485629ca31"
     }
   ]
 }
