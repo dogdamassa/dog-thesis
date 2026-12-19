@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:23:21.061974+00:00",
+  "updated_at": "2026-12-19T09:28:06.138133+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,7 +8,7 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13928112674.60474,
+      "balance_dog": 13932421270.91674,
       "rank": 1,
       "pct": 13.93,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
@@ -19,9 +19,9 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3234356987.87353,
+      "balance_dog": 3239048896.99038,
       "rank": 3,
-      "pct": 3.23,
+      "pct": 3.24,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
     },
     {
@@ -30,7 +30,7 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 945337944.83277,
+      "balance_dog": 945137556.86636,
       "rank": 8,
       "pct": 0.95,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1772601058.87816,
+      "balance_dog": 1773054496.57418,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -157,8 +157,8 @@
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "Vault #1",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 102978332,
-      "count": 31
+      "dog": 100855577,
+      "count": 30
     },
     {
       "from": "cofre",
