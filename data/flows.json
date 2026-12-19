@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-19T19:54:10.237520+00:00",
-  "price_usd": 0.0006177,
+  "updated_at": "2026-12-19T23:13:24.841121+00:00",
+  "price_usd": 0.000623,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006249,
-      "vol24h_dog": 86098710.51568,
+      "price": 0.0006271,
+      "vol24h_dog": 74248393.03678,
       "change24h": null,
-      "buy_dog": 52961789,
-      "sell_dog": 48770681,
-      "net_dog": 4191108,
-      "window_min": 1714,
+      "buy_dog": 53571024,
+      "sell_dog": 50034899,
+      "net_dog": 3536125,
+      "window_min": 1889,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006177,
-      "vol24h_dog": 143710795.0,
-      "change24h": -1.12,
-      "buy_dog": 51820963,
-      "sell_dog": 40706179,
-      "net_dog": 11114784,
-      "window_min": 902,
+      "price": 0.000623,
+      "vol24h_dog": 137236952.0,
+      "change24h": -1.84,
+      "buy_dog": 52093878,
+      "sell_dog": 33393475,
+      "net_dog": 18700403,
+      "window_min": 1103,
       "ok": true
     },
     {
@@ -41,12 +41,12 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006029,
-      "vol24h_dog": 106902057.11,
-      "change24h": -1.16,
-      "buy_dog": 3016729,
-      "sell_dog": 3335126,
-      "net_dog": -318397,
+      "price": 0.0006085,
+      "vol24h_dog": 103256405.16,
+      "change24h": -0.7000000000000001,
+      "buy_dog": 2424098,
+      "sell_dog": 2283507,
+      "net_dog": 140591,
       "window_min": 94,
       "ok": true
     },
@@ -93,15 +93,6 @@
       "usd": 3696,
       "price": 0.00059778,
       "ts": "2026-12-19T04:44:47+00:00"
-    },
-    {
-      "exchange": "Gate",
-      "link": "https://www.gate.io/trade/DOG_USDT",
-      "side": "sell",
-      "dog": 7631618,
-      "usd": 4603,
-      "price": 0.00060311,
-      "ts": "2026-12-19T04:38:01+00:00"
     },
     {
       "exchange": "Kraken",
