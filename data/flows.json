@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-19T23:13:24.841121+00:00",
-  "price_usd": 0.000623,
+  "updated_at": "2026-12-20T02:01:09.354489+00:00",
+  "price_usd": 0.0006166,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006271,
-      "vol24h_dog": 74248393.03678,
+      "price": 0.0006195,
+      "vol24h_dog": 72780492.32346,
       "change24h": null,
-      "buy_dog": 53571024,
-      "sell_dog": 50034899,
-      "net_dog": 3536125,
-      "window_min": 1889,
+      "buy_dog": 52490994,
+      "sell_dog": 51335510,
+      "net_dog": 1155484,
+      "window_min": 1989,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.000623,
-      "vol24h_dog": 137236952.0,
-      "change24h": -1.84,
-      "buy_dog": 52093878,
-      "sell_dog": 33393475,
-      "net_dog": 18700403,
-      "window_min": 1103,
+      "price": 0.0006166,
+      "vol24h_dog": 127830620.0,
+      "change24h": -3.56,
+      "buy_dog": 49701872,
+      "sell_dog": 28371835,
+      "net_dog": 21330037,
+      "window_min": 1275,
       "ok": true
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006085,
-      "vol24h_dog": 103256405.16,
-      "change24h": -0.7000000000000001,
-      "buy_dog": 2424098,
-      "sell_dog": 2283507,
-      "net_dog": 140591,
-      "window_min": 94,
+      "price": 0.0006098,
+      "vol24h_dog": 102320321.66,
+      "change24h": -2.71,
+      "buy_dog": 3248784,
+      "sell_dog": 3179458,
+      "net_dog": 69325,
+      "window_min": 91,
       "ok": true
     },
     {
@@ -84,15 +84,6 @@
       "usd": 3007,
       "price": 0.00059996,
       "ts": "2026-12-19T04:52:18+00:00"
-    },
-    {
-      "exchange": "Gate",
-      "link": "https://www.gate.io/trade/DOG_USDT",
-      "side": "sell",
-      "dog": 6183441,
-      "usd": 3696,
-      "price": 0.00059778,
-      "ts": "2026-12-19T04:44:47+00:00"
     },
     {
       "exchange": "Kraken",

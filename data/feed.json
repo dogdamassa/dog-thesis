@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-19T23:13:21.479290+00:00",
+  "updated_at": "2026-12-20T02:01:05.073680+00:00",
   "events": [
+    {
+      "id": "bal-2026-12-20",
+      "ts": "2026-12-20T02:01:05.073680+00:00",
+      "type": "balance_change",
+      "amount_dog": 2216722.8786296844,
+      "level": "info",
+      "from_label": "Vault #1",
+      "to_label": "",
+      "from_id": "cofre",
+      "to_id": "",
+      "sign": "+",
+      "txid": null
+    },
+    {
+      "id": "4dedeccf064f28441bef34f748b7235460a514232484862f7de355ee8b4e3ea6",
+      "ts": "2026-12-20T02:00:18+00:00",
+      "type": "exchange_out",
+      "amount_dog": 7943109.819999999,
+      "level": "info",
+      "from_label": "Gate.io hot",
+      "to_label": "Whale7 shuttle",
+      "from_id": "h2",
+      "to_id": "whale7",
+      "community": null,
+      "txid": "4dedeccf064f28441bef34f748b7235460a514232484862f7de355ee8b4e3ea6"
+    },
     {
       "id": "bal-2026-12-19",
       "ts": "2026-12-19T23:13:21.479290+00:00",
@@ -754,32 +780,6 @@
       "to_id": "bc1qlfqsgt0zyx5ye65rve756a9s9j4yjszy2se6qm",
       "community": null,
       "txid": "b8a2c60ff0ff9b5a8ec25cabcc4342471b979b4753310295dc41767e148e3ab1"
-    },
-    {
-      "id": "55b3563c95d92650cce91cf7b219caf232b0b758f5d1fa5b982a8b3bb0b4da04",
-      "ts": "2026-12-15T00:09:24+00:00",
-      "type": "cofre_in",
-      "amount_dog": 4202036,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "55b3563c95d92650cce91cf7b219caf232b0b758f5d1fa5b982a8b3bb0b4da04"
-    },
-    {
-      "id": "d164b435f98d14bc7670cdf3700d796130db6469db2c224b608d5bbe6a06eef8",
-      "ts": "2026-12-14T21:07:56+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 1071088.0439999998,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "fresh wallet",
-      "from_id": "cofre",
-      "to_id": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk",
-      "community": null,
-      "txid": "d164b435f98d14bc7670cdf3700d796130db6469db2c224b608d5bbe6a06eef8"
     }
   ]
 }
