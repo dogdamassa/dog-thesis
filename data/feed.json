@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-20T15:20:46.844215+00:00",
+  "updated_at": "2026-12-20T19:26:14.697268+00:00",
   "events": [
     {
       "id": "bal-2026-12-20",
-      "ts": "2026-12-20T15:20:46.844215+00:00",
+      "ts": "2026-12-20T19:26:14.697268+00:00",
       "type": "balance_change",
-      "amount_dog": 1380626.454000473,
+      "amount_dog": 1745996.837688446,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
@@ -13,6 +13,19 @@
       "to_id": "",
       "sign": "+",
       "txid": null
+    },
+    {
+      "id": "f27f02039ff6085eafe94b6f01436125cab84ad42020ec30632b010f40d89216",
+      "ts": "2026-12-20T16:01:03+00:00",
+      "type": "cofre_in",
+      "amount_dog": 1008221.07634,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "f27f02039ff6085eafe94b6f01436125cab84ad42020ec30632b010f40d89216"
     },
     {
       "id": "ea5168b58d47b500d6154af107de8c76af744f00ec0d688f06651838c0eb28e8",
@@ -767,19 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "a487dbbbb3287656f6c65590aa88da811b9bc7409b67ddadcc6ca5bc203e5fd0"
-    },
-    {
-      "id": "7ba215b65aba329ab8ee26a92f59142a4cedb15f2c782af3963af5242f1d9f7c",
-      "ts": "2026-12-15T13:44:28+00:00",
-      "type": "cofre_in",
-      "amount_dog": 12324160.45,
-      "level": "info",
-      "from_label": "MM2 shuttle",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "7ba215b65aba329ab8ee26a92f59142a4cedb15f2c782af3963af5242f1d9f7c"
     }
   ]
 }
