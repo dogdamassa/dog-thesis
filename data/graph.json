@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T02:01:05.073680+00:00",
+  "updated_at": "2026-12-20T08:28:25.813685+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13941381838.79637,
+      "balance_dog": 13963643157.69968,
       "rank": 1,
-      "pct": 13.94,
+      "pct": 13.96,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,9 +19,9 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3239048896.99038,
+      "balance_dog": 3233447083.65038,
       "rank": 3,
-      "pct": 3.24,
+      "pct": 3.23,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
     },
     {
@@ -30,7 +30,7 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 945137556.86636,
+      "balance_dog": 945135012.40374,
       "rank": 8,
       "pct": 0.95,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1773065205.87398,
+      "balance_dog": 1770866442.46796,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -197,8 +197,8 @@
       "to": "whale23",
       "from_label": "MEXC Wallet",
       "to_label": "Whale23",
-      "dog": 95221460,
-      "count": 23
+      "dog": 90058926,
+      "count": 21
     },
     {
       "from": "mexc",
