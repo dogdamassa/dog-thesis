@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-20T08:28:25.813685+00:00",
+  "updated_at": "2026-12-20T15:20:46.844215+00:00",
   "events": [
     {
       "id": "bal-2026-12-20",
-      "ts": "2026-12-20T08:28:25.813685+00:00",
+      "ts": "2026-12-20T15:20:46.844215+00:00",
       "type": "balance_change",
-      "amount_dog": 22261318.903310776,
+      "amount_dog": 1380626.454000473,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
@@ -13,6 +13,19 @@
       "to_id": "",
       "sign": "+",
       "txid": null
+    },
+    {
+      "id": "ea5168b58d47b500d6154af107de8c76af744f00ec0d688f06651838c0eb28e8",
+      "ts": "2026-12-20T14:03:16+00:00",
+      "type": "cofre_in",
+      "amount_dog": 1574196.76135,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "ea5168b58d47b500d6154af107de8c76af744f00ec0d688f06651838c0eb28e8"
     },
     {
       "id": "f1e0aa5c7a79ec36ff4b39fc088e1b4bc6893cad2773348e47418e3c4836b1b6",
@@ -767,19 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "7ba215b65aba329ab8ee26a92f59142a4cedb15f2c782af3963af5242f1d9f7c"
-    },
-    {
-      "id": "de39e0027b4778fea788b0063e3172d7b1e2b5a6395f4677a863e3aa446dcfd6",
-      "ts": "2026-12-15T12:21:12+00:00",
-      "type": "cofre_out_new",
-      "amount_dog": 20854247.205,
-      "level": "watch",
-      "from_label": "Vault #1",
-      "to_label": "Merlin Chain vault (2026)",
-      "from_id": "cofre",
-      "to_id": "merlin2",
-      "community": "Merlin",
-      "txid": "de39e0027b4778fea788b0063e3172d7b1e2b5a6395f4677a863e3aa446dcfd6"
     }
   ]
 }
