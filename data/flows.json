@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-20T23:43:17.899068+00:00",
-  "price_usd": 0.0005851,
+  "updated_at": "2026-12-21T05:57:03.087960+00:00",
+  "price_usd": 0.0005842,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0005898,
-      "vol24h_dog": 31369715.92766,
+      "price": 0.0005842,
+      "vol24h_dog": 45588538.056,
       "change24h": null,
-      "buy_dog": 37668798,
-      "sell_dog": 60881033,
-      "net_dog": -23212235,
-      "window_min": 2692,
+      "buy_dog": 47642013,
+      "sell_dog": 51571342,
+      "net_dog": -3929329,
+      "window_min": 2927,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0005807,
-      "vol24h_dog": 51138115.0,
-      "change24h": -6.71,
-      "buy_dog": 22372078,
-      "sell_dog": 32989893,
-      "net_dog": -10617815,
-      "window_min": 1869,
+      "price": 0.0005855,
+      "vol24h_dog": 69209594.0,
+      "change24h": -4.47,
+      "buy_dog": 31651488,
+      "sell_dog": 42526326,
+      "net_dog": -10874838,
+      "window_min": 1775,
       "ok": true
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0005851,
-      "vol24h_dog": 109822968.15,
-      "change24h": -4.47,
-      "buy_dog": 2803692,
-      "sell_dog": 2923265,
-      "net_dog": -119574,
-      "window_min": 87,
+      "price": 0.0005812,
+      "vol24h_dog": 105793931.79,
+      "change24h": -2.22,
+      "buy_dog": 3167515,
+      "sell_dog": 2745011,
+      "net_dog": 422504,
+      "window_min": 94,
       "ok": true
     },
     {
@@ -76,6 +76,15 @@
     }
   ],
   "notable": [
+    {
+      "exchange": "Kraken",
+      "link": "https://pro.kraken.com/app/trade/DOG-USD",
+      "side": "buy",
+      "dog": 5066277,
+      "usd": 2982,
+      "price": 0.00058861,
+      "ts": "2026-12-21T00:37:38+00:00"
+    },
     {
       "exchange": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
