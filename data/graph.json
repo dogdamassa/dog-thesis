@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T11:51:34.164897+00:00",
+  "updated_at": "2026-12-22T19:29:21.444259+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13989556545.71053,
+      "balance_dog": 13969919068.87432,
       "rank": 1,
-      "pct": 13.99,
+      "pct": 13.97,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,7 +19,7 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3221589765.88316,
+      "balance_dog": 3221590527.57882,
       "rank": 3,
       "pct": 3.22,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
@@ -30,7 +30,7 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 935800547.9948,
+      "balance_dog": 935612677.05299,
       "rank": 8,
       "pct": 0.94,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1769608202.36164,
+      "balance_dog": 1770413938.59184,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -138,6 +138,30 @@
   "edges": [
     {
       "from": "cofre",
+      "to": "whale23",
+      "from_label": "Vault #1",
+      "to_label": "Whale23",
+      "dog": 228603874,
+      "count": 40
+    },
+    {
+      "from": "cofre",
+      "to": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh",
+      "from_label": "Vault #1",
+      "to_label": "bc1ps48l...sxgh",
+      "dog": 78300271,
+      "count": 2
+    },
+    {
+      "from": "cofre",
+      "to": "merlin2",
+      "from_label": "Vault #1",
+      "to_label": "Merlin Chain vault (2026)",
+      "dog": 364401482,
+      "count": 11
+    },
+    {
+      "from": "cofre",
       "to": "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk",
       "from_label": "Vault #1",
       "to_label": "bc1pzg6a...5vtk",
@@ -146,35 +170,11 @@
     },
     {
       "from": "cofre",
-      "to": "merlin2",
-      "from_label": "Vault #1",
-      "to_label": "Merlin Chain vault (2026)",
-      "dog": 360092229,
-      "count": 10
-    },
-    {
-      "from": "cofre",
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "Vault #1",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 106022688,
-      "count": 31
-    },
-    {
-      "from": "cofre",
-      "to": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh",
-      "from_label": "Vault #1",
-      "to_label": "bc1ps48l...sxgh",
-      "dog": 74243703,
-      "count": 1
-    },
-    {
-      "from": "cofre",
-      "to": "whale23",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "dog": 216334066,
-      "count": 41
+      "dog": 104526822,
+      "count": 30
     },
     {
       "from": "h3",
