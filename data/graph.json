@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T00:34:47.533483+00:00",
+  "updated_at": "2026-12-23T07:25:53.432769+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,7 +8,7 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13967068620.28513,
+      "balance_dog": 13966810030.95113,
       "rank": 1,
       "pct": 13.97,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
@@ -30,9 +30,9 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 935612677.05299,
+      "balance_dog": 934856577.80747,
       "rank": 8,
-      "pct": 0.94,
+      "pct": 0.93,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
     },
     {
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1770047140.81184,
+      "balance_dog": 1769033383.89184,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -141,16 +141,8 @@
       "to": "whale23",
       "from_label": "Vault #1",
       "to_label": "Whale23",
-      "dog": 228603874,
-      "count": 40
-    },
-    {
-      "from": "cofre",
-      "to": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh",
-      "from_label": "Vault #1",
-      "to_label": "bc1ps48l...sxgh",
-      "dog": 78300271,
-      "count": 2
+      "dog": 223062088,
+      "count": 37
     },
     {
       "from": "cofre",
@@ -159,6 +151,14 @@
       "to_label": "Merlin Chain vault (2026)",
       "dog": 364401482,
       "count": 11
+    },
+    {
+      "from": "cofre",
+      "to": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh",
+      "from_label": "Vault #1",
+      "to_label": "bc1ps48l...sxgh",
+      "dog": 78300271,
+      "count": 2
     },
     {
       "from": "cofre",
@@ -173,8 +173,8 @@
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "Vault #1",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 104526822,
-      "count": 30
+      "dog": 100625353,
+      "count": 29
     },
     {
       "from": "h3",

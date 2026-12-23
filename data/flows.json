@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-23T00:34:51.588427+00:00",
-  "price_usd": 0.0006216,
+  "updated_at": "2026-12-23T07:26:01.384596+00:00",
+  "price_usd": 0.00062,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006274,
-      "vol24h_dog": 73966816.57182,
+      "price": 0.00062,
+      "vol24h_dog": 67322825.93785,
       "change24h": null,
-      "buy_dog": 64664930,
-      "sell_dog": 51295434,
-      "net_dog": 13369496,
-      "window_min": 2124,
+      "buy_dog": 62070125,
+      "sell_dog": 55946875,
+      "net_dog": 6123251,
+      "window_min": 2511,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006216,
-      "vol24h_dog": 114808563.0,
-      "change24h": 6.91,
-      "buy_dog": 46750589,
-      "sell_dog": 31859452,
-      "net_dog": 14891137,
-      "window_min": 792,
+      "price": 0.0006206,
+      "vol24h_dog": 110990498.0,
+      "change24h": 5.63,
+      "buy_dog": 30911805,
+      "sell_dog": 31375783,
+      "net_dog": -463978,
+      "window_min": 1103,
       "ok": true
     },
     {
@@ -41,12 +41,12 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006108,
-      "vol24h_dog": 105721150.51,
-      "change24h": 5.36,
-      "buy_dog": 3019576,
-      "sell_dog": 3267569,
-      "net_dog": -247993,
+      "price": 0.0006164,
+      "vol24h_dog": 103750525.08,
+      "change24h": 4.81,
+      "buy_dog": 2632077,
+      "sell_dog": 2907929,
+      "net_dog": -275852,
       "window_min": 91,
       "ok": true
     },
@@ -84,15 +84,6 @@
       "usd": 3316,
       "price": 0.00062125,
       "ts": "2026-12-22T23:09:19+00:00"
-    },
-    {
-      "exchange": "Gate",
-      "link": "https://www.gate.io/trade/DOG_USDT",
-      "side": "buy",
-      "dog": 11537182,
-      "usd": 6619,
-      "price": 0.00057372,
-      "ts": "2026-12-22T11:20:31+00:00"
     },
     {
       "exchange": "Kraken",
