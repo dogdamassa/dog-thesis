@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-23T07:25:53.432769+00:00",
+  "updated_at": "2026-12-23T15:52:56.917347+00:00",
   "date": "2026-12-23",
   "source": "dogdata.xyz",
   "cofre": {
     "rank": 1,
-    "pct": 13.97,
-    "total_dog": 13966810030.95113,
-    "delta_dog": -258589.3339996338,
+    "pct": 13.96,
+    "total_dog": 13960641532.2889,
+    "delta_dog": -6168498.662229538,
     "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
   },
-  "holders_total": 85484,
-  "holders_delta": 0,
+  "holders_total": 85495,
+  "holders_delta": 11,
   "exchanges": [
     {
       "id": "h2",
       "label": "Gate.io hot",
       "community": "Gate",
-      "balance_dog": 3221590527.57882,
+      "balance_dog": 3207078129.61248,
       "rank": 3
     },
     {
@@ -36,8 +36,8 @@
   ],
   "signals": {
     "cofre_to_exchange": 0,
-    "cofre_big_out": 0,
+    "cofre_big_out": 2,
     "relay_flows": 0
   },
-  "level": "stable"
+  "level": "watch"
 }
