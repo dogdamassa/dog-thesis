@@ -1,6 +1,58 @@
 {
-  "updated_at": "2026-12-22T19:29:21.444259+00:00",
+  "updated_at": "2026-12-23T00:34:47.533483+00:00",
   "events": [
+    {
+      "id": "bal-2026-12-23",
+      "ts": "2026-12-23T00:34:47.533483+00:00",
+      "type": "balance_change",
+      "amount_dog": 2850448.5891895294,
+      "level": "info",
+      "from_label": "Vault #1",
+      "to_label": "",
+      "from_id": "cofre",
+      "to_id": "",
+      "sign": "-",
+      "txid": null
+    },
+    {
+      "id": "c50ceca7a91d9fd689de80056513a50c4b071d9bd75dd870f7e7ad5d07e894fb",
+      "ts": "2026-12-23T00:05:10+00:00",
+      "type": "cofre_in",
+      "amount_dog": 15000000,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "c50ceca7a91d9fd689de80056513a50c4b071d9bd75dd870f7e7ad5d07e894fb"
+    },
+    {
+      "id": "861211ead2c9bc475e9ef37431cd649395fbb1c27b270315d9c8a4c76775ae4a",
+      "ts": "2026-12-22T23:34:58+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 1536407.877,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "fresh wallet",
+      "from_id": "cofre",
+      "to_id": "bc1pnaztm0kucjke4ypl2jq450tlr7p3j6d6jjmzadv6xkgpswrkma8q2w74rt",
+      "community": null,
+      "txid": "861211ead2c9bc475e9ef37431cd649395fbb1c27b270315d9c8a4c76775ae4a"
+    },
+    {
+      "id": "2c00aa63b4819a6c5f4f87f0adaa9d694cc2cb097519d5dc57aca3bac2a13dbb",
+      "ts": "2026-12-22T19:56:08+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 1380042.9740000002,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "fresh wallet",
+      "from_id": "cofre",
+      "to_id": "bc1psaznf885uhe57zu6ep9s42lqy5zqn8j9c9fw06sdk42smpzgd93qnpl4u5",
+      "community": null,
+      "txid": "2c00aa63b4819a6c5f4f87f0adaa9d694cc2cb097519d5dc57aca3bac2a13dbb"
+    },
     {
       "id": "bal-2026-12-22",
       "ts": "2026-12-22T19:29:21.444259+00:00",
@@ -728,58 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "57fbd1a6b89eb9b93d59763da68b39e12e781fc01eddd7e5f4b7e666808af613"
-    },
-    {
-      "id": "336eec8e5923bc6eb7aa4cd36d33fedd87213b41c273d925181f8246db7e5837",
-      "ts": "2026-12-18T09:16:14+00:00",
-      "type": "exchange_out",
-      "amount_dog": 14098108.97465,
-      "level": "info",
-      "from_label": "Bitget hot",
-      "to_label": "bc1pes4h...acmz",
-      "from_id": "h3",
-      "to_id": "bc1pes4hgcc264g2stytvfz89lp67jtak07tpcmrwj0alru9r2s5eslsjvacmz",
-      "community": null,
-      "txid": "336eec8e5923bc6eb7aa4cd36d33fedd87213b41c273d925181f8246db7e5837"
-    },
-    {
-      "id": "7176030a341c4d458acba394b2a3c6d4acf8a1753b2051ce795cb19e6143b767",
-      "ts": "2026-12-18T09:06:36+00:00",
-      "type": "cofre_in",
-      "amount_dog": 19230908.69365,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "7176030a341c4d458acba394b2a3c6d4acf8a1753b2051ce795cb19e6143b767"
-    },
-    {
-      "id": "b266adbfed8fe3e13141012b2b74fcc5ebc5b617c94d11fcbff618db4aaa50ca",
-      "ts": "2026-12-18T08:39:15+00:00",
-      "type": "exchange_in",
-      "amount_dog": 5054131.42,
-      "level": "watch",
-      "from_label": "bc1plkjg...zel4",
-      "to_label": "MEXC Wallet",
-      "from_id": "bc1plkjgxu5vhe56xe6keasuaxz367ppdga8uxfkfaj9rvv09rlts5qsj7zel4",
-      "to_id": "mexc",
-      "community": "MEXC",
-      "txid": "b266adbfed8fe3e13141012b2b74fcc5ebc5b617c94d11fcbff618db4aaa50ca"
-    },
-    {
-      "id": "1247dc982c8233baf075bac85e4675581d83951d7aef80844f00a9740fe093f5",
-      "ts": "2026-12-18T04:48:41+00:00",
-      "type": "exchange_out",
-      "amount_dog": 7070339.33,
-      "level": "info",
-      "from_label": "Gate.io hot",
-      "to_label": "bc1pr4ws...yxt3",
-      "from_id": "h2",
-      "to_id": "bc1pr4wstkjru2rcyfjm0w60py4k7sq8numah9uvqpe3v3cpajeze9fqtcyxt3",
-      "community": null,
-      "txid": "1247dc982c8233baf075bac85e4675581d83951d7aef80844f00a9740fe093f5"
     }
   ]
 }
