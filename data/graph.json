@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:52:56.917347+00:00",
+  "updated_at": "2026-12-23T21:24:31.345017+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13960641532.2889,
+      "balance_dog": 13971929030.7939,
       "rank": 1,
-      "pct": 13.96,
+      "pct": 13.97,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,7 +19,7 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3207078129.61248,
+      "balance_dog": 3207087200.29248,
       "rank": 3,
       "pct": 3.21,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1769033383.89184,
+      "balance_dog": 1768906031.01184,
       "rank": 5,
       "pct": 1.77,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -138,6 +138,14 @@
   "edges": [
     {
       "from": "cofre",
+      "to": "whale23",
+      "from_label": "Vault #1",
+      "to_label": "Whale23",
+      "dog": 224344668,
+      "count": 37
+    },
+    {
+      "from": "cofre",
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
@@ -154,14 +162,6 @@
     },
     {
       "from": "cofre",
-      "to": "whale23",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "dog": 220545002,
-      "count": 36
-    },
-    {
-      "from": "cofre",
       "to": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh",
       "from_label": "Vault #1",
       "to_label": "bc1ps48l...sxgh",
@@ -173,8 +173,8 @@
       "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "from_label": "Vault #1",
       "to_label": "bc1pjqjc...0xuu",
-      "dog": 93839636,
-      "count": 27
+      "dog": 91577562,
+      "count": 26
     },
     {
       "from": "h3",
