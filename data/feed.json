@@ -1,18 +1,70 @@
 {
-  "updated_at": "2026-12-25T17:51:42.623853+00:00",
+  "updated_at": "2026-12-25T23:04:27.723833+00:00",
   "events": [
     {
       "id": "bal-2026-12-25",
-      "ts": "2026-12-25T17:51:42.623853+00:00",
+      "ts": "2026-12-25T23:04:27.723833+00:00",
       "type": "balance_change",
-      "amount_dog": 10282905.072999954,
+      "amount_dog": 46965901.21999931,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
       "from_id": "cofre",
       "to_id": "",
-      "sign": "-",
+      "sign": "+",
       "txid": null
+    },
+    {
+      "id": "14c9bef6fd6ed6f11ddb3340f34d2d465dec9633b3a6144e886aeee383124766",
+      "ts": "2026-12-25T22:29:15+00:00",
+      "type": "cofre_out_new",
+      "amount_dog": 5410788.7,
+      "level": "watch",
+      "from_label": "Vault #1",
+      "to_label": "Whale23",
+      "from_id": "cofre",
+      "to_id": "whale23",
+      "community": null,
+      "txid": "14c9bef6fd6ed6f11ddb3340f34d2d465dec9633b3a6144e886aeee383124766"
+    },
+    {
+      "id": "aaf0dc19921c9e04bb8a4baa3fc9604f1c817cd11763262edf85ee5243405167",
+      "ts": "2026-12-25T21:13:14+00:00",
+      "type": "cofre_in",
+      "amount_dog": 10700218.59,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "aaf0dc19921c9e04bb8a4baa3fc9604f1c817cd11763262edf85ee5243405167"
+    },
+    {
+      "id": "d7b21665fe2066112240eeedc8b89ed1737e464c6deb36875aa0b4efd54a3b05",
+      "ts": "2026-12-25T20:18:58+00:00",
+      "type": "exchange_out",
+      "amount_dog": 10450218.59,
+      "level": "info",
+      "from_label": "Gate.io hot",
+      "to_label": "MM2 shuttle",
+      "from_id": "h2",
+      "to_id": "mm2",
+      "community": null,
+      "txid": "d7b21665fe2066112240eeedc8b89ed1737e464c6deb36875aa0b4efd54a3b05"
+    },
+    {
+      "id": "129a3c40d91b70448884e688d6141db4784c82640af6a46b4c3e685f598e857c",
+      "ts": "2026-12-25T19:38:11+00:00",
+      "type": "cofre_in",
+      "amount_dog": 16774215.18,
+      "level": "info",
+      "from_label": "MM2 shuttle",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "129a3c40d91b70448884e688d6141db4784c82640af6a46b4c3e685f598e857c"
     },
     {
       "id": "bf158d0436bc72ab197a764d64a710331eebf67f938c49ee216221333b21b95f",
@@ -728,58 +780,6 @@
       "to_id": "cofre",
       "community": null,
       "txid": "984fbf8322b2036a45a9e3dc073faaab8792f845e59e8d772fb61ea95adb0361"
-    },
-    {
-      "id": "8f4534bd17c434018c97cec77ed21703c5b8ce7d6f40508507f369242631bf7c",
-      "ts": "2026-12-21T00:45:20+00:00",
-      "type": "exchange_out",
-      "amount_dog": 7070617.980010001,
-      "level": "info",
-      "from_label": "Gate.io hot",
-      "to_label": "bc1pr4ws...yxt3",
-      "from_id": "h2",
-      "to_id": "bc1pr4wstkjru2rcyfjm0w60py4k7sq8numah9uvqpe3v3cpajeze9fqtcyxt3",
-      "community": null,
-      "txid": "8f4534bd17c434018c97cec77ed21703c5b8ce7d6f40508507f369242631bf7c"
-    },
-    {
-      "id": "e87dda219fcb6f0779a1a0a2b2e7a8d3f64d8f3169b52f1e79f42a1f83141264",
-      "ts": "2026-12-21T00:45:20+00:00",
-      "type": "exchange_out",
-      "amount_dog": 6612814.6499999985,
-      "level": "info",
-      "from_label": "Gate.io hot",
-      "to_label": "Whale7 shuttle",
-      "from_id": "h2",
-      "to_id": "whale7",
-      "community": null,
-      "txid": "e87dda219fcb6f0779a1a0a2b2e7a8d3f64d8f3169b52f1e79f42a1f83141264"
-    },
-    {
-      "id": "e27d33b6473c3404942b3c600dc8a3507f1cc41bdf2edeb23fc471a18347b934",
-      "ts": "2026-12-21T00:45:20+00:00",
-      "type": "exchange_in",
-      "amount_dog": 9783454.71167,
-      "level": "watch",
-      "from_label": "unmapped wallet",
-      "to_label": "Gate.io hot",
-      "from_id": "",
-      "to_id": "h2",
-      "community": "Gate",
-      "txid": "e27d33b6473c3404942b3c600dc8a3507f1cc41bdf2edeb23fc471a18347b934"
-    },
-    {
-      "id": "bal-2026-12-20",
-      "ts": "2026-12-20T19:26:14.697268+00:00",
-      "type": "balance_change",
-      "amount_dog": 1745996.837688446,
-      "level": "info",
-      "from_label": "Vault #1",
-      "to_label": "",
-      "from_id": "cofre",
-      "to_id": "",
-      "sign": "+",
-      "txid": null
     }
   ]
 }
