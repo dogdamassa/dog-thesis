@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:51:53.480662+00:00",
+  "updated_at": "2026-12-25T17:51:42.623853+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13993547399.34494,
+      "balance_dog": 13983264494.27194,
       "rank": 1,
-      "pct": 13.99,
+      "pct": 13.98,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,7 +19,7 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3204058389.36826,
+      "balance_dog": 3203585818.83226,
       "rank": 3,
       "pct": 3.2,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
@@ -41,9 +41,9 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1763701275.80184,
+      "balance_dog": 1744209808.35184,
       "rank": 5,
-      "pct": 1.76,
+      "pct": 1.74,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
     },
     {
@@ -138,19 +138,19 @@
   "edges": [
     {
       "from": "cofre",
+      "to": "whale23",
+      "from_label": "Vault #1",
+      "to_label": "Whale23",
+      "dog": 235088014,
+      "count": 38
+    },
+    {
+      "from": "cofre",
       "to": "merlin2",
       "from_label": "Vault #1",
       "to_label": "Merlin Chain vault (2026)",
       "dog": 374135113,
       "count": 13
-    },
-    {
-      "from": "cofre",
-      "to": "whale23",
-      "from_label": "Vault #1",
-      "to_label": "Whale23",
-      "dog": 224490645,
-      "count": 36
     },
     {
       "from": "cofre",
@@ -197,8 +197,8 @@
       "to": "whale23",
       "from_label": "MEXC Wallet",
       "to_label": "Whale23",
-      "dog": 90058926,
-      "count": 21
+      "dog": 86683125,
+      "count": 20
     },
     {
       "from": "mexc",
