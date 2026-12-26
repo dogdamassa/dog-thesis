@@ -1,18 +1,31 @@
 {
-  "updated_at": "2026-12-26T03:10:13.455367+00:00",
+  "updated_at": "2026-12-26T10:23:18.283963+00:00",
   "events": [
     {
       "id": "bal-2026-12-26",
-      "ts": "2026-12-26T03:10:13.455367+00:00",
+      "ts": "2026-12-26T10:23:18.283963+00:00",
       "type": "balance_change",
-      "amount_dog": 5576870.831998825,
+      "amount_dog": 4077970.8017196655,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
       "from_id": "cofre",
       "to_id": "",
-      "sign": "-",
+      "sign": "+",
       "txid": null
+    },
+    {
+      "id": "cee33c055a7aab3e24638211e17e468eb892ac8526e02e3049cc20b37e27fc5f",
+      "ts": "2026-12-26T04:04:00+00:00",
+      "type": "cofre_in",
+      "amount_dog": 4077970.80172,
+      "level": "info",
+      "from_label": "bc1p0wjn...65lf",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "cee33c055a7aab3e24638211e17e468eb892ac8526e02e3049cc20b37e27fc5f"
     },
     {
       "id": "bal-2026-12-25",
@@ -767,19 +780,6 @@
       "to_id": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
       "community": null,
       "txid": "02427ac84b8ee3f727d4a26453ad678c9bfa287f9d21cb398b49685e7ea140c1"
-    },
-    {
-      "id": "663f64b8d61ed3bbec02254a04822cc7b5b5d3d9a9a1c57003873675c8180214",
-      "ts": "2026-12-21T08:30:54+00:00",
-      "type": "cofre_in",
-      "amount_dog": 3000000,
-      "level": "info",
-      "from_label": "bc1p60gn...3vnl",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "663f64b8d61ed3bbec02254a04822cc7b5b5d3d9a9a1c57003873675c8180214"
     }
   ]
 }
