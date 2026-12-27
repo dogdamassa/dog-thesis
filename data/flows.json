@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-26T20:59:31.222551+00:00",
-  "price_usd": 0.0006133,
+  "updated_at": "2026-12-27T00:57:18.285501+00:00",
+  "price_usd": 0.0006107,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0006117,
-      "vol24h_dog": 29961627.74136,
+      "price": 0.0006107,
+      "vol24h_dog": 24227283.60769,
       "change24h": null,
-      "buy_dog": 62377078,
-      "sell_dog": 51633367,
-      "net_dog": 10743711,
-      "window_min": 1911,
+      "buy_dog": 62551461,
+      "sell_dog": 51322244,
+      "net_dog": 11229217,
+      "window_min": 2044,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
-      "price": 0.0006143,
-      "vol24h_dog": 31462597.0,
-      "change24h": -2.39,
-      "buy_dog": 53602978,
-      "sell_dog": 39373190,
-      "net_dog": 14229788,
-      "window_min": 1672,
+      "price": 0.0006147,
+      "vol24h_dog": 23225579.0,
+      "change24h": -1.91,
+      "buy_dog": 54119811,
+      "sell_dog": 35780173,
+      "net_dog": 18339638,
+      "window_min": 1921,
       "ok": true
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.0006133,
-      "vol24h_dog": 99668010.99,
-      "change24h": -8.36,
-      "buy_dog": 2683574,
-      "sell_dog": 2961934,
-      "net_dog": -278360,
-      "window_min": 91,
+      "price": 0.00061,
+      "vol24h_dog": 97621120.31,
+      "change24h": -3.4000000000000004,
+      "buy_dog": 3196943,
+      "sell_dog": 2203510,
+      "net_dog": 993433,
+      "window_min": 94,
       "ok": true
     },
     {
@@ -134,9 +134,9 @@
       "exchange": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
       "side": "sell",
-      "dog": 12248057,
-      "usd": 7401,
-      "price": 0.00060424,
+      "dog": 9562490,
+      "usd": 5758,
+      "price": 0.00060211,
       "ts": "2026-12-25T14:21:14+00:00"
     }
   ],

@@ -1,6 +1,45 @@
 {
-  "updated_at": "2026-12-26T20:59:25.907721+00:00",
+  "updated_at": "2026-12-27T00:57:12.552879+00:00",
   "events": [
+    {
+      "id": "bal-2026-12-27",
+      "ts": "2026-12-27T00:57:12.552879+00:00",
+      "type": "balance_change",
+      "amount_dog": 8042322.3123703,
+      "level": "info",
+      "from_label": "Vault #1",
+      "to_label": "",
+      "from_id": "cofre",
+      "to_id": "",
+      "sign": "+",
+      "txid": null
+    },
+    {
+      "id": "aa4d417036608363e7a367fb3cfb0a8a7dff861d222abf31e3ddd4b698096b46",
+      "ts": "2026-12-26T22:25:25+00:00",
+      "type": "exchange_out",
+      "amount_dog": 8216927.085809999,
+      "level": "info",
+      "from_label": "Bitget hot",
+      "to_label": "bc1p320x...7nhj",
+      "from_id": "h3",
+      "to_id": "bc1p320xu2c733lv9auf3w6q7ldk84v96mfseqnxze8u0gn92tletunsy27nhj",
+      "community": null,
+      "txid": "aa4d417036608363e7a367fb3cfb0a8a7dff861d222abf31e3ddd4b698096b46"
+    },
+    {
+      "id": "5bb19e237c704dbff89937b2eef46b0ebb534a55ce26b2e9a0515f8ce0dd3843",
+      "ts": "2026-12-26T21:00:24+00:00",
+      "type": "cofre_in",
+      "amount_dog": 7994544.46262,
+      "level": "info",
+      "from_label": "bc1p320x...7nhj",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "5bb19e237c704dbff89937b2eef46b0ebb534a55ce26b2e9a0515f8ce0dd3843"
+    },
     {
       "id": "bal-2026-12-26",
       "ts": "2026-12-26T20:59:25.907721+00:00",
@@ -741,45 +780,6 @@
       "to_id": "bc1pt4yf07nd87kk57e78c8ua2ghnnnr9ezk32lkjpye8epr3u3ehp5qct6xwc",
       "community": null,
       "txid": "6dcc7bcdf9e7036854ed8a4fdc761a1380d77f25ea2e1d713f41eb9c150b5005"
-    },
-    {
-      "id": "c433cae79790c2b629cdd3158b38d04b1eaed7f066896c61f984fc8f2247b8ec",
-      "ts": "2026-12-22T03:07:29+00:00",
-      "type": "cofre_in",
-      "amount_dog": 1850000,
-      "level": "info",
-      "from_label": "bc1p0jnl...07lf",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "c433cae79790c2b629cdd3158b38d04b1eaed7f066896c61f984fc8f2247b8ec"
-    },
-    {
-      "id": "be578d5a1bcf2b9f2f38cef50d06a972bcad34ca514457f04b55b961fe438a02",
-      "ts": "2026-12-22T01:04:40+00:00",
-      "type": "cofre_in",
-      "amount_dog": 15043315.68692,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "be578d5a1bcf2b9f2f38cef50d06a972bcad34ca514457f04b55b961fe438a02"
-    },
-    {
-      "id": "df5d477cc858d80bf5ec8b23c57956534fbe7bd7c35e66f2b61337a7386479d5",
-      "ts": "2026-12-22T00:35:25+00:00",
-      "type": "cofre_in",
-      "amount_dog": 2204884.59687,
-      "level": "info",
-      "from_label": "unmapped wallet",
-      "to_label": "Vault #1",
-      "from_id": null,
-      "to_id": "cofre",
-      "community": null,
-      "txid": "df5d477cc858d80bf5ec8b23c57956534fbe7bd7c35e66f2b61337a7386479d5"
     }
   ]
 }

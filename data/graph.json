@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T20:59:25.907721+00:00",
+  "updated_at": "2026-12-27T00:57:12.552879+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 14029599462.90568,
+      "balance_dog": 14037641785.21805,
       "rank": 1,
-      "pct": 14.03,
+      "pct": 14.04,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -30,9 +30,9 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 728807254.03316,
+      "balance_dog": 712595782.48473,
       "rank": 8,
-      "pct": 0.73,
+      "pct": 0.71,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
     },
     {
