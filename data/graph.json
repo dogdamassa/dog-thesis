@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:59:46.536868+00:00",
+  "updated_at": "2026-12-28T20:56:01.517167+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,7 +8,7 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 13996099848.13576,
+      "balance_dog": 13997954374.69676,
       "rank": 1,
       "pct": 14.0,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
@@ -30,9 +30,9 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 701873500.38398,
+      "balance_dog": 686450801.49038,
       "rank": 8,
-      "pct": 0.7,
+      "pct": 0.69,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
     },
     {
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1749795945.3192,
+      "balance_dog": 1748432883.93088,
       "rank": 5,
       "pct": 1.75,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -138,11 +138,19 @@
   "edges": [
     {
       "from": "cofre",
+      "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
+      "from_label": "Vault #1",
+      "to_label": "bc1pjqjc...0xuu",
+      "dog": 93043072,
+      "count": 26
+    },
+    {
+      "from": "cofre",
       "to": "whale23",
       "from_label": "Vault #1",
       "to_label": "Whale23",
-      "dog": 264901847,
-      "count": 44
+      "dog": 265140820,
+      "count": 43
     },
     {
       "from": "cofre",
@@ -151,14 +159,6 @@
       "to_label": "bc1p9j9f...7t33",
       "dog": 20789236,
       "count": 8
-    },
-    {
-      "from": "cofre",
-      "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
-      "from_label": "Vault #1",
-      "to_label": "bc1pjqjc...0xuu",
-      "dog": 97450466,
-      "count": 26
     },
     {
       "from": "cofre",
@@ -197,8 +197,8 @@
       "to": "whale23",
       "from_label": "MEXC Wallet",
       "to_label": "Whale23",
-      "dog": 86683125,
-      "count": 20
+      "dog": 81358389,
+      "count": 19
     },
     {
       "from": "mexc",
