@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-30T01:58:48.496023+00:00",
+  "updated_at": "2026-12-30T09:37:51.371458+00:00",
   "date": "2026-12-30",
   "source": "dogdata.xyz",
   "cofre": {
     "rank": 1,
     "pct": 13.99,
     "total_dog": 13985912168.53912,
-    "delta_dog": -3712746.946001053,
+    "delta_dog": 0.0,
     "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
   },
-  "holders_total": 85587,
-  "holders_delta": -1,
+  "holders_total": 85591,
+  "holders_delta": 4,
   "exchanges": [
     {
       "id": "h2",
       "label": "Gate.io hot",
       "community": "Gate",
-      "balance_dog": 3215212413.82926,
+      "balance_dog": 3215200620.27726,
       "rank": 3
     },
     {
       "id": "h3",
       "label": "Bitget hot",
       "community": "Bitget",
-      "balance_dog": 353227406.71378,
+      "balance_dog": 352939689.08747,
       "rank": 15
     },
     {
       "id": "mexc",
       "label": "MEXC Wallet",
       "community": "MEXC",
-      "balance_dog": 1743495724.53088,
+      "balance_dog": 1742059258.98088,
       "rank": 5
     }
   ],
