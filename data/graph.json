@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:30:41.160536+00:00",
+  "updated_at": "2026-12-31T21:59:20.371912+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 14017389363.24982,
+      "balance_dog": 14038967975.01982,
       "rank": 1,
-      "pct": 14.02,
+      "pct": 14.04,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -19,9 +19,9 @@
       "kind": "holder",
       "community": "Gate",
       "confirmed": true,
-      "balance_dog": 3198606840.90558,
+      "balance_dog": 3169489345.66271,
       "rank": 3,
-      "pct": 3.2,
+      "pct": 3.17,
       "addr": "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv"
     },
     {
@@ -30,7 +30,7 @@
       "kind": "holder",
       "community": "Bitget",
       "confirmed": true,
-      "balance_dog": 352599802.71245,
+      "balance_dog": 351708717.48114,
       "rank": 15,
       "pct": 0.35,
       "addr": "bc1p50n9sksy5gwe6fgrxxsqfcp6ndsfjhykjqef64m8067hfadd9efqrhpp9k"
@@ -41,7 +41,7 @@
       "kind": "holder",
       "community": "MEXC",
       "confirmed": true,
-      "balance_dog": 1729597547.10996,
+      "balance_dog": 1729587356.84996,
       "rank": 5,
       "pct": 1.73,
       "addr": "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu"
@@ -141,8 +141,16 @@
       "to": "whale23",
       "from_label": "Vault #1",
       "to_label": "Whale23",
-      "dog": 258371660,
-      "count": 40
+      "dog": 311782918,
+      "count": 43
+    },
+    {
+      "from": "cofre",
+      "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
+      "from_label": "Vault #1",
+      "to_label": "bc1pjqjc...0xuu",
+      "dog": 128645289,
+      "count": 21
     },
     {
       "from": "cofre",
@@ -151,14 +159,6 @@
       "to_label": "bc1p9j9f...7t33",
       "dog": 23720694,
       "count": 9
-    },
-    {
-      "from": "cofre",
-      "to": "bc1pjqjceqjjchz59ltxgq7wgd2pvq4ck8v3jheqedy5sktfvras45mqsw0xuu",
-      "from_label": "Vault #1",
-      "to_label": "bc1pjqjc...0xuu",
-      "dog": 79993746,
-      "count": 22
     },
     {
       "from": "cofre",
