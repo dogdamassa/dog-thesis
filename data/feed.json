@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-30T23:49:44.209020+00:00",
+  "updated_at": "2026-12-31T06:56:49.551280+00:00",
   "events": [
+    {
+      "id": "f0b2b8ee63ea9fd6b98dd2fb09f433412760aa2cf63795a03e11c19741d0f319",
+      "ts": "2026-12-31T06:48:08+00:00",
+      "type": "cofre_in",
+      "amount_dog": 5565500,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "f0b2b8ee63ea9fd6b98dd2fb09f433412760aa2cf63795a03e11c19741d0f319"
+    },
+    {
+      "id": "58974e34c1c26a4d1c21fe75b69f48f63577b5aca73feb06ef75a9c84104e71f",
+      "ts": "2026-12-31T01:54:22+00:00",
+      "type": "cofre_in",
+      "amount_dog": 17274220.3,
+      "level": "info",
+      "from_label": "unmapped wallet",
+      "to_label": "Vault #1",
+      "from_id": null,
+      "to_id": "cofre",
+      "community": null,
+      "txid": "58974e34c1c26a4d1c21fe75b69f48f63577b5aca73feb06ef75a9c84104e71f"
+    },
     {
       "id": "bal-2026-12-30",
       "ts": "2026-12-30T23:49:44.209020+00:00",
@@ -754,32 +780,6 @@
       "to_id": "bc1pheeenen27l7gu8ht0qe78v0j2nwarh89c3p6c784su7cdp5dnvpsr4kl2a",
       "community": null,
       "txid": "94ae3c9e820b35299495d595dcdc9491f5f7f3d9d76beac369a31391e68d15fd"
-    },
-    {
-      "id": "d576ea54290d6e7b0c6d48f62b1913cc50bb9631568b91a3c20b2d77746f73cb",
-      "ts": "2026-12-26T13:59:21+00:00",
-      "type": "exchange_out",
-      "amount_dog": 69997272.23131,
-      "level": "info",
-      "from_label": "Bitget hot",
-      "to_label": "bc1pheee...kl2a",
-      "from_id": "h3",
-      "to_id": "bc1pheeenen27l7gu8ht0qe78v0j2nwarh89c3p6c784su7cdp5dnvpsr4kl2a",
-      "community": null,
-      "txid": "d576ea54290d6e7b0c6d48f62b1913cc50bb9631568b91a3c20b2d77746f73cb"
-    },
-    {
-      "id": "7cf96b52133ad1ac2fb4bdb1217a23c37d96930ddef0b65b762443930fee34bd",
-      "ts": "2026-12-26T13:20:42+00:00",
-      "type": "exchange_out",
-      "amount_dog": 69997272.23131,
-      "level": "info",
-      "from_label": "Bitget hot",
-      "to_label": "bc1pheee...kl2a",
-      "from_id": "h3",
-      "to_id": "bc1pheeenen27l7gu8ht0qe78v0j2nwarh89c3p6c784su7cdp5dnvpsr4kl2a",
-      "community": null,
-      "txid": "7cf96b52133ad1ac2fb4bdb1217a23c37d96930ddef0b65b762443930fee34bd"
     }
   ]
 }
