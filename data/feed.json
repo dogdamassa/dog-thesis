@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T02:56:19.066722+00:00",
+  "updated_at": "2027-01-01T11:31:10.503235+00:00",
   "events": [
     {
       "id": "bal-2027-01-01",
-      "ts": "2027-01-01T02:56:19.066722+00:00",
+      "ts": "2027-01-01T11:31:10.503235+00:00",
       "type": "balance_change",
-      "amount_dog": 4778272.825668335,
+      "amount_dog": 15614504.069999695,
       "level": "info",
       "from_label": "Vault #1",
       "to_label": "",
       "from_id": "cofre",
       "to_id": "",
-      "sign": "-",
+      "sign": "+",
       "txid": null
     },
     {
