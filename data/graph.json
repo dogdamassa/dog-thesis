@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T11:31:10.503235+00:00",
+  "updated_at": "2027-01-01T20:09:54.133944+00:00",
   "center": "cofre",
   "nodes": [
     {
@@ -8,9 +8,9 @@
       "kind": "cofre",
       "community": null,
       "confirmed": true,
-      "balance_dog": 14049804206.26415,
+      "balance_dog": 13995329855.61415,
       "rank": 1,
-      "pct": 14.05,
+      "pct": 14.0,
       "addr": "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn"
     },
     {
@@ -124,25 +124,33 @@
       "addr": "bc1ps48lkwxntjmyg5vluegmasxuhxszhuglwjesuejx7c45zt96ka3ssrsxgh"
     },
     {
-      "id": "bc1pjza0t6wzfe85hz9dmllswjypdzp4v54u7zccx8gdfphwslfngfdqrmylsu",
-      "label": "bc1pjza0...ylsu",
+      "id": "bc1pv40vspe2tgvjewm7d5xsdjqqf4kyjqxxrxwc97hjkr46lxruw8dsrkatdj",
+      "label": "bc1pv40v...atdj",
       "kind": "fresh",
       "community": null,
       "confirmed": false,
       "balance_dog": 0,
       "rank": null,
       "pct": 0,
-      "addr": "bc1pjza0t6wzfe85hz9dmllswjypdzp4v54u7zccx8gdfphwslfngfdqrmylsu"
+      "addr": "bc1pv40vspe2tgvjewm7d5xsdjqqf4kyjqxxrxwc97hjkr46lxruw8dsrkatdj"
     }
   ],
   "edges": [
     {
       "from": "cofre",
-      "to": "bc1pjza0t6wzfe85hz9dmllswjypdzp4v54u7zccx8gdfphwslfngfdqrmylsu",
+      "to": "bc1pv40vspe2tgvjewm7d5xsdjqqf4kyjqxxrxwc97hjkr46lxruw8dsrkatdj",
       "from_label": "Vault #1",
-      "to_label": "bc1pjza0...ylsu",
-      "dog": 27466673,
-      "count": 4
+      "to_label": "bc1pv40v...atdj",
+      "dog": 51570670,
+      "count": 1
+    },
+    {
+      "from": "cofre",
+      "to": "merlin2",
+      "from_label": "Vault #1",
+      "to_label": "Merlin Chain vault (2026)",
+      "dog": 376738793,
+      "count": 14
     },
     {
       "from": "cofre",
@@ -159,14 +167,6 @@
       "to_label": "bc1pjqjc...0xuu",
       "dog": 126710945,
       "count": 20
-    },
-    {
-      "from": "cofre",
-      "to": "merlin2",
-      "from_label": "Vault #1",
-      "to_label": "Merlin Chain vault (2026)",
-      "dog": 374135113,
-      "count": 13
     },
     {
       "from": "cofre",
