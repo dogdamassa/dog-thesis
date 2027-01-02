@@ -1,29 +1,29 @@
 {
-  "updated_at": "2027-01-02T01:21:47.049306+00:00",
-  "price_usd": 0.0005949,
+  "updated_at": "2027-01-02T08:04:30.929120+00:00",
+  "price_usd": 0.00059,
   "exchanges": [
     {
       "name": "Kraken",
       "link": "https://pro.kraken.com/app/trade/DOG-USD",
-      "price": 0.0005949,
-      "vol24h_dog": 50400898.04248,
+      "price": 0.0005883,
+      "vol24h_dog": 57104467.62174,
       "change24h": null,
-      "buy_dog": 85405461,
-      "sell_dog": 104584257,
-      "net_dog": -19178796,
-      "window_min": 2562,
+      "buy_dog": 84516043,
+      "sell_dog": 108278262,
+      "net_dog": -23762219,
+      "window_min": 2628,
       "ok": true
     },
     {
       "name": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
       "price": 0.00059,
-      "vol24h_dog": 33514217.0,
-      "change24h": -2.59,
-      "buy_dog": 38306445,
-      "sell_dog": 45097067,
-      "net_dog": -6790622,
-      "window_min": 1990,
+      "vol24h_dog": 34633550.0,
+      "change24h": -2.73,
+      "buy_dog": 38470505,
+      "sell_dog": 43885925,
+      "net_dog": -5415420,
+      "window_min": 2336,
       "ok": true
     },
     {
@@ -41,12 +41,12 @@
     {
       "name": "MEXC",
       "link": "https://www.mexc.com/exchange/DOG_USDT",
-      "price": 0.000599,
-      "vol24h_dog": 97687312.5,
-      "change24h": -1.35,
-      "buy_dog": 2885794,
-      "sell_dog": 2534912,
-      "net_dog": 350882,
+      "price": 0.000607,
+      "vol24h_dog": 99599441.4,
+      "change24h": -1.3599999999999999,
+      "buy_dog": 3714774,
+      "sell_dog": 3329580,
+      "net_dog": 385194,
       "window_min": 92,
       "ok": true
     },
@@ -76,6 +76,15 @@
     }
   ],
   "notable": [
+    {
+      "exchange": "Kraken",
+      "link": "https://pro.kraken.com/app/trade/DOG-USD",
+      "side": "sell",
+      "dog": 5000000,
+      "usd": 2930,
+      "price": 0.00058595,
+      "ts": "2027-01-02T06:55:41+00:00"
+    },
     {
       "exchange": "Gate",
       "link": "https://www.gate.io/trade/DOG_USDT",
